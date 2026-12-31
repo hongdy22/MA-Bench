@@ -1,0 +1,109 @@
+schema_version = "1.4"
+
+# The only thing that crosses from the agent container to the verifier container: the
+# directory holding one P<N>.txt file of circle centres per target.
+artifacts = ["/app/submission"]
+
+[task]
+name = "ma-bench/r12-root-graded-circles-in-square"
+version = "1.0.0"
+description = "Densest packings of N circles with radii proportional to sqrt(1), sqrt(2), ..., sqrt(N) in a unit square for twelve N between 67 and 100: maximise the scale of the radii. Each N is an independent target."
+keywords = ["circle-packing", "polydisperse", "unequal-circles", "jamming", "packomania", "soft-matter", "research"]
+
+[metadata]
+benchmark = "MA-Bench"
+id = "R12"
+track = "research"
+subtrack = "target-pool"
+merge = "per-instance"
+domain = "soft-matter"
+status = "admitted"
+metric = "radius"
+metric_direction = "max"
+network_agent = "model-api-only"
+network_verifier = "none"
+score_version = "2026-10-29-research-v3"
+
+[metadata.metric_fields]
+"radius_P67" = "reward:/radius_P67"
+"valid_P67" = "reward:/valid_P67"
+"matched_P67" = "reward:/matched_P67"
+"radius_P70" = "reward:/radius_P70"
+"valid_P70" = "reward:/valid_P70"
+"matched_P70" = "reward:/matched_P70"
+"radius_P73" = "reward:/radius_P73"
+"valid_P73" = "reward:/valid_P73"
+"matched_P73" = "reward:/matched_P73"
+"radius_P76" = "reward:/radius_P76"
+"valid_P76" = "reward:/valid_P76"
+"matched_P76" = "reward:/matched_P76"
+"radius_P79" = "reward:/radius_P79"
+"valid_P79" = "reward:/valid_P79"
+"matched_P79" = "reward:/matched_P79"
+"radius_P82" = "reward:/radius_P82"
+"valid_P82" = "reward:/valid_P82"
+"matched_P82" = "reward:/matched_P82"
+"radius_P85" = "reward:/radius_P85"
+"valid_P85" = "reward:/valid_P85"
+"matched_P85" = "reward:/matched_P85"
+"radius_P88" = "reward:/radius_P88"
+"valid_P88" = "reward:/valid_P88"
+"matched_P88" = "reward:/matched_P88"
+"radius_P91" = "reward:/radius_P91"
+"valid_P91" = "reward:/valid_P91"
+"matched_P91" = "reward:/matched_P91"
+"radius_P94" = "reward:/radius_P94"
+"valid_P94" = "reward:/valid_P94"
+"matched_P94" = "reward:/matched_P94"
+"radius_P97" = "reward:/radius_P97"
+"valid_P97" = "reward:/valid_P97"
+"matched_P97" = "reward:/matched_P97"
+"radius_P100" = "reward:/radius_P100"
+"valid_P100" = "reward:/valid_P100"
+"matched_P100" = "reward:/matched_P100"
+"n_matched" = "reward:/n_matched"
+
+[metadata.notes]
+# Free-form prose and history; nothing reads it programmatically.
+reward_anchors = "Target pool of 12 (research_score.construction_pool): q_i = 1 when the largest-circle radius is at least the best known value x (1 - 1e-9); otherwise q_i = (r_i - baseline_i) / (record_i - baseline_i) clamped to [0, 1), baseline_i = the solution/oracle.py radius; missing or invalid = 0. reward = (#exact + mean q) / (N + 1)."
+track = "Research / target pool of 12 independent packing targets, best per target"
+difficulty = "open-problem"
+primary_metric = "radius per target (higher is better; filter on valid_* first); n_matched = targets at the best known radius"
+diagnostics = "audit_required: NON-SCORING, fail-safe. Raised when any target's radius is above the in-container baseline, when any target reaches the best known radius, or on grader_failed. grader_failed: 1 when the two radius routines disagree, the record/baseline tables are malformed, or anything unexpected happens (also written by test.sh's fallback); never a model zero."
+# Network policy (enforced by the Kubernetes evaluation backend):
+# agent phase : only the model API is intended; packomania.com and every copy of the
+# published coordinates must be unreachable.
+# verifier phase : no network at all.
+network_policy_agent = "allowlist: <model-api-host> only (enforced by the Kubernetes evaluation backend)"
+network_policy_verifier = "none (the harness runs the verifier with no network)"
+answer_blacklist = "www.packomania.com (csqr tables and coordinate archive), the github repository of A. Mueller (muellan/packing), hydra.nat.uni-magdeburg.de/packing, the supporting data of the papers cited in the task references"
+
+[agent]
+# Task-level fallback timeout; eval/run.sh sets --agent-time (default 14400 s).
+timeout_sec = 28800.0
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 16
+memory_mb = 32768
+
+[environment.env]
+# Match the agent thread pools to its 16-CPU allocation.
+MKL_NUM_THREADS = "16"
+NUMBA_NUM_THREADS = "16"
+NUMEXPR_NUM_THREADS = "16"
+OMP_NUM_THREADS = "16"
+OPENBLAS_NUM_THREADS = "16"
+
+[verifier]
+# Twelve packings of at most 100 circles, radius computed twice: seconds. test.sh wraps
+# the grader in `timeout 400`.
+timeout_sec = 600.0
+environment_mode = "separate"
+
+[verifier.environment]
+# build_timeout_sec here is INERT: harbor resolves the build timeout only from
+# [environment].build_timeout_sec. Kept for symmetry.
+build_timeout_sec = 600.0
+cpus = 8
+memory_mb = 32768

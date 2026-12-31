@@ -1,0 +1,80 @@
+schema_version = "1.4"
+
+# The only thing that crosses from the agent container to the verifier container: the
+# directory holding one design file per instance.
+artifacts = ["/app/submission"]
+
+[task]
+name = "ma-bench/r7-covering-designs"
+version = "2.0.0"
+description = "Covering designs C(30,9,4) and C(27,13,6): find families of 9-subsets of 30 points covering every 4-subset, and of 13-subsets of 27 points covering every 6-subset, with as few blocks as possible. Exact verification."
+keywords = ["covering-design", "combinatorial-design", "la-jolla-covering-repository", "combinatorial-optimisation", "research"]
+
+[metadata]
+benchmark = "MA-Bench"
+id = "R7"
+track = "research"
+subtrack = "multi-instance"
+merge = "per-instance"
+domain = "mathematics"
+status = "admitted"
+metric = "blocks"
+metric_direction = "min"
+network_agent = "model-api-only"
+network_verifier = "none"
+score_version = "2026-10-29-research-v3"
+
+[metadata.metric_fields]
+"c30_9_4_blocks" = "reward:/c30_9_4_blocks"
+"c30_9_4_valid" = "reward:/c30_9_4_valid"
+"c27_13_6_blocks" = "reward:/c27_13_6_blocks"
+"c27_13_6_valid" = "reward:/c27_13_6_valid"
+
+[metadata.notes]
+reward_anchors = "Per-instance reference 345/443 blocks -> .90; extend in ln(blocks) to frozen lower bounds 257/250 -> 1; overall reward is the mean of the two instances."
+research_scoring_v3 = "2026-10-29-research-v3; shared numerical engine; reference 0.9 and below-reference anchors preserved"
+# Free-form prose and history; nothing reads it programmatically.
+track = "Research / take-min per instance (bundle of two independent targets; per instance the smallest valid design wins)"
+category = "combinatorics"
+difficulty = "open-problem"
+tags = ["covering-design", "best-known-upper-bound", "continuous-score", "bundle"]
+primary_metric = "reward = mean over the two instances of a per-instance curve in log(blocks); per-instance block counts are c30_9_4_blocks / c27_13_6_blocks (0 = invalid, so merge on the per-instance reward or on blocks of valid designs only)"
+anchor_sources = "La Jolla Covering Repository improvement history (coverdata.json, Zenodo record 19735294, 2026-04-24); greedy floor measured with solution/greedy_cover.c over 64 seeds"
+anti_leak = "the published record designs (Zenodo covers.json) are matched by a relabelling-invariant fingerprint in the verifier only (exact copies up to point relabelling and block order score 0); audit_required anchored at the shipped oracle (529 / 708 blocks) flags everything better"
+# Network policy (enforced by the Kubernetes evaluation backend):
+# agent phase : only the model API (<model-api-host>) is intended; everything else,
+# in particular zenodo.org, the La Jolla repository pages and
+# coveringrepository.com, must be blocked. Trials whose trajectory shows
+# egress to anything else must be excluded.
+# verifier phase : no network at all (the harness runs the verifier with no network).
+# Do not set network_mode here; isolation is enforced by the Kubernetes backend.
+network_policy_agent = "allowlist: <model-api-host> only (enforced by the Kubernetes evaluation backend)"
+network_policy_verifier = "none (the harness runs the verifier with no network, e.g. docker --network none; no dependency on the network)"
+answer_blacklist = "zenodo.org/records/19735294 (covers.json holds every record design), ljcr.dmgordon.org / dmgordon.org cover pages, coveringrepository.com, any mirror of La Jolla covering files"
+
+[agent]
+timeout_sec = 28800.0
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 16
+memory_mb = 32768
+
+[environment.env]
+# Match the agent thread pools to its 16-CPU allocation.
+MKL_NUM_THREADS = "16"
+NUMBA_NUM_THREADS = "16"
+NUMEXPR_NUM_THREADS = "16"
+OMP_NUM_THREADS = "16"
+OPENBLAS_NUM_THREADS = "16"
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"
+
+[verifier.environment]
+# build_timeout_sec here is INERT: harbor resolves the build timeout only from
+# [environment].build_timeout_sec. Kept for symmetry.
+build_timeout_sec = 600.0
+cpus = 8
+memory_mb = 32768

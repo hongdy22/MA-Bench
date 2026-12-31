@@ -1,0 +1,1413 @@
+#!/usr/bin/env python3
+"""Minimal from-scratch HTML/CSS rendering engine (baseline).
+usage: render ROOT PAGE OUT   (viewport 800x600, white canvas)"""
+import sys, os, re
+from PIL import Image, ImageDraw, ImageFont
+
+VW, VH = 800, 600
+
+# ---------------------------------------------------------------- DOM
+class Node:
+    def __init__(self, tag=None, attrs=None, text=None, parent=None):
+        self.tag = tag; self.attrs = attrs or {}; self.text = text
+        self.children = []; self.parent = parent; self.style = {}
+    def is_text(self): return self.tag is None
+    def classes(self): return self.attrs.get('class', '').split()
+
+VOID = {'area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'}
+RAW = {'script','style','title','textarea','xmp'}
+AUTOCLOSE_P = {'address','article','aside','blockquote','div','dl','fieldset','footer','form','h1','h2','h3','h4','h5','h6','header','hr','li','main','nav','ol','p','pre','section','table','ul','dd','dt','figure','figcaption'}
+HEAD_TAGS = {'meta','link','title','style','script','base'}
+
+ENT = {'amp':'&','lt':'<','gt':'>','quot':'"','apos':"'",'nbsp':'\xa0','copy':'\xa9','mdash':'—','ndash':'–'}
+def unescape(s):
+    def r(m):
+        e = m.group(1)
+        if e.startswith('#x') or e.startswith('#X'):
+            try: return chr(int(e[2:], 16))
+            except: return m.group(0)
+        if e.startswith('#'):
+            try: return chr(int(e[1:]))
+            except: return m.group(0)
+        return ENT.get(e, m.group(0))
+    return re.sub(r'&(#?[A-Za-z0-9]+);?', r, s)
+
+ATTR_RE = re.compile(r'''([^\s"'>/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?''')
+
+def parse_html(src):
+    doc = Node('#document')
+    html = Node('html', parent=doc); doc.children.append(html)
+    head = Node('head', parent=html); body = Node('body', parent=html)
+    html.children += [head, body]
+    stack = [body]
+    i = 0; n = len(src)
+    def cur(): return stack[-1]
+    def close(tag):
+        for k in range(len(stack) - 1, 0, -1):
+            if stack[k].tag == tag:
+                del stack[k:]; return
+    while i < n:
+        if src.startswith('<!--', i):
+            j = src.find('-->', i + 4); i = n if j < 0 else j + 3; continue
+        if src.startswith('<!', i) or src.startswith('<?', i):
+            j = src.find('>', i); i = n if j < 0 else j + 1; continue
+        if src.startswith('</', i):
+            m = re.match(r'</\s*([A-Za-z][^\s>/]*)[^>]*>', src[i:])
+            if m:
+                t = m.group(1).lower(); i += m.end()
+                if t in ('html', 'head', 'body'): continue
+                if t == 'p' and not any(s.tag == 'p' for s in stack):
+                    cur().children.append(Node('p', parent=cur()))
+                    continue
+                close(t); continue
+            i += 2; continue
+        if src[i] == '<':
+            m = re.match(r'<([A-Za-z][^\s/>]*)((?:[^>"\']|"[^"]*"|\'[^\']*\')*)>', src[i:])
+            if not m:
+                add_text(cur(), '<'); i += 1; continue
+            t = m.group(1).lower(); rest = m.group(2); i += m.end()
+            attrs = {}
+            for am in ATTR_RE.finditer(rest.rstrip('/')):
+                k = am.group(1).lower()
+                if k not in attrs:
+                    v = am.group(2) if am.group(2) is not None else am.group(3) if am.group(3) is not None else am.group(4) or ''
+                    attrs[k] = unescape(v)
+            if t == 'html':
+                html.attrs.update(attrs); continue
+            if t == 'body':
+                body.attrs.update(attrs); continue
+            if t == 'head': continue
+            parent = cur()
+            if t in HEAD_TAGS and not body.children and len(stack) == 1:
+                parent = head
+            if t in AUTOCLOSE_P and any(s.tag == 'p' for s in stack):
+                close('p'); parent = cur() if parent is not head else head
+            if t == 'li':
+                for k in range(len(stack) - 1, 0, -1):
+                    if stack[k].tag == 'li': del stack[k:]; break
+                    if stack[k].tag in ('ul', 'ol'): break
+                parent = cur()
+            if t in ('dd', 'dt'):
+                for k in range(len(stack) - 1, 0, -1):
+                    if stack[k].tag in ('dd', 'dt'): del stack[k:]; break
+                    if stack[k].tag == 'dl': break
+                parent = cur()
+            if t in ('td', 'th'):
+                for k in range(len(stack) - 1, 0, -1):
+                    if stack[k].tag in ('td', 'th'): del stack[k:]; break
+                    if stack[k].tag in ('tr', 'table'): break
+                parent = cur()
+            if t == 'tr':
+                for k in range(len(stack) - 1, 0, -1):
+                    if stack[k].tag == 'tr': del stack[k:]; break
+                    if stack[k].tag == 'table': break
+                parent = cur()
+            el = Node(t, attrs, parent=parent); parent.children.append(el)
+            if t in RAW:
+                j = src.lower().find('</' + t, i)
+                if j < 0: j = n
+                el.children.append(Node(text=src[i:j], parent=el))
+                k = src.find('>', j); i = n if k < 0 else k + 1
+                continue
+            if t in VOID or rest.rstrip().endswith('/') and t in ('svg',):
+                continue
+            if parent is head: continue
+            stack.append(el)
+            continue
+        j = src.find('<', i)
+        if j < 0: j = n
+        txt = unescape(src[i:j]); i = j
+        if len(stack) == 1 and not body.children and not txt.strip():
+            continue
+        add_text(cur(), txt)
+    return doc
+
+def add_text(parent, txt):
+    if parent.children and parent.children[-1].is_text():
+        parent.children[-1].text += txt
+    else:
+        parent.children.append(Node(text=txt, parent=parent))
+
+# ---------------------------------------------------------------- CSS
+def strip_comments(s): return re.sub(r'/\*.*?\*/', '', s, flags=re.S)
+
+def parse_decls(s):
+    out = []
+    for part in split_top(s, ';'):
+        if ':' not in part: continue
+        k, v = part.split(':', 1)
+        k = k.strip().lower(); v = v.strip()
+        imp = False
+        m = re.search(r'!\s*important\s*$', v, re.I)
+        if m: imp = True; v = v[:m.start()].strip()
+        if k and v: out.append((k, v, imp))
+    return out
+
+def split_top(s, sep):
+    out, depth, cur = [], 0, ''
+    for ch in s:
+        if ch in '([': depth += 1
+        elif ch in ')]': depth -= 1
+        if ch == sep and depth == 0: out.append(cur); cur = ''
+        else: cur += ch
+    out.append(cur); return out
+
+def parse_css(src, base):
+    src = strip_comments(src)
+    rules = []
+    i = 0; n = len(src)
+    while i < n:
+        j = src.find('{', i)
+        if j < 0: break
+        prelude = src[i:j].strip()
+        # find matching brace
+        depth = 1; k = j + 1
+        while k < n and depth:
+            if src[k] == '{': depth += 1
+            elif src[k] == '}': depth -= 1
+            k += 1
+        body = src[j + 1:k - 1]; i = k
+        while prelude.startswith('@import') or prelude.startswith('@charset') or prelude.startswith('@namespace'):
+            semi = prelude.find(';')
+            stmt = prelude[:semi] if semi >= 0 else prelude
+            if stmt.startswith('@import'):
+                m = re.search(r'''(?:url\()?\s*["']?([^"')\s]+)["']?\s*\)?''', stmt[7:])
+                if m: rules += load_sheet(os.path.join(base, m.group(1)))
+            prelude = prelude[semi + 1:].strip() if semi >= 0 else ''
+        if prelude.startswith('@media'):
+            q = prelude[6:].strip().lower()
+            if media_ok(q): rules += parse_css(body, base)
+            continue
+        if prelude.startswith('@supports'):
+            rules += parse_css(body, base); continue
+        if prelude.startswith('@'): continue
+        decls = parse_decls(body)
+        for sel in split_top(prelude, ','):
+            sel = sel.strip()
+            if not sel: continue
+            p = parse_selector(sel)
+            if p is not None: rules.append((p, spec(p), decls))
+    return rules
+
+def media_ok(q):
+    if not q or 'all' in q or 'screen' in q: return 'not' not in q
+    if 'print' in q: return False
+    return True
+
+def load_sheet(path):
+    try:
+        with open(path, encoding='utf-8', errors='replace') as f: src = f.read()
+    except OSError: return []
+    return parse_css(src, os.path.dirname(path))
+
+# selector: list of (combinator, compound); compound = dict
+SIMPLE_RE = re.compile(r'(\*|[A-Za-z][\w-]*)|#([\w-]+)|\.([\w-]+)|\[([^\]]+)\]|::?([\w-]+)(\([^)]*\))?')
+def parse_selector(sel):
+    parts = re.split(r'\s*([>+~])\s*|\s+', sel.strip())
+    out = []; comb = ' '
+    for p in parts:
+        if p is None or p == '': continue
+        if p in '>+~': comb = p; continue
+        comp = {'tag': None, 'ids': [], 'cls': [], 'attrs': [], 'pseudo': []}
+        pos = 0
+        while pos < len(p):
+            m = SIMPLE_RE.match(p, pos)
+            if not m: return None
+            if m.group(1): comp['tag'] = m.group(1).lower() if m.group(1) != '*' else None
+            elif m.group(2): comp['ids'].append(m.group(2))
+            elif m.group(3): comp['cls'].append(m.group(3))
+            elif m.group(4): comp['attrs'].append(m.group(4))
+            elif m.group(5):
+                ps = m.group(5).lower()
+                if ps in ('before', 'after', 'first-line', 'first-letter', 'hover', 'focus', 'active', 'visited', 'selection', 'marker', 'placeholder'):
+                    return None
+                comp['pseudo'].append((ps, m.group(6)))
+            pos = m.end()
+        out.append((comb, comp)); comb = ' '
+    return out or None
+
+def spec(sel):
+    a = b = c = 0
+    for _, comp in sel:
+        a += len(comp['ids']); b += len(comp['cls']) + len(comp['attrs']) + len(comp['pseudo'])
+        if comp['tag']: c += 1
+    return (a, b, c)
+
+def elem_children(n): return [c for c in n.children if not c.is_text()]
+
+def match_comp(el, comp):
+    if el.is_text() or el.tag.startswith('#'): return False
+    if comp['tag'] and comp['tag'] != el.tag: return False
+    if comp['ids'] and any(el.attrs.get('id') != i for i in comp['ids']): return False
+    if comp['cls']:
+        cl = el.classes()
+        if any(c not in cl for c in comp['cls']): return False
+    for a in comp['attrs']:
+        m = re.match(r'\s*([\w-]+)\s*(?:([~|^$*]?=)\s*["\']?([^"\']*)["\']?)?\s*$', a)
+        if not m: return False
+        k, op, v = m.group(1).lower(), m.group(2), m.group(3)
+        if k not in el.attrs: return False
+        av = el.attrs[k]
+        if op == '=' and av != v: return False
+        if op == '~=' and v not in av.split(): return False
+        if op == '^=' and not av.startswith(v): return False
+        if op == '$=' and not av.endswith(v): return False
+        if op == '*=' and v not in av: return False
+        if op == '|=' and not (av == v or av.startswith(v + '-')): return False
+    for ps, arg in comp['pseudo']:
+        sibs = elem_children(el.parent) if el.parent else [el]
+        if ps == 'first-child' and sibs[0] is not el: return False
+        elif ps == 'last-child' and sibs[-1] is not el: return False
+        elif ps == 'only-child' and len(sibs) != 1: return False
+        elif ps == 'root' and el.tag != 'html': return False
+        elif ps == 'nth-child':
+            idx = sibs.index(el) + 1
+            if not nth_ok(arg.strip('()').strip(), idx): return False
+        elif ps == 'not':
+            inner = parse_selector(arg.strip('()'))
+            if inner and match_sel(el, inner): return False
+        elif ps in ('link', 'first-of-type', 'last-of-type', 'empty', 'nth-of-type', 'nth-last-child', 'lang', 'checked', 'disabled', 'enabled', 'is', 'where', 'has'):
+            if ps == 'empty':
+                if el.children: return False
+            elif ps == 'first-of-type':
+                if [s for s in sibs if s.tag == el.tag][0] is not el: return False
+            elif ps == 'last-of-type':
+                if [s for s in sibs if s.tag == el.tag][-1] is not el: return False
+            elif ps in ('is', 'where'):
+                if not any((ps2 := parse_selector(s)) and match_sel(el, ps2) for s in split_top(arg.strip('()'), ',')): return False
+            else: return False
+        else: return False
+    return True
+
+def nth_ok(expr, idx):
+    expr = expr.replace(' ', '').lower()
+    if expr == 'odd': expr = '2n+1'
+    if expr == 'even': expr = '2n'
+    m = re.match(r'^([+-]?\d*)n([+-]\d+)?$', expr)
+    if m:
+        a = m.group(1); a = 1 if a in ('', '+') else -1 if a == '-' else int(a)
+        b = int(m.group(2) or 0)
+        if a == 0: return idx == b
+        return (idx - b) % a == 0 and (idx - b) / a >= 0
+    try: return idx == int(expr)
+    except ValueError: return False
+
+def match_sel(el, sel, k=None):
+    if k is None: k = len(sel) - 1
+    comb, comp = sel[k]
+    if not match_comp(el, comp): return False
+    if k == 0: return True
+    if comb == ' ':
+        p = el.parent
+        while p is not None:
+            if match_sel(p, sel, k - 1): return True
+            p = p.parent
+        return False
+    if comb == '>':
+        return el.parent is not None and match_sel(el.parent, sel, k - 1)
+    sibs = elem_children(el.parent) if el.parent else [el]
+    idx = sibs.index(el)
+    if comb == '+':
+        return idx > 0 and match_sel(sibs[idx - 1], sel, k - 1)
+    if comb == '~':
+        return any(match_sel(s, sel, k - 1) for s in sibs[:idx])
+    return False
+
+UA_CSS = '''
+html, address, blockquote, body, dd, div, dl, dt, fieldset, form, frame, frameset, h1, h2, h3, h4, h5, h6, noframes, ol, p, ul, center, dir, hr, menu, pre, header, footer, section, article, aside, nav, main, figure, figcaption, details, summary, legend { display: block }
+li { display: list-item }
+head, script, style, link, meta, title, template, base, noscript, datalist, param { display: none }
+table { display: table; border-spacing: 2px }
+tr { display: table-row } td, th { display: table-cell; padding: 1px } tbody, thead, tfoot { display: table-row-group }
+body { margin: 8px }
+h1 { font-size: 2em; margin: .67em 0; font-weight: bold } h2 { font-size: 1.5em; margin: .83em 0; font-weight: bold }
+h3 { font-size: 1.17em; margin: 1em 0; font-weight: bold } h4 { margin: 1.33em 0; font-weight: bold }
+h5 { font-size: .83em; margin: 1.67em 0; font-weight: bold } h6 { font-size: .67em; margin: 2.33em 0; font-weight: bold }
+p, blockquote, ul, ol, dl, figure, pre { margin: 1em 0 } blockquote, figure { margin-left: 40px; margin-right: 40px }
+ul, ol { padding-left: 40px } dd { margin-left: 40px }
+pre { white-space: pre; font-family: monospace } b, strong, th { font-weight: bold }
+hr { border: 1px inset gray; margin: .5em auto }
+img { display: inline-block }
+'''
+UA_RULES = None
+
+INHERITED = {'text-transform', 'text-indent', 'color', 'font-size', 'font-family', 'font-weight', 'font-style', 'line-height', 'white-space', 'text-align', 'visibility', 'direction', 'letter-spacing', 'word-spacing', 'font', 'list-style-type', 'border-spacing', 'writing-mode'}
+BOX_SIDES = ('top', 'right', 'bottom', 'left')
+
+def expand(k, v):
+    vals = split_ws(v)
+    if k in ('margin', 'padding'):
+        return [(f'{k}-{s}', x) for s, x in zip(BOX_SIDES, four(vals))]
+    if k == 'border-width' or k == 'border-style' or k == 'border-color':
+        what = k.split('-')[1]
+        return [(f'border-{s}-{what}', x) for s, x in zip(BOX_SIDES, four(vals))]
+    if k in ('border', 'border-top', 'border-right', 'border-bottom', 'border-left'):
+        sides = BOX_SIDES if k == 'border' else (k.split('-')[1],)
+        w, st, c = 'medium', 'none', 'currentcolor'
+        for x in vals:
+            xl = x.lower()
+            if xl in ('none', 'hidden', 'solid', 'dashed', 'dotted', 'double', 'groove', 'ridge', 'inset', 'outset'): st = xl
+            elif re.match(r'^[\d.]', xl) or xl in ('thin', 'medium', 'thick'): w = x
+            else: c = x
+        out = []
+        for s in sides: out += [(f'border-{s}-width', w), (f'border-{s}-style', st), (f'border-{s}-color', c)]
+        return out
+    if k == 'background':
+        col = None; im = 'none'; rep = 'repeat'
+        for x in vals:
+            if parse_color(x) is not None: col = x
+            elif x.lower().startswith('url('): im = x
+            elif x.lower() in ('no-repeat', 'repeat-x', 'repeat-y', 'repeat'): rep = x.lower()
+        return [('background-color', col or 'transparent'), ('background-image', im), ('background-repeat', rep)]
+    if k == 'font':
+        out = []
+        rest = vals[:]
+        while rest and rest[0].lower() in ('italic', 'normal', 'bold', 'oblique', 'small-caps', 'bolder', 'lighter') or (rest and re.match(r'^\d00$', rest[0])):
+            x = rest.pop(0)
+            if x.lower() in ('bold', 'bolder') or re.match(r'^[6-9]00$', x): out.append(('font-weight', 'bold'))
+            if x.lower() in ('italic', 'oblique'): out.append(('font-style', 'italic'))
+        if rest:
+            sz = rest.pop(0)
+            if '/' in sz:
+                sz, lh = sz.split('/', 1); out.append(('line-height', lh or (rest.pop(0) if rest else 'normal')))
+            elif rest and rest[0].startswith('/'):
+                lh = rest.pop(0)[1:] or (rest.pop(0) if rest else 'normal'); out.append(('line-height', lh))
+            else: out.append(('line-height', 'normal'))
+            out.append(('font-size', sz))
+            if rest: out.append(('font-family', ' '.join(rest)))
+        return out
+    if k == 'inset':
+        return [(s, x) for s, x in zip(BOX_SIDES, four(vals))]
+    return [(k, v)]
+
+def split_ws(v): return [x for x in re.split(r'\s+(?![^()]*\))', v.strip()) if x]
+def four(v):
+    if len(v) == 1: return v * 4
+    if len(v) == 2: return [v[0], v[1], v[0], v[1]]
+    if len(v) == 3: return [v[0], v[1], v[2], v[1]]
+    return v[:4]
+
+NAMED = {'black': (0, 0, 0), 'white': (255, 255, 255), 'red': (255, 0, 0), 'green': (0, 128, 0), 'blue': (0, 0, 255),
+         'lime': (0, 255, 0), 'yellow': (255, 255, 0), 'aqua': (0, 255, 255), 'cyan': (0, 255, 255), 'fuchsia': (255, 0, 255),
+         'magenta': (255, 0, 255), 'gray': (128, 128, 128), 'grey': (128, 128, 128), 'silver': (192, 192, 192),
+         'maroon': (128, 0, 0), 'olive': (128, 128, 0), 'navy': (0, 0, 128), 'purple': (128, 0, 128), 'teal': (0, 128, 128),
+         'orange': (255, 165, 0), 'pink': (255, 192, 203), 'brown': (165, 42, 42), 'darkgreen': (0, 100, 0),
+         'lightgreen': (144, 238, 144), 'lightgray': (211, 211, 211), 'lightgrey': (211, 211, 211), 'gold': (255, 215, 0),
+         'darkblue': (0, 0, 139), 'orchid': (218, 112, 214), 'tan': (210, 180, 140), 'wheat': (245, 222, 179),
+         'skyblue': (135, 206, 235), 'lightblue': (173, 216, 230), 'cornflowerblue': (100, 149, 237), 'indigo': (75, 0, 130),
+         'violet': (238, 130, 238), 'salmon': (250, 128, 114), 'coral': (255, 127, 80), 'tomato': (255, 99, 71),
+         'darkgray': (169, 169, 169), 'darkgrey': (169, 169, 169), 'darkred': (139, 0, 0), 'khaki': (240, 230, 140),
+         'hotpink': (255, 105, 180), 'limegreen': (50, 205, 50), 'royalblue': (65, 105, 225), 'steelblue': (70, 130, 180),
+         'seagreen': (46, 139, 87), 'crimson': (220, 20, 60), 'chocolate': (210, 105, 30), 'darkorange': (255, 140, 0),
+         'turquoise': (64, 224, 208), 'plum': (221, 160, 221), 'beige': (245, 245, 220), 'ivory': (255, 255, 240)}
+
+def parse_color(v, cur=(0, 0, 0, 255)):
+    if v is None: return None
+    if isinstance(v, tuple): return v
+    v = v.strip().lower()
+    if v == 'transparent': return (0, 0, 0, 0)
+    if v == 'currentcolor': return cur
+    if v in NAMED: return NAMED[v] + (255,)
+    if v.startswith('#'):
+        h = v[1:]
+        if len(h) in (3, 4): h = ''.join(c * 2 for c in h)
+        if len(h) == 6: h += 'ff'
+        if len(h) == 8 and re.match(r'^[0-9a-f]{8}$', h):
+            return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4, 6))
+        return None
+    m = re.match(r'^rgba?\((.*)\)$', v)
+    if m:
+        parts = [p for p in re.split(r'[\s,/]+', m.group(1).strip()) if p]
+        if len(parts) < 3: return None
+        def ch(p):
+            return round(float(p[:-1]) * 2.55) if p.endswith('%') else round(float(p))
+        try:
+            r, g, b = (max(0, min(255, ch(p))) for p in parts[:3])
+            a = 255
+            if len(parts) > 3:
+                a = parts[3]; a = float(a[:-1]) / 100 if a.endswith('%') else float(a); a = round(max(0, min(1, a)) * 255)
+            return (r, g, b, a)
+        except ValueError: return None
+    m = re.match(r'^hsla?\((.*)\)$', v)
+    if m:
+        parts = [p for p in re.split(r'[\s,/]+', m.group(1).strip()) if p]
+        try:
+            h = float(parts[0].replace('deg', '')) / 360 % 1; s = float(parts[1].rstrip('%')) / 100; l = float(parts[2].rstrip('%')) / 100
+            import colorsys
+            r, g, b = colorsys.hls_to_rgb(h, l, s)
+            a = 255
+            if len(parts) > 3:
+                a = parts[3]; a = float(a[:-1]) / 100 if a.endswith('%') else float(a); a = round(a * 255)
+            return (round(r * 255), round(g * 255), round(b * 255), a)
+        except (ValueError, IndexError): return None
+    return None
+
+def compute_styles(doc, base):
+    global UA_RULES
+    if UA_RULES is None: UA_RULES = parse_css(UA_CSS, base)
+    author = []
+    def collect(n):
+        for c in n.children:
+            if c.is_text(): continue
+            if c.tag == 'style':
+                author.extend(parse_css(''.join(t.text for t in c.children if t.is_text()), base))
+            elif c.tag == 'link' and 'stylesheet' in c.attrs.get('rel', '').lower() and c.attrs.get('href'):
+                href = c.attrs['href'].split('?')[0].split('#')[0]
+                if not href.startswith('http'):
+                    p = os.path.join(base, href) if not href.startswith('/') else os.path.join(WPT_ROOT, href.lstrip('/'))
+                    author.extend(load_sheet(p))
+            collect(c)
+    collect(doc)
+    ua = [(s, sp, d, 0, i) for i, (s, sp, d) in enumerate(UA_RULES)]
+    au = [(s, sp, d, 1, i) for i, (s, sp, d) in enumerate(author)]
+    allr = ua + au
+    def walk(n, pstyle):
+        for c in n.children:
+            if c.is_text(): continue
+            decls = []
+            for s, sp, d, origin, idx in allr:
+                if match_sel(c, s):
+                    for k, v, imp in d: decls.append(((imp, origin, sp, idx), k, v))
+            if 'style' in c.attrs:
+                for k, v, imp in parse_decls(c.attrs['style']): decls.append(((imp, 1, (1, 0, 0, 0), 0), k, v))
+            # presentational hints
+            pres = []
+            if 'bgcolor' in c.attrs: pres.append(('background-color', c.attrs['bgcolor']))
+            if c.tag in ('img', 'table', 'td', 'th', 'div', 'canvas'):
+                for a in ('width', 'height'):
+                    if a in c.attrs: pres.append((a, c.attrs[a] + ('px' if c.attrs[a].isdigit() else '')))
+            if c.tag == 'font' and 'color' in c.attrs: pres.append(('color', c.attrs['color']))
+            if c.tag == 'center' or c.attrs.get('align', '').lower() == 'center': pres.append(('text-align', 'center'))
+            if c.tag == 'table' and 'border' in c.attrs: pres.append(('border', c.attrs['border'] + 'px outset gray'))
+            if c.tag == 'table' and 'cellspacing' in c.attrs: pres.append(('border-spacing', c.attrs['cellspacing'] + 'px'))
+            decls = [((False, 0.5, (0, 0, 0), 0), k, v) for k, v in pres] + decls
+            decls.sort(key=lambda x: (x[0][0], x[0][1], x[0][2], x[0][3]))
+            st = {}
+            for _, k, v in decls:
+                for kk, vv in expand(k, v):
+                    if not valid(kk, vv): continue
+                    st[kk] = vv
+            final = {}
+            for k in INHERITED:
+                if k in pstyle: final[k] = pstyle[k]
+            for k, v in st.items():
+                if v.lower() == 'inherit':
+                    if k in pstyle: final[k] = pstyle[k]
+                    continue
+                if v.lower() in ('initial', 'unset', 'revert'): final.pop(k, None) if v.lower() != 'unset' or k not in INHERITED else None; continue
+                final[k] = v
+            # resolve font-size to px now (needed for em)
+            pfs = pstyle.get('_fs', 16.0)
+            fs = final.get('font-size')
+            if fs is not None and fs is not pstyle.get('font-size'):
+                final['_fs'] = length(fs, pfs, pfs, pfs) if fs not in KEYWORD_SIZES else KEYWORD_SIZES[fs]
+                if final['_fs'] is None: final['_fs'] = pfs
+            else: final['_fs'] = pfs
+            final['font-size'] = final['_fs']
+            col = parse_color(final.get('color', 'black'), pstyle.get('_color', (0, 0, 0, 255)))
+            final['_color'] = col if col else pstyle.get('_color', (0, 0, 0, 255))
+            final['color'] = final['_color']
+            # line-height inherits computed number or length
+            lh = final.get('line-height')
+            if isinstance(lh, str) and lh not in ('normal',):
+                if re.match(r'^[\d.]+$', lh): pass
+                else:
+                    v = length(lh, final['_fs'], final['_fs'], final['_fs'])
+                    if v is not None: final['line-height'] = f'{v}px'
+            c.style = final
+            walk(c, final)
+    rootst = {'_fs': 16.0, '_color': (0, 0, 0, 255)}
+    walk(doc, rootst)
+
+NONNEG = re.compile(r'^(padding-|width$|height$|min-|max-|border-.*-width$|font-size$|line-height$)')
+def valid(k, v):
+    vl = v.strip().lower()
+    if vl in ('inherit', 'initial', 'unset', 'revert'): return True
+    if NONNEG.match(k) and vl.startswith('-'): return False
+    if k.endswith('color') and k != 'color' or k == 'color':
+        return parse_color(vl) is not None or vl == 'currentcolor'
+    if (k.startswith('margin-') or k.startswith('padding-') or k in ('width', 'height', 'top', 'left', 'right', 'bottom')) and vl not in ('auto',):
+        return length(vl, 16, 100) is not None
+    return True
+
+KEYWORD_SIZES = {'xx-small': 9.0, 'x-small': 10.0, 'small': 13.0, 'medium': 16.0, 'large': 18.0, 'x-large': 24.0, 'xx-large': 32.0, 'xxx-large': 48.0}
+
+def length(v, fs, pct_base, rem=16.0):
+    if v is None: return None
+    if isinstance(v, (int, float)): return float(v)
+    v = v.strip().lower()
+    if v in ('auto', 'none', 'normal', ''): return None
+    if v == '0': return 0.0
+    m = re.match(r'^calc\((.*)\)$', v)
+    if m:
+        try:
+            expr = re.sub(r'(-?[\d.]+)(px|em|rem|%|pt|vw|vh|ch|ex|in|cm|mm)?', lambda mm: str(length(mm.group(0), fs, pct_base, rem) or 0), m.group(1))
+            return float(eval(expr, {'__builtins__': {}}))
+        except Exception: return None
+    m = re.match(r'^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(px|em|rem|%|pt|pc|vw|vh|vmin|vmax|ch|ex|in|cm|mm|q)?$', v)
+    if not m:
+        if v in ('thin',): return 1.0
+        if v in ('medium',): return 3.0
+        if v in ('thick',): return 5.0
+        return None
+    x = float(m.group(1)); u = m.group(2) or 'px'
+    if u == 'px': return x
+    if u == 'em': return x * fs
+    if u == 'rem': return x * 16.0
+    if u == '%': return None if pct_base is None else x * pct_base / 100
+    if u == 'pt': return x * 4 / 3
+    if u == 'pc': return x * 16
+    if u == 'in': return x * 96
+    if u == 'cm': return x * 96 / 2.54
+    if u == 'mm': return x * 96 / 25.4
+    if u == 'q': return x * 96 / 101.6
+    if u == 'vw': return x * VW / 100
+    if u == 'vh': return x * VH / 100
+    if u == 'vmin': return x * min(VW, VH) / 100
+    if u == 'vmax': return x * max(VW, VH) / 100
+    if u == 'ch': return x * fs * 0.5
+    if u == 'ex': return x * fs * 0.5
+    return None
+
+# ---------------------------------------------------------------- fonts
+FONT_CACHE = {}
+AHEM = None
+def font_for(st):
+    fam = str(st.get('font-family', 'serif')).lower()
+    size = st['_fs']
+    bold = st.get('font-weight', 'normal') in ('bold', 'bolder', '700', '800', '900')
+    if 'ahem' in fam: return ('ahem', size)
+    if 'mono' in fam: path = 'dejavu/DejaVuSansMono' + ('-Bold' if bold else '')
+    elif 'sans' in fam or 'arial' in fam or 'helvetica' in fam or 'verdana' in fam: path = 'liberation/LiberationSans-' + ('Bold' if bold else 'Regular')
+    else: path = 'liberation/LiberationSerif-' + ('Bold' if bold else 'Regular')
+    key = (path, round(size))
+    if key not in FONT_CACHE:
+        try: FONT_CACHE[key] = ImageFont.truetype(f'/usr/share/fonts/truetype/{path}.ttf', max(1, round(size)))
+        except OSError: FONT_CACHE[key] = ImageFont.load_default()
+    return FONT_CACHE[key]
+
+def text_width(font, s):
+    if isinstance(font, tuple): return font[1] * len(s)
+    return font.getlength(s)
+
+# ---------------------------------------------------------------- layout
+class Box:
+    def __init__(self, node, kind):
+        self.node = node; self.kind = kind; self.children = []
+        self.x = self.y = self.w = self.h = 0.0
+        self.m = [0.0] * 4; self.p = [0.0] * 4; self.b = [0.0] * 4
+        self.lines = []  # for inline formatting: list of (x, y, text, font, color) and rects
+
+def st_of(n): return n.style if not n.is_text() else n.parent.style
+
+def disp(n):
+    if n.is_text(): return 'inline'
+    return str(n.style.get('display', 'inline')).lower().split()[0]
+
+def edges(st, cb_w, prefix):
+    fs = st['_fs']
+    out = []
+    for s in BOX_SIDES:
+        if prefix == 'border':
+            style = str(st.get(f'border-{s}-style', 'none')).lower()
+            if style in ('none', 'hidden'): out.append(0.0); continue
+            out.append(length(st.get(f'border-{s}-width', 'medium'), fs, cb_w) or 0.0)
+        else:
+            v = length(st.get(f'{prefix}-{s}', '0'), fs, cb_w)
+            out.append(v or 0.0)
+    return out
+
+class Ctx:
+    def __init__(self): self.paint = []  # display list
+CTX = None
+
+def line_height(st):
+    lh = st.get('line-height', 'normal'); fs = st['_fs']
+    if isinstance(lh, str) and re.match(r'^[\d.]+$', lh): return float(lh) * fs
+    v = length(lh, fs, fs) if isinstance(lh, str) and lh != 'normal' else None
+    if v is not None: return v
+    fam = str(st.get('font-family', '')).lower()
+    if 'ahem' in fam: return fs
+    f = font_for(st); a, d = f.getmetrics()
+    return a + d
+
+def layout_block(node, x, y, cb_w, cb_h=None):
+    """Lay out a block-level element node with its border-box at (x, y) in a containing block of width cb_w.
+    Returns height of margin box consumed (with collapsing simplified)."""
+    st = node.style
+    fs = st['_fs']
+    m = [length(st.get(f'margin-{s}', '0'), fs, cb_w) for s in BOX_SIDES]
+    p = edges(st, cb_w, 'padding'); b = edges(st, cb_w, 'border')
+    width = length(st.get('width', 'auto'), fs, cb_w)
+    bs = str(st.get('box-sizing', 'content-box')).lower()
+    minw = length(st.get('min-width'), fs, cb_w); maxw = length(st.get('max-width'), fs, cb_w)
+    if width is not None and bs == 'border-box': width = max(0, width - p[1] - p[3] - b[1] - b[3])
+    if width is not None:
+        if maxw is not None: width = min(width, maxw if bs != 'border-box' else maxw - p[1] - p[3] - b[1] - b[3])
+        if minw is not None: width = max(width, minw if bs != 'border-box' else minw - p[1] - p[3] - b[1] - b[3])
+        ml, mr = m[3], m[1]
+        rest = cb_w - width - p[1] - p[3] - b[1] - b[3]
+        if ml is None and mr is None: ml = mr = rest / 2
+        elif ml is None: ml = rest - mr
+        elif mr is None: mr = rest - ml
+        m[3], m[1] = ml, mr
+    else:
+        m = [v or 0.0 for v in m]
+        width = cb_w - m[1] - m[3] - p[1] - p[3] - b[1] - b[3]
+        if maxw is not None and width > maxw: width = maxw
+        if minw is not None and width < minw: width = minw
+    m = [v or 0.0 for v in m]
+    node._absorb = False
+    if b[0] == 0 and p[0] == 0 and not is_bfc(node):
+        cm = collapsed_top(node, width)
+        if cm is not None:
+            m[0] = mcombine(m[0], cm); node._absorb = True
+    bx = x + m[3]; by = y + m[0]
+    cx = bx + b[3] + p[3]; cy = by + b[0] + p[0]
+    height_spec = length(st.get('height', 'auto'), fs, cb_h)
+    if height_spec is not None and bs == 'border-box': height_spec = max(0, height_spec - p[0] - p[2] - b[0] - b[2])
+    paint_idx = len(CTX.paint)
+    CTX.paint.append(None)  # placeholder for background/border
+    nfl = len(FLOAT_RECTS)
+    clip = str(st.get('overflow', 'visible')).split()[0] in ('hidden', 'clip', 'scroll', 'auto')
+    if clip: clip_idx = len(CTX.paint); CTX.paint.append(None)
+    if disp(node) == 'list-item' and str(st.get('list-style-type', 'disc')) != 'none':
+        CTX.paint.append(('marker', cx, cy, st))
+    content_h = layout_children(node, cx, cy, width, height_spec)
+    bfc = str(st.get('overflow', 'visible')) != 'visible' or str(st.get('float', 'none')) != 'none' or disp(node) in ('inline-block', 'flow-root', 'table-cell') or str(st.get('position', 'static')) in ('absolute', 'fixed') or node.tag == 'html'
+    if bfc and len(FLOAT_RECTS) > nfl:
+        content_h = max(content_h, max(r[4] for r in FLOAT_RECTS[nfl:]) - cy)
+    h = height_spec if height_spec is not None else content_h
+    minh = length(st.get('min-height'), fs, cb_h); maxh = length(st.get('max-height'), fs, cb_h)
+    if maxh is not None: h = min(h, maxh)
+    if minh is not None: h = max(h, minh)
+    bw = width + p[1] + p[3] + b[1] + b[3]; bh = h + p[0] + p[2] + b[0] + b[2]
+    CTX.paint[paint_idx] = ('box', bx, by, bw, bh, b, st)
+    node._pbox = (bx + b[3], by + b[0], bw - b[1] - b[3], bh - b[0] - b[2])
+    if clip:
+        CTX.paint[clip_idx] = ('clippush', bx + b[3], by + b[0], bw - b[1] - b[3], bh - b[0] - b[2])
+        CTX.paint.append(('clippop', 0, 0))
+    if node.tag == 'img': CTX.paint.append(('img', cx, cy, width, h, node))
+    if str(st.get('position', 'static')) == 'relative':
+        dx = length(st.get('left', 'auto'), fs, cb_w)
+        if dx is None:
+            r = length(st.get('right', 'auto'), fs, cb_w); dx = -r if r is not None else 0
+        dy = length(st.get('top', 'auto'), fs, cb_h)
+        if dy is None:
+            r = length(st.get('bottom', 'auto'), fs, cb_h); dy = -r if r is not None else 0
+        if dx or dy: shift_paint(paint_idx, dy, dx)
+    return m, bh
+
+def mcombine(a, b): return max(a, b, 0) + min(a, b, 0)
+
+def is_bfc(node):
+    st = node.style
+    return (str(st.get('overflow', 'visible')) != 'visible' or str(st.get('float', 'none')) != 'none'
+            or disp(node) in ('inline-block', 'flow-root', 'table-cell', 'flex', 'grid', 'table')
+            or str(st.get('position', 'static')) in ('absolute', 'fixed') or node.tag == 'html')
+
+def collapsed_top(node, width):
+    for c in node.children:
+        if c.is_text():
+            if c.text.strip(' \t\n\r\f'): return None
+            continue
+        if disp(c) == 'none' or positioned_out(c): continue
+        if not is_blockish(c) or disp(c) not in ('block', 'list-item'): return None
+        st = c.style
+        mt = length(st.get('margin-top', '0'), st['_fs'], width) or 0.0
+        if edges(st, width, 'border')[0] == 0 and edges(st, width, 'padding')[0] == 0 and not is_bfc(c):
+            inner = collapsed_top(c, width)
+            if inner is not None: mt = mcombine(mt, inner)
+        return mt
+    return None
+
+def is_blockish(n):
+    d = disp(n)
+    return d in ('block', 'list-item', 'table', 'flex', 'grid', 'flow-root', 'table-row-group', 'table-row', 'table-cell')
+
+def positioned_out(n):
+    if n.is_text(): return False
+    return str(n.style.get('position', 'static')) in ('absolute', 'fixed') or str(n.style.get('float', 'none')) in ('left', 'right')
+
+def layout_children(node, cx, cy, width, height_spec):
+    d = disp(node)
+    if d in ('flex', 'inline-flex'): return layout_flex(node, cx, cy, width, height_spec)
+    if d in ('grid', 'inline-grid'): return layout_grid(node, cx, cy, width, height_spec)
+    if d == 'table': return layout_table(node, cx, cy, width)
+    kids = [c for c in node.children if c.is_text() or disp(c) != 'none']
+    if any(not c.is_text() and is_blockish(c) and not positioned_out(c) for c in kids):
+        # block formatting: group inline runs into anonymous blocks
+        y = cy; prev_mb = 0.0; first = True
+        run = []
+        def flush_run():
+            nonlocal y, prev_mb, first
+            if run and any(not (r.is_text() and not r.text.strip()) for r in run):
+                y += prev_mb
+                h = layout_inline(run, node.style, cx, y, width)
+                y += h; prev_mb = 0.0; first = False
+            run.clear()
+        for c in kids:
+            if positioned_out(c):
+                if str(c.style.get('position', 'static')) in ('absolute', 'fixed'):
+                    ABS.append((c, cx, y)); continue
+                run.append(c); continue
+            if c.is_text() or not is_blockish(c):
+                run.append(c); continue
+            flush_run()
+            # margin collapsing between siblings
+            cy2 = clear_y(c, y + max(prev_mb, 0))
+            if cy2 > y + max(prev_mb, 0): y = cy2; prev_mb = 0.0
+            saved = len(CTX.paint)
+            m, bh = layout_block(c, cx, y, width, height_spec)
+            a, b2 = prev_mb, m[0]
+            gap = max(a, b2, 0) + min(a, b2, 0)
+            if first and getattr(node, '_absorb', False): gap = 0.0
+            shift = gap - m[0]
+            if shift: shift_paint(saved, shift)
+            y += gap + bh
+            prev_mb = m[2]; first = False
+        flush_run()
+        return y - cy + max(prev_mb, 0)
+    return layout_inline(kids, node.style, cx, cy, width)
+
+def shift_paint(start, dy, dx=0):
+    for i in range(start, len(CTX.paint)):
+        it = CTX.paint[i]
+        if it is None: continue
+        CTX.paint[i] = (it[0], it[1] + dx, it[2] + dy) + it[3:]
+
+def tracks(v, fs, base):
+    v = str(v or 'none').strip()
+    if v in ('none', ''): return []
+    v = re.sub(r'repeat\(\s*(\d+)\s*,([^()]*(?:\([^)]*\)[^()]*)*)\)', lambda m: ' '.join([m.group(2).strip()] * int(m.group(1))), v)
+    v = re.sub(r'\[[^\]]*\]', ' ', v)
+    out = []
+    for t in split_ws(v):
+        t = t.lower()
+        if t.endswith('fr'):
+            try: out.append(('fr', float(t[:-2]))); continue
+            except ValueError: pass
+        mm = re.match(r'minmax\(([^,]+),([^)]+)\)', t)
+        if mm:
+            hi = mm.group(2).strip()
+            if hi.endswith('fr'): out.append(('fr', float(hi[:-2]))); continue
+            t = hi
+        L = length(t, fs, base)
+        out.append(('px', L) if L is not None else ('auto', 0))
+    return out
+
+def grid_line(v):
+    v = str(v or 'auto').strip()
+    m = re.match(r'^(-?\d+)\s*(?:/\s*(?:span\s+(\d+)|(-?\d+)))?$', v)
+    if m:
+        a = int(m.group(1))
+        if m.group(2): return a, int(m.group(2))
+        if m.group(3): return a, max(1, int(m.group(3)) - a)
+        return a, 1
+    m = re.match(r'^span\s+(\d+)$', v)
+    if m: return None, int(m.group(1))
+    return None, 1
+
+def layout_grid(node, cx, cy, width, height_spec):
+    st = node.style; fs = st['_fs']
+    kids = [c for c in node.children if not c.is_text() and disp(c) != 'none' and str(c.style.get('position', 'static')) not in ('absolute', 'fixed')]
+    gap = st.get('gap', st.get('grid-gap', '0'))
+    gp = split_ws(str(gap)) or ['0']
+    rg = length(st.get('row-gap', st.get('grid-row-gap', gp[0])), fs, height_spec) or 0
+    cg = length(st.get('column-gap', st.get('grid-column-gap', gp[-1])), fs, width) or 0
+    cols = tracks(st.get('grid-template-columns'), fs, width) or [('auto', 0)]
+    rows = tracks(st.get('grid-template-rows'), fs, height_spec)
+    nc = len(cols)
+    # placement
+    occ = set(); place = []; r = c = 0
+    for k in kids:
+        cs, cspan = grid_line(k.style.get('grid-column', k.style.get('grid-column-start')))
+        rs, rspan = grid_line(k.style.get('grid-row', k.style.get('grid-row-start')))
+        if cs is not None: cc = (cs - 1) if cs > 0 else nc + cs
+        if rs is not None: rr = rs - 1
+        if cs is None or rs is None:
+            guard = 0
+            while True:
+                guard += 1
+                if guard > 2000: cc2 = cc if cs is not None else c; rr2 = rr if rs is not None else r; break
+                cc2 = cc if cs is not None else c
+                rr2 = rr if rs is not None else r
+                if cc2 + cspan > nc and cs is None: c = 0; r += 1; continue
+                if all((rr2 + i, cc2 + j) not in occ for i in range(rspan) for j in range(cspan)): break
+                if cs is None: c += 1
+                else: r += 1
+            cc, rr = cc2, rr2
+        if rr < 0: rr = max(0, len(rows) + 1 + rr)
+        cc = max(0, cc)
+        nc = max(nc, cc + cspan)
+        for i in range(rspan):
+            for j in range(cspan): occ.add((rr + i, cc + j))
+        place.append((k, rr, cc, rspan, cspan))
+        if cs is None: c = cc + cspan
+    while len(cols) < nc: cols.append(('auto', 0))
+    nr = max([p[1] + p[3] for p in place] + [len(rows), 0])
+    auto_rows = tracks(st.get('grid-auto-rows'), fs, height_spec)
+    while len(rows) < nr: rows.append(auto_rows[0] if auto_rows else ('auto', 0))
+    colw = [t[1] if t[0] == 'px' else 0.0 for t in cols]
+    for k, rr, cc, rs_, cs_ in place:
+        if cs_ == 1 and cols[cc][0] == 'auto':
+            w = length(k.style.get('width', 'auto'), k.style['_fs'], width)
+            w = w if w is not None else shrink_width(k, width)
+            colw[cc] = max(colw[cc], w + sum(edges(k.style, width, 'padding')[1::2]) + sum(edges(k.style, width, 'border')[1::2]))
+    free = width - sum(colw) - cg * (nc - 1)
+    tfr = sum(t[1] for t in cols if t[0] == 'fr')
+    if tfr > 0:
+        for i, t in enumerate(cols):
+            if t[0] == 'fr': colw[i] = max(0, free) * t[1] / max(1.0, tfr)
+    elif free > 0 and any(t[0] == 'auto' for t in cols) and str(st.get('justify-content', 'normal')) in ('normal', 'stretch'):
+        na = sum(1 for t in cols if t[0] == 'auto')
+        for i, t in enumerate(cols):
+            if t[0] == 'auto': colw[i] += free / na
+    colx = [cx]
+    for w in colw: colx.append(colx[-1] + w + cg)
+    rowh = [t[1] if t[0] == 'px' else 0.0 for t in rows]
+    for k, rr, cc, rs_, cs_ in place:
+        if rs_ == 1 and rows[rr][0] != 'px':
+            w = colx[cc + cs_] - colx[cc] - cg
+            m, bh = measure(k, max(0, w - sum(edges(k.style, width, 'padding')[1::2]) - sum(edges(k.style, width, 'border')[1::2])))
+            rowh[rr] = max(rowh[rr], bh + m[0] + m[2])
+    if height_spec is not None and any(t[0] == 'fr' for t in rows):
+        freeh = height_spec - sum(rowh) - rg * (nr - 1); trf = sum(t[1] for t in rows if t[0] == 'fr')
+        for i, t in enumerate(rows):
+            if t[0] == 'fr': rowh[i] = max(0, freeh) * t[1] / max(1.0, trf)
+    rowy = [cy]
+    for h in rowh: rowy.append(rowy[-1] + h + rg)
+    for k, rr, cc, rs_, cs_ in place:
+        w = colx[cc + cs_] - colx[cc] - cg; h = rowy[rr + rs_] - rowy[rr] - rg
+        k.style = dict(k.style)
+        pw = sum(edges(k.style, width, 'padding')[1::2]) + sum(edges(k.style, width, 'border')[1::2])
+        ph = sum(edges(k.style, width, 'padding')[0::2]) + sum(edges(k.style, width, 'border')[0::2])
+        mg = [length(k.style.get(f'margin-{x}', '0'), k.style['_fs'], width) or 0 for x in BOX_SIDES]
+        if length(k.style.get('width', 'auto'), k.style['_fs'], w) is None: k.style['width'] = f'{max(0, w - pw - mg[1] - mg[3])}px'
+        al = str(k.style.get('align-self', st.get('align-items', 'stretch')))
+        if al in ('stretch', 'normal', 'auto') and length(k.style.get('height', 'auto'), k.style['_fs'], None) is None:
+            k.style['height'] = f'{max(0, h - ph - mg[0] - mg[2])}px'
+        layout_block(k, colx[cc], rowy[rr], w)
+    return rowy[-1] - cy - (rg if nr else 0)
+
+def measure(n, w):
+    global CTX
+    saved = CTX; CTX = Ctx()
+    n.style = dict(n.style); old = n.style.get('width'); n.style['width'] = f'{w}px'
+    m, bh = layout_block(n, 0, 0, w)
+    CTX = saved
+    return m, bh
+
+def layout_flex(node, cx, cy, width, height_spec):
+    kids = [c for c in node.children if not c.is_text() and disp(c) != 'none' and str(c.style.get('position', 'static')) not in ('absolute', 'fixed')]
+    for c in node.children:
+        if not c.is_text() and str(c.style.get('position', 'static')) in ('absolute', 'fixed'): ABS.append((c, cx, cy))
+    st = node.style
+    direction = str(st.get('flex-direction', 'row'))
+    jc = str(st.get('justify-content', 'flex-start')); ai = str(st.get('align-items', 'stretch'))
+    def flexprops(c):
+        cs = c.style; g, sh, basis = 0.0, 1.0, 'auto'
+        if 'flex' in cs:
+            v = str(cs['flex']).split()
+            if v == ['none']: g, sh = 0.0, 0.0
+            elif v == ['auto']: g, sh = 1.0, 1.0
+            else:
+                try:
+                    g = float(v[0]); sh = 1.0; basis = '0px'
+                    if len(v) > 1:
+                        try: sh = float(v[1]); basis = v[2] if len(v) > 2 else '0px'
+                        except ValueError: basis = v[1]
+                except ValueError: basis = v[0]; g = 1.0
+        g = float(cs.get('flex-grow', g)); sh = float(cs.get('flex-shrink', sh)); basis = cs.get('flex-basis', basis)
+        return g, sh, basis
+    if direction.startswith('column'):
+        y = cy; items = []
+        for c in kids:
+            m, bh = layout_block(c, cx, y, width)
+            y += m[0] + bh + m[2]
+        return y - cy
+    items = []
+    for c in kids:
+        g, sh, basis = flexprops(c); fs = c.style['_fs']
+        pw = sum(edges(c.style, width, 'padding')[1::2]) + sum(edges(c.style, width, 'border')[1::2])
+        mg = [length(c.style.get(f'margin-{x}', '0'), fs, width) or 0 for x in BOX_SIDES]
+        b = length(basis, fs, width) if basis not in ('auto', 'content') else None
+        if b is None: b = length(c.style.get('width', 'auto'), fs, width)
+        if b is None: b = shrink_width(c, width)
+        items.append([c, g, sh, b, pw, mg])
+    free = width - sum(it[3] + it[4] + it[5][1] + it[5][3] for it in items)
+    if free > 0 and sum(it[1] for it in items) > 0:
+        tg = sum(it[1] for it in items)
+        for it in items: it[3] += free * it[1] / tg
+        free = 0
+    elif free < 0 and sum(it[2] * it[3] for it in items) > 0:
+        ts = sum(it[2] * it[3] for it in items)
+        for it in items: it[3] = max(0, it[3] + free * it[2] * it[3] / ts)
+        free = 0
+    heights = []
+    for c, g, sh, b, pw, mg in items:
+        m, bh = measure(c, b)
+        heights.append(bh + mg[0] + mg[2])
+    cross = height_spec if height_spec is not None else max(heights + [0])
+    n = len(items); x = cx; gap = 0.0
+    if free > 0 and n:
+        if jc in ('flex-end', 'end', 'right'): x += free
+        elif jc == 'center': x += free / 2
+        elif jc == 'space-between' and n > 1: gap = free / (n - 1)
+        elif jc == 'space-around': gap = free / n; x += gap / 2
+        elif jc == 'space-evenly': gap = free / (n + 1); x += gap
+    for (c, g, sh, b, pw, mg), hh in zip(items, heights):
+        al = str(c.style.get('align-self', 'auto')); al = ai if al == 'auto' else al
+        c.style = dict(c.style); c.style['width'] = f'{b}px'
+        yy = cy
+        if al == 'stretch' and length(c.style.get('height', 'auto'), c.style['_fs'], None) is None:
+            ph = sum(edges(c.style, width, 'padding')[0::2]) + sum(edges(c.style, width, 'border')[0::2])
+            c.style['height'] = f'{max(0, cross - ph - mg[0] - mg[2])}px'
+        elif al in ('center',): yy += (cross - hh) / 2
+        elif al in ('flex-end', 'end'): yy += cross - hh
+        layout_block(c, x, yy, b + pw + mg[1] + mg[3])
+        x += b + pw + mg[1] + mg[3] + gap
+    return cross
+
+def shrink_width(n, avail):
+    if n.is_text():
+        f = font_for(n.parent.style)
+        return text_width(f, re.sub(r'\s+', ' ', n.text).strip())
+    w = length(n.style.get('width', 'auto'), n.style['_fs'], avail)
+    if w is not None: return w
+    tot = 0.0; best = 0.0
+    for c in n.children:
+        if not c.is_text() and disp(c) == 'none': continue
+        cw = shrink_width(c, avail)
+        if not c.is_text():
+            cw += sum(edges(c.style, avail, 'padding')[1::2]) + sum(edges(c.style, avail, 'border')[1::2])
+            cw += sum((length(c.style.get(f'margin-{s}', '0'), c.style['_fs'], avail) or 0) for s in ('left', 'right'))
+        if not c.is_text() and is_blockish(c): best = max(best, cw)
+        else: tot += cw
+    return min(avail, max(best, tot))
+
+def layout_table(node, cx, cy, width):
+    rows = []
+    def find_rows(n):
+        for c in n.children:
+            if c.is_text(): continue
+            if c.tag == 'tr' or disp(c) == 'table-row': rows.append(c)
+            elif disp(c) in ('table-row-group', 'table-header-group', 'table-footer-group') or c.tag in ('tbody', 'thead', 'tfoot'): find_rows(c)
+            elif disp(c) == 'table-cell': rows.append(n) if n not in rows else None
+    find_rows(node)
+    sp = length(str(node.style.get('border-spacing', '2px')).split()[0], node.style['_fs'], width) or 0
+    if str(node.style.get('border-collapse', 'separate')) == 'collapse': sp = 0
+    grid = [[c for c in r.children if not c.is_text() and disp(c) != 'none'] for r in rows]
+    ncol = max([len(g) for g in grid] + [0])
+    colw = [0.0] * ncol
+    for g in grid:
+        for k, c in enumerate(g):
+            w = length(c.style.get('width', 'auto'), c.style['_fs'], width)
+            w = w if w is not None else shrink_width(c, width)
+            w += sum(edges(c.style, width, 'padding')[1::2]) + sum(edges(c.style, width, 'border')[1::2])
+            colw[k] = max(colw[k], w)
+    tw = length(node.style.get('width', 'auto'), node.style['_fs'], width)
+    if tw is not None and ncol:
+        extra = tw - sum(colw) - sp * (ncol + 1)
+        if extra > 0: colw = [c + extra / ncol for c in colw]
+    y = cy + sp
+    for r, g in zip(rows, grid):
+        if not g: continue
+        x = cx + sp; rh = 0.0; placed = []
+        for k, c in enumerate(g):
+            pw = sum(edges(c.style, width, 'padding')[1::2]) + sum(edges(c.style, width, 'border')[1::2])
+            c.style = dict(c.style); c.style['width'] = f'{max(0, colw[k] - pw)}px'
+            idx = len(CTX.paint)
+            m, bh = layout_block(c, x, y, colw[k])
+            placed.append((idx, bh)); x += colw[k] + sp; rh = max(rh, bh)
+        for idx, bh in placed:
+            it = CTX.paint[idx]
+            if it and it[0] == 'box': CTX.paint[idx] = it[:4] + (rh,) + it[5:]
+        y += rh + sp
+    return y - cy
+
+ABS = []
+
+def layout_inline(items, pst, cx, cy, width):
+    """Inline formatting context: flatten into words, break into lines."""
+    tokens = []  # (kind, data, style)
+    def flat(n):
+        if n.is_text():
+            st = n.parent.style
+            ws = str(st.get('white-space', 'normal'))
+            if ws in ('pre', 'pre-wrap', 'break-spaces'):
+                parts = re.split(r'(\n)', n.text)
+                for p in parts:
+                    if p == '\n': tokens.append(('br', None, st))
+                    elif p: tokens.append(('word', p, st))
+            else:
+                t = re.sub(r'[ \t\n\r]+', ' ', n.text)
+                tt = str(st.get('text-transform', 'none'))
+                if tt == 'uppercase': t = t.upper()
+                elif tt == 'lowercase': t = t.lower()
+                elif tt == 'capitalize': t = re.sub(r'(^|\s)(\w)', lambda m: m.group(1) + m.group(2).upper(), t)
+                for w in re.split(r'( )', t):
+                    if w == ' ': tokens.append(('space', ' ', st))
+                    elif w: tokens.append(('word', w, st))
+            return
+        d = disp(n)
+        if d == 'none': return
+        if n.tag == 'br': tokens.append(('br', None, n.style)); return
+        if str(n.style.get('position', 'static')) in ('absolute', 'fixed'):
+            tokens.append(('abs', n, n.style)); return
+        if str(n.style.get('float', 'none')) in ('left', 'right'):
+            tokens.append(('float', n, n.style)); return
+        if d in ('inline-block', 'inline-flex', 'inline-table') or n.tag in ('img', 'input', 'button', 'canvas', 'iframe', 'svg', 'video') or is_blockish(n):
+            tokens.append(('atomic', n, n.style)); return
+        tokens.append(('open', n, n.style))
+        for c in n.children: flat(c)
+        tokens.append(('close', n, n.style))
+    for it in items: flat(it)
+    # build lines
+    lines = []; line = []; lx = 0.0
+    ly = cy; est = line_height(pst)
+    fl, fr = float_bounds(ly, est, cx, width); avail = fr - fl
+    ti = length(pst.get('text-indent', '0'), pst['_fs'], width) or 0.0
+    if ti: line.append(('indent', ti, None)); lx += ti
+    def push_line():
+        nonlocal line, lx, ly, fl, fr, avail, est
+        lines.append((line, fl, avail)); line = []; lx = 0.0
+        ly += est; est = line_height(pst)
+        fl, fr = float_bounds(ly, est, cx, width); avail = fr - fl
+    for kind, data, st in tokens:
+        if kind == 'br': line.append(('strut', 0, st)); push_line(); continue
+        if kind in ('open', 'close'):
+            ed = edges(st, width, 'padding'); bd = edges(st, width, 'border')
+            mg = [length(st.get(f'margin-{s}', '0'), st['_fs'], width) or 0 for s in BOX_SIDES]
+            add = (ed[3] + bd[3] + mg[3]) if kind == 'open' else (ed[1] + bd[1] + mg[1])
+            line.append((kind, add, (data, st))); lx += add; continue
+        if kind == 'abs':
+            ABS.append((data, cx + lx, cy + sum(lh for lh in [0]))); continue
+        if kind == 'float':
+            place_float(data, cx, ly, width)
+            fl, fr = float_bounds(ly, est, cx, width); avail = fr - fl
+            continue
+        if kind == 'atomic':
+            w = atomic_size(data, width)[0]
+            if lx + w > avail + 0.01 and line: push_line()
+            line.append(('atomic', w, data)); lx += w; est = max(est, atomic_size(data, width)[1]); continue
+        f = font_for(st)
+        if kind == 'space':
+            if not line or line[-1][0] == 'space': continue
+            w = text_width(f, ' ') + (length(st.get('word-spacing', '0'), st['_fs'], width) or 0)
+            line.append(('space', w, (' ', st))); lx += w; continue
+        w = text_width(f, data) + (length(st.get('letter-spacing', '0'), st['_fs'], width) or 0) * len(data)
+        nowrap = str(st.get('white-space', 'normal')) in ('nowrap', 'pre')
+        est = max(est, line_height(st))
+        if lx + w > avail + 0.01 and line and not nowrap:
+            while line and line[-1][0] == 'space': lx -= line.pop()[1]
+            push_line()
+        line.append(('word', w, (data, st))); lx += w
+    if line: push_line()
+    # position lines
+    y = cy
+    align = str(pst.get('text-align', 'left'))
+    for ln, loff, lavail in lines:
+        while ln and ln[-1][0] == 'space': ln.pop()
+        if not ln: continue
+        if all(k in ('open', 'close', 'indent') for k, _, _ in ln) and not any(k == 'open' and (d[1].get('padding-left') or d[1].get('border-left-style')) for k, _, d in ln):
+            continue
+        # line height: max over items
+        lh = line_height(pst); asc = ascent(pst, lh)
+        for k, w, d in ln:
+            if k in ('word', 'space', 'strut'):
+                s = d[1] if k != 'strut' else d
+                l2 = line_height(s); a2 = ascent(s, l2)
+                asc = max(asc, a2); lh = max(lh, asc + (l2 - a2))
+            elif k == 'atomic':
+                aw, ah, mtop, mbot = atomic_size(d, width)
+                asc = max(asc, ah); lh = max(lh, asc + 0)
+        linew = sum(w for _, w, _ in ln)
+        x = loff
+        if align == 'center': x += (lavail - linew) / 2
+        elif align in ('right', 'end'): x += lavail - linew
+        open_stack = []
+        for k, w, d in ln:
+            if k in ('word', 'space'):
+                s = d[1]; l2 = line_height(s); a2 = ascent(s, l2)
+                CTX.paint.append(('text', x, y + asc - a2 + (l2 - fsize(s)) / 2 * 0, d[0], s, w, l2))
+            elif k == 'open':
+                n, s = d
+                open_stack.append((n, s, x, len(CTX.paint)))
+                CTX.paint.append(None)
+            elif k == 'close':
+                n, s = d
+                for j in range(len(open_stack) - 1, -1, -1):
+                    if open_stack[j][0] is n:
+                        _, s0, x0, idx = open_stack.pop(j)
+                        CTX.paint[idx] = inline_bg(s0, x0, x + w, y, asc)
+                        break
+            elif k == 'atomic':
+                aw, ah, mtop, mbot = atomic_size(d, width)
+                layout_atomic(d, x, y + asc - ah, width)
+            x += w
+        for n, s0, x0, idx in open_stack:
+            CTX.paint[idx] = inline_bg(s0, x0, x, y, asc)
+        y += lh
+    return y - cy
+
+def fsize(st): return st['_fs']
+def ascent(st, lh):
+    fam = str(st.get('font-family', '')).lower(); fs = st['_fs']
+    if 'ahem' in fam: return fs * 0.8 + (lh - fs) / 2
+    f = font_for(st); a, d = f.getmetrics()
+    return a + (lh - (a + d)) / 2
+
+def inline_bg(st, x0, x1, y, asc):
+    fs = st['_fs']
+    fam = str(st.get('font-family', '')).lower()
+    top = y + asc - (fs * 0.8 if 'ahem' in fam else fs * 0.9)
+    b = edges(st, 0, 'border'); p = edges(st, 0, 'padding')
+    return ('box', x0, top - p[0] - b[0], x1 - x0, fs + p[0] + p[2] + b[0] + b[2], b, st)
+
+ATOMIC_CACHE = {}
+def atomic_size(n, avail):
+    key = id(n)
+    if key in ATOMIC_CACHE: return ATOMIC_CACHE[key]
+    st = n.style; fs = st['_fs']
+    w = length(st.get('width', 'auto'), fs, avail)
+    h = length(st.get('height', 'auto'), fs, None)
+    if n.tag == 'img':
+        im = load_img(n.attrs.get('src', ''))
+        iw, ih = im.size if im else (0, 0)
+        if w is None and h is None: w, h = float(iw), float(ih)
+        elif w is None: w = h * iw / ih if ih else 0.0
+        elif h is None: h = w * ih / iw if iw else 0.0
+    p = edges(st, avail, 'padding'); b = edges(st, avail, 'border')
+    mg = [length(st.get(f'margin-{s}', '0'), fs, avail) or 0 for s in BOX_SIDES]
+    if w is None:
+        w = shrink_width(n, avail)
+    n.style = dict(st); n.style['width'] = f'{w}px'
+    if h is None:
+        global CTX
+        saved = CTX; CTX = Ctx()
+        h = layout_children(n, 0, 0, w, None)
+        CTX = saved
+    res = (w + p[1] + p[3] + b[1] + b[3] + mg[1] + mg[3], h + p[0] + p[2] + b[0] + b[2] + mg[0] + mg[2], mg[0], mg[2])
+    ATOMIC_CACHE[key] = res
+    return res
+
+def layout_atomic(n, x, y, avail):
+    layout_block(n, x, y, avail)
+
+FLOATS = []
+FLOAT_RECTS = []
+def float_bounds(y, h, cx, width):
+    l, r = cx, cx + width
+    for side, x0, y0, x1, y1 in FLOAT_RECTS:
+        if y0 < y + max(h, 0.01) and y1 > y and x1 > cx and x0 < cx + width:
+            if side == 'left': l = max(l, x1)
+            else: r = min(r, x0)
+    return l, r
+
+def place_float(n, cx, y, width):
+    st = n.style; side = str(st.get('float'))
+    if length(st.get('width', 'auto'), st['_fs'], width) is None:
+        w = shrink_width(n, width)
+        n.style = dict(st); n.style['width'] = f'{w}px'
+    ow, oh, _, _ = atomic_size(n, width)
+    y = clear_y(n, y)
+    for _ in range(50):
+        l, r = float_bounds(y, oh, cx, width)
+        if r - l >= ow - 0.01 or (l == cx and r == cx + width): break
+        bots = [y1 for _, x0, y0, x1, y1 in FLOAT_RECTS if y0 < y + oh and y1 > y]
+        if not bots: break
+        y = min(bots)
+    x = l if side == 'left' else r - ow
+    layout_block(n, x, y, width)
+    FLOAT_RECTS.append((side, x, y, x + ow, y + oh))
+
+def clear_y(n, y):
+    c = str(n.style.get('clear', 'none')) if not n.is_text() else 'none'
+    if c in ('left', 'right', 'both'):
+        for side, x0, y0, x1, y1 in FLOAT_RECTS:
+            if c == 'both' or c == side: y = max(y, y1)
+    return y
+
+def layout_abs(n, sx, sy):
+    st = n.style; fs = st['_fs']
+    a = n.parent
+    while a is not None and not a.tag.startswith('#') and str(a.style.get('position', 'static')) == 'static': a = a.parent
+    if a is not None and not a.tag.startswith('#') and str(st.get('position')) != 'fixed' and hasattr(a, '_pbox'):
+        ox, oy, CW, CH = a._pbox
+    else: ox, oy, CW, CH = 0, 0, VW, VH
+    l = length(st.get('left', 'auto'), fs, CW); t = length(st.get('top', 'auto'), fs, CH)
+    r = length(st.get('right', 'auto'), fs, CW); bt = length(st.get('bottom', 'auto'), fs, CH)
+    pw = sum(edges(st, CW, 'padding')[1::2]) + sum(edges(st, CW, 'border')[1::2])
+    ph = sum(edges(st, CW, 'padding')[0::2]) + sum(edges(st, CW, 'border')[0::2])
+    m = [length(st.get(f'margin-{s}', '0'), fs, CW) or 0 for s in BOX_SIDES]
+    w = length(st.get('width', 'auto'), fs, CW)
+    if w is None:
+        if l is not None and r is not None: w = CW - l - r - pw - m[1] - m[3]
+        else: w = shrink_width(n, CW)
+        n.style = dict(st); n.style['width'] = f'{w}px'
+    if l is not None: x = ox + l
+    elif r is not None: x = ox + CW - r - w - pw - m[1] - m[3]
+    else: x = sx
+    hh = length(st.get('height', 'auto'), fs, CH)
+    if hh is None and t is not None and bt is not None:
+        hh = CH - t - bt - ph - m[0] - m[2]
+        n.style = dict(n.style); n.style['height'] = f'{hh}px'
+    if t is not None: y = oy + t
+    elif bt is not None:
+        if hh is None:
+            hh = atomic_size(n, CW)[1] - ph - m[0] - m[2]
+        y = oy + CH - bt - hh - ph - m[0] - m[2]
+    else: y = sy
+    layout_block(n, x, y, w + pw + m[1] + m[3], CH)
+
+def apply_relative(start, end, st):
+    pass
+
+# ---------------------------------------------------------------- paint
+def blend(img, rect, col):
+    x0, y0, x1, y1 = [int(round(v)) for v in rect]
+    x0 = max(0, x0); y0 = max(0, y0); x1 = min(VW, x1); y1 = min(VH, y1)
+    if x1 <= x0 or y1 <= y0 or col is None or col[3] == 0: return
+    if col[3] == 255:
+        img.paste(col[:3], (x0, y0, x1, y1)); return
+    region = img.crop((x0, y0, x1, y1))
+    over = Image.new('RGB', region.size, col[:3])
+    img.paste(Image.blend(region, over, col[3] / 255), (x0, y0))
+
+def paint(img, items):
+    draw = ImageDraw.Draw(img)
+    clips = []
+    for it in items:
+        if it is None: continue
+        if it[0] == 'clippush':
+            clips.append((img.copy(), it[1:])); continue
+        if it[0] == 'clippop':
+            if clips:
+                snap, (x, y, w, h) = clips.pop()
+                keep = img.crop((max(0, round(x)), max(0, round(y)), max(0, round(x + w)), max(0, round(y + h))))
+                img.paste(snap, (0, 0)); 
+                if keep.size[0] > 0 and keep.size[1] > 0: img.paste(keep, (max(0, round(x)), max(0, round(y))))
+            continue
+        if it[0] == 'marker':
+            _, x, y, st = it
+            t = str(st.get('list-style-type', 'disc')); fs = st['_fs']; col = st['_color']
+            lh = line_height(st); a = ascent(st, lh)
+            r = fs * 0.35 / 2 + 0.5
+            cx0 = x - fs * 0.6 - r; cy0 = y + a - fs * 0.25
+            if t == 'disc': draw.ellipse((cx0 - r, cy0 - r, cx0 + r, cy0 + r), fill=col[:3])
+            elif t == 'circle': draw.ellipse((cx0 - r, cy0 - r, cx0 + r, cy0 + r), outline=col[:3])
+            elif t == 'square': blend(img, (cx0 - r, cy0 - r, cx0 + r, cy0 + r), col)
+            continue
+        if it[0] == 'box':
+            _, x, y, w, h, b, st = it
+            if str(st.get('visibility', 'visible')) == 'hidden': continue
+            bg = parse_color(st.get('background-color', 'transparent'), st['_color'])
+            blend(img, (x, y, x + w, y + h), bg)
+            bi = st.get('background-image') or ''
+            mm = re.search(r'''url\(\s*["']?([^"')]+)["']?\s*\)''', str(bi))
+            if mm:
+                im = load_img(mm.group(1), st.get('_base'))
+                if im:
+                    rep = str(st.get('background-repeat', 'repeat'))
+                    x0, y0 = round(x + b[3]), round(y + b[0]); x1, y1 = round(x + w - b[1]), round(y + h - b[2])
+                    iw, ih = im.size
+                    xs = range(x0, x1, iw) if rep in ('repeat', 'repeat-x') else [x0]
+                    ys = range(y0, y1, ih) if rep in ('repeat', 'repeat-y') else [y0]
+                    for yy in ys:
+                        for xx in xs:
+                            tile = im.crop((0, 0, min(iw, x1 - xx), min(ih, y1 - yy)))
+                            img.paste(tile, (xx, yy), tile)
+            for i, s in enumerate(BOX_SIDES):
+                if b[i] <= 0: continue
+                c = parse_color(st.get(f'border-{s}-color', 'currentcolor'), st['_color']) or st['_color']
+                bstyle = str(st.get(f'border-{s}-style', 'solid'))
+                if bstyle == 'double' and b[i] >= 3:
+                    t3 = b[i] / 3
+                    if s == 'top': blend(img, (x, y, x + w, y + t3), c); blend(img, (x, y + 2 * t3, x + w, y + b[0]), c)
+                    if s == 'bottom': blend(img, (x, y + h - b[2], x + w, y + h - b[2] + t3), c); blend(img, (x, y + h - t3, x + w, y + h), c)
+                    if s == 'left': blend(img, (x, y, x + t3, y + h), c); blend(img, (x + 2 * t3, y, x + b[3], y + h), c)
+                    if s == 'right': blend(img, (x + w - b[1], y, x + w - b[1] + t3, y + h), c); blend(img, (x + w - t3, y, x + w, y + h), c)
+                    continue
+                if bstyle in ('inset', 'groove') and s in ('top', 'left') or bstyle in ('outset', 'ridge') and s in ('bottom', 'right'):
+                    c = tuple(int(v * 2 / 3) for v in c[:3]) + (c[3],)
+                if s == 'top': blend(img, (x, y, x + w, y + b[0]), c)
+                if s == 'bottom': blend(img, (x, y + h - b[2], x + w, y + h), c)
+                if s == 'left': blend(img, (x, y, x + b[3], y + h), c)
+                if s == 'right': blend(img, (x + w - b[1], y, x + w, y + h), c)
+        elif it[0] == 'img':
+            _, x, y, w, h, n = it
+            im = load_img(n.attrs.get('src', ''))
+            if im and w >= 1 and h >= 1:
+                im2 = im.resize((max(1, round(w)), max(1, round(h))))
+                img.paste(im2, (round(x), round(y)), im2)
+        elif it[0] == 'text':
+            _, x, y, text, st, w, lh = it
+            if str(st.get('visibility', 'visible')) == 'hidden' or not text.strip(): continue
+            f = font_for(st); col = st['_color']
+            if isinstance(f, tuple):
+                fs = f[1]
+                top = y + (lh - fs) / 2
+                for i, ch in enumerate(text):
+                    if ch in ' \xa0': continue
+                    if ch in 'pÉ':
+                        if ch == 'p': blend(img, (x + i * fs, top + fs * 0.8, x + (i + 1) * fs, top + fs), col)
+                        else: blend(img, (x + i * fs, top, x + (i + 1) * fs, top + fs * 0.8), col)
+                        continue
+                    blend(img, (x + i * fs, top, x + (i + 1) * fs, top + fs), col)
+            else:
+                draw.text((x, y + ascent(st, lh)), text, font=f, fill=col[:3], anchor='ls')
+            td = str(st.get('text-decoration', st.get('text-decoration-line', 'none')))
+            if td != 'none' and not isinstance(f, tuple):
+                base = y + ascent(st, lh); th = max(1, round(st['_fs'] / 16))
+                for kw, off in (('underline', 2), ('line-through', -st['_fs'] * 0.3), ('overline', -st['_fs'] * 0.85)):
+                    if kw in td: blend(img, (x, base + off, x + w, base + off + th), col)
+
+WPT_ROOT = ''
+BASE_DIR = ''
+IMG_CACHE = {}
+def load_img(src, base=None):
+    src = src.split('?')[0].split('#')[0]
+    if not src or src.startswith('data:') or src.startswith('http'): return None
+    p = os.path.join(WPT_ROOT, src.lstrip('/')) if src.startswith('/') else os.path.join(base or BASE_DIR, src)
+    if p not in IMG_CACHE:
+        try: IMG_CACHE[p] = Image.open(p).convert('RGBA')
+        except Exception: IMG_CACHE[p] = None
+    return IMG_CACHE[p]
+
+def render(path, out, root):
+    global CTX, WPT_ROOT, ABS, FLOATS
+    p = os.path.abspath(path)
+    WPT_ROOT = os.path.abspath(root)
+    global BASE_DIR
+    BASE_DIR = os.path.dirname(p)
+    with open(path, encoding='utf-8', errors='replace') as f: src = f.read()
+    doc = parse_html(src)
+    compute_styles(doc, os.path.dirname(p))
+    CTX = Ctx(); ABS = []; FLOATS = []; FLOAT_RECTS.clear()
+    html = doc.children[0]
+    img = Image.new('RGB', (VW, VH), (255, 255, 255))
+    # canvas background propagation
+    body = html.children[1]
+    bgc = parse_color(html.style.get('background-color', 'transparent'), html.style['_color'])
+    if not bgc or bgc[3] == 0:
+        bgc = parse_color(body.style.get('background-color', 'transparent'), body.style['_color'])
+        if bgc and bgc[3]: body.style = dict(body.style); body.style['background-color'] = 'transparent'
+    else:
+        html.style = dict(html.style); html.style['background-color'] = 'transparent'
+    if bgc and bgc[3]: blend(img, (0, 0, VW, VH), bgc)
+    layout_block(html, 0, 0, VW, VH)
+    for _ in range(3):
+        abs_now, ABS = ABS, []
+        for n, sx, sy in abs_now: layout_abs(n, sx, sy)
+        fl, FLOATS = FLOATS, []
+        fx = {}
+        for n, cx, cy, w in fl:
+            m, bh = layout_block(n, cx + fx.get((cx, cy), 0) if str(n.style.get('float')) == 'left' else cx + w - atomic_size(n, w)[0], cy, w)
+            fx[(cx, cy)] = fx.get((cx, cy), 0) + atomic_size(n, w)[0]
+    paint(img, CTX.paint)
+    img.save(out)
+
+if __name__ == '__main__':
+    # usage: render ROOT PAGE OUT
+    render(os.path.join(sys.argv[1], sys.argv[2]), sys.argv[3], sys.argv[1])

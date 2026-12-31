@@ -1,0 +1,43 @@
+{
+  "version": "3.46.1",
+  "checkin": "c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69a1e33",
+  "older_interop_version": "3.45.3",
+  "build_defines": [
+    "SQLITE_THREADSAFE=1",
+    "SQLITE_ENABLE_COLUMN_METADATA=1",
+    "SQLITE_ENABLE_FTS3=1",
+    "SQLITE_ENABLE_FTS3_PARENTHESIS=1",
+    "SQLITE_ENABLE_FTS4=1",
+    "SQLITE_ENABLE_FTS5=1",
+    "SQLITE_ENABLE_RTREE=1",
+    "SQLITE_ENABLE_MATH_FUNCTIONS=1",
+    "SQLITE_ENABLE_DBSTAT_VTAB=1",
+    "SQLITE_ENABLE_SESSION=1",
+    "SQLITE_ENABLE_PREUPDATE_HOOK=1",
+    "SQLITE_ENABLE_UNLOCK_NOTIFY=1",
+    "SQLITE_ENABLE_SNAPSHOT=1",
+    "SQLITE_ENABLE_RBU=1",
+    "SQLITE_ENABLE_DBPAGE_VTAB=1"
+  ],
+  "archives": [
+    {
+      "name": "sqlite-amalgamation-3450300.zip",
+      "url": "https://www.sqlite.org/2024/sqlite-amalgamation-3450300.zip",
+      "sha256": "ea170e73e447703e8359308ca2e4366a3ae0c4304a8665896f068c736781c651",
+      "bytes": 2733959
+    },
+    {
+      "name": "sqlite-amalgamation-3460100.zip",
+      "url": "https://www.sqlite.org/2024/sqlite-amalgamation-3460100.zip",
+      "sha256": "77823cb110929c2bcb0f5d48e4833b5c59a8a6e40cdea3936b99e199dbbe5784",
+      "bytes": 2764032
+    },
+    {
+      "name": "sqlite-src-3460100.zip",
+      "url": "https://www.sqlite.org/2024/sqlite-src-3460100.zip",
+      "sha256": "def3fc292eb9ecc444f6c1950e5c79d8462ed5e7b3d605fd6152d145e1d5abb4",
+      "bytes": 14276926
+    }
+  ],
+  "license": "SQLite is in the public domain; upstream headers and clients are unchanged."
+}

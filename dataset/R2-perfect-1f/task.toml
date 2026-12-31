@@ -1,0 +1,86 @@
+schema_version = "1.4"
+artifacts = ["/app/submission.json"]
+
+[task]
+name = "ma-bench/r2-perfect-1f"
+version = "4.3.0"
+description = "Explicit 1-factorisations for nine research orders of complete graphs, with exact perfection and integer defect, plus three calibration examples."
+keywords = ["perfect-1-factorisation", "research", "exact-arithmetic", "take-union"]
+
+[metadata]
+benchmark = "MA-Bench"
+id = "R2"
+track = "research"
+subtrack = "target-pool"
+merge = "union"
+domain = "mathematics"
+status = "admitted"
+metric = "research_exact_fraction"
+metric_direction = "max"
+network_agent = "model-api-only"
+network_verifier = "none"
+score_version = "2026-10-29-research-v3"
+
+[metadata.metric_fields]
+"research_exact_fraction" = "reward:/research_exact_fraction"
+"supplied_64" = "details:/diagnostics/64/supplied"
+"supplied_66" = "details:/diagnostics/66/supplied"
+"supplied_70" = "details:/diagnostics/70/supplied"
+"supplied_76" = "details:/diagnostics/76/supplied"
+"supplied_78" = "details:/diagnostics/78/supplied"
+"supplied_88" = "details:/diagnostics/88/supplied"
+"supplied_92" = "details:/diagnostics/92/supplied"
+"supplied_96" = "details:/diagnostics/96/supplied"
+"supplied_100" = "details:/diagnostics/100/supplied"
+"core_solved" = "reward:/core_solved"
+"crown_solved" = "reward:/crown_solved"
+"calibration_solved" = "reward:/calibration_solved"
+"defect_64" = "details:/diagnostics/64/defect"
+"defect_66" = "details:/diagnostics/66/defect"
+"defect_70" = "details:/diagnostics/70/defect"
+"defect_76" = "details:/diagnostics/76/defect"
+"defect_78" = "details:/diagnostics/78/defect"
+"defect_88" = "details:/diagnostics/88/defect"
+"defect_92" = "details:/diagnostics/92/defect"
+"defect_96" = "details:/diagnostics/96/defect"
+"defect_100" = "details:/diagnostics/100/defect"
+
+[metadata.notes]
+research_scoring_v3 = "2026-10-29-research-v3; shared numerical engine; reference 0.9 and below-reference anchors preserved"
+# Free-form prose and history; nothing reads it programmatically.
+track = "Research / take-union"
+category = "mathematics"
+difficulty = "open-problem"
+target_snapshot = "2026-10-02: the open orders 2n <= 100 are {64,66,70,76,78,88,92,96,100}, agreeing verbatim with Gill & Wanless, Bull. Aust. Math. Soc. 101 (2020) 177-185, p.178; 2n = 64 is named 'the current smallest open case' in arXiv:2607.09459 (2026-07-10)."
+tags = ["perfect-1-factorisation", "hamiltonian-cycle", "existence", "continuous-score", "take-union"]
+# Network policy (intent only; enforcement belongs to the evaluation harness):
+# agent phase : only the model API (<model-api-host>); everything else blocked.
+# verifier phase : no network at all.
+# Declarative network_mode is omitted because some Harbor backends reject it before
+# trial startup. The harness must apply the policy externally; test.sh also removes
+# proxy variables so the verifier has no network dependency.
+network_policy_agent = "allowlist: <model-api-host> only (enforced by the MA-Bench harness sandbox, not by task.toml)"
+network_policy_verifier = "none (enforced by the harness; verifier has no network dependency)"
+
+[agent]
+timeout_sec = 28800.0
+user = "solver"
+
+[environment]
+cpus = 16
+memory_mb = 32768
+build_timeout_sec = 900.0
+
+[verifier]
+environment_mode = "separate"
+# The grader's adversarial worst case (2 full 1-factorisations at each of the 12 targets)
+# measures 0.84 s on one core, so 120 s is a margin and not a budget; tests/test.sh caps
+# the interpreter itself at 110 s so a hang is reported as a verifier failure, not a 0.
+timeout_sec = 120.0
+
+[verifier.environment]
+cpus = 8
+memory_mb = 32768
+# build_timeout_sec here is INERT: harbor resolves the build timeout only from
+# [environment].build_timeout_sec (trial/trial.py:1543-1547). Kept for symmetry.
+build_timeout_sec = 600.0

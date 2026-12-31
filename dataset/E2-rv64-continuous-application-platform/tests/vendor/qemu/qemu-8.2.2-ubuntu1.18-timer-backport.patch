@@ -1,0 +1,91 @@
+--- a/hw/intc/riscv_aclint.c
++++ b/hw/intc/riscv_aclint.c
+@@ -319,12 +319,15 @@
+ 
+ static const VMStateDescription vmstate_riscv_mtimer = {
+     .name = "riscv_mtimer",
+-    .version_id = 1,
+-    .minimum_version_id = 1,
++    .version_id = 3,
++    .minimum_version_id = 3,
+     .fields = (VMStateField[]) {
++            VMSTATE_UINT64(time_delta, RISCVAclintMTimerState),
+             VMSTATE_VARRAY_UINT32(timecmp, RISCVAclintMTimerState,
+                                   num_harts, 0,
+                                   vmstate_info_uint64, uint64_t),
++            VMSTATE_TIMER_PTR_VARRAY(timers, RISCVAclintMTimerState,
++                                     num_harts),
+             VMSTATE_END_OF_LIST()
+         }
+ };
+--- a/include/hw/intc/riscv_aclint.h
++++ b/include/hw/intc/riscv_aclint.h
+@@ -80,4 +80,8 @@
+     RISCV_ACLINT_SWI_SIZE              = 0x4000
+ };
+ 
++#define VMSTATE_TIMER_PTR_VARRAY(_f, _s, _f_n)                        \
++VMSTATE_VARRAY_OF_POINTER_UINT32(_f, _s, _f_n, 0, vmstate_info_timer, \
++                                                        QEMUTimer *)
++
+ #endif
+--- a/include/migration/vmstate.h
++++ b/include/migration/vmstate.h
+@@ -527,6 +527,16 @@
+     .offset     = vmstate_offset_array(_s, _f, _type*, _n),          \
+ }
+ 
++#define VMSTATE_VARRAY_OF_POINTER_UINT32(_field, _state, _field_num, _version, _info, _type) { \
++    .name       = (stringify(_field)),                                    \
++    .version_id = (_version),                                             \
++    .num_offset = vmstate_offset_value(_state, _field_num, uint32_t),     \
++    .info       = &(_info),                                               \
++    .size       = sizeof(_type),                                          \
++    .flags      = VMS_VARRAY_UINT32 | VMS_ARRAY_OF_POINTER | VMS_POINTER, \
++    .offset     = vmstate_offset_pointer(_state, _field, _type),          \
++}
++
+ #define VMSTATE_STRUCT_SUB_ARRAY(_field, _state, _start, _num, _version, _vmsd, _type) { \
+     .name       = (stringify(_field)),                                     \
+     .version_id = (_version),                                              \
+--- a/target/riscv/machine.c
++++ b/target/riscv/machine.c
+@@ -348,6 +348,30 @@
+     .needed = jvt_needed,
+     .fields = (VMStateField[]) {
+         VMSTATE_UINTTL(env.jvt, RISCVCPU),
++        VMSTATE_END_OF_LIST()
++    }
++};
++
++static bool sstc_timer_needed(void *opaque)
++{
++    RISCVCPU *cpu = opaque;
++    CPURISCVState *env = &cpu->env;
++
++    if (!cpu->cfg.ext_sstc) {
++        return false;
++    }
++
++    return env->stimer != NULL || env->vstimer != NULL;
++}
++
++static const VMStateDescription vmstate_sstc = {
++    .name = "cpu/timer",
++    .version_id = 1,
++    .minimum_version_id = 1,
++    .needed = sstc_timer_needed,
++    .fields = (VMStateField[]) {
++        VMSTATE_TIMER_PTR(env.stimer, RISCVCPU),
++        VMSTATE_TIMER_PTR(env.vstimer, RISCVCPU),
+         VMSTATE_END_OF_LIST()
+     }
+ };
+@@ -424,6 +448,7 @@
+         &vmstate_debug,
+         &vmstate_smstateen,
+         &vmstate_jvt,
++        &vmstate_sstc,
+         NULL
+     }
+ };

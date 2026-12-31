@@ -1,0 +1,1 @@
+{"lat_alu": 1, "lat_mul": 4, "lat_div": 12, "l1": 6, "l2": 25, "dr_hit": 170, "dr_miss": 200, "ifetch_l2": 15, "ifetch_d": 160, "mp_pen": 11, "btb_pen": 1, "fe_depth": 5, "rob": 192, "mshr": 4, "width": 8, "lq": 32, "sq": 32}

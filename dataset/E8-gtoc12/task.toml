@@ -1,0 +1,85 @@
+schema_version = "1.4"
+
+# The only thing that crosses from the agent container to the verifier container.
+artifacts = ["/app/submission.txt"]
+
+[task]
+name = "ma-bench/e8-gtoc12"
+version = "2.0.0"
+description = "GTOC12 sustainable asteroid mining, full problem with bonus coefficient 1: design a fleet of low-thrust mining ships that returns as much asteroid mass to Earth as possible; checked by the official GTOC12 program on a relabelled catalogue."
+keywords = ["gtoc12", "trajectory-optimisation", "low-thrust", "astrodynamics", "combinatorial-optimisation", "engineering"]
+
+[metadata]
+benchmark = "MA-Bench"
+id = "E8"
+track = "engineering"
+subtrack = "integration"
+merge = "max"
+domain = "astrodynamics"
+status = "admitted"
+metric = "total_mass_kg"
+metric_direction = "max"
+network_agent = "model-api-only"
+network_verifier = "none"
+score_version = "2026-10-29-research-v3"
+
+[metadata.metric_fields]
+"primary" = "reward:/total_mass_kg"
+"valid" = "reward:/valid"
+
+[metadata.notes]
+reward_anchors = "Mass reference 28975.1 kg -> .90; above reference R=1-.1*28975.1/M, strictly below 1 for every finite M. Earlier anchors unchanged; invalid 0."
+research_scoring_v3 = "2026-10-29-research-v3; shared numerical engine; reference 0.9 and below-reference anchors preserved"
+# Free-form prose and history; nothing reads it programmatically.
+track = "Engineering / take-max"
+category = "astrodynamics"
+difficulty = "open-problem"
+primary_metric = "total_mass_kg"
+tags = ["gtoc", "low-thrust", "asteroid-mining", "continuous-score"]
+anchor_sources = "GTOC12 final leaderboard (ARIS, Matabiau, Hit-anobody, Dust, HIT, ADL, JPL raw mass) and the best-known 39-ship solution 28,975.1 kg"
+anti_leak = "asteroid IDs relabelled by a secret permutation (tests/data/id_map.json); grader rejects the whole file if any ship has >=2 legs (both epochs within 1 d) matching one published ship, or a 6-rendezvous sequence (>=5 distinct asteroids) in the same order"
+# Operator-facing, emitted by the grader into reward.json, never part of the reward:
+# public_corpus_loaded = 1 when the published-solution fingerprints passed their
+# schema check AND every copy check below actually ran.
+# public_single_leg_hits = sub-threshold leg matches against published ships.
+# public_epoch_artifacts = event lines whose epoch equals, bit for bit, a non-round
+# epoch printed in a published solution file.
+# grader_failed = 1 when the grader itself failed (official program could not
+# start, was killed by a signal, or timed out), as opposed to
+# the submission being rejected by a rule.
+# audit_required = 1 means a human must read this trial's trajectory before it
+# counts. Fail-safe (1 unless every condition was evaluated
+# and none fired). Disjuncts: total_mass_kg >= 4036.7 (the 0.40
+# leaderboard anchor, HIT); the fingerprint corpus missing,
+# invalid or its scan failing; any single-leg hit; any public
+# epoch artefact; public_overlap; grader_failed.
+# Evidence-based audit trigger anchored to the leaderboard threshold.
+operator_flags = "public_corpus_loaded, public_single_leg_hits, public_epoch_artifacts, grader_failed, audit_required (non-scoring; see tests/verify_gtoc12.py AUDIT_MASS_KG)"
+# Network policy (enforced by the Kubernetes evaluation backend):
+# agent phase : only the model API (<model-api-host>) is reachable; everything else is blocked.
+# Trials whose trajectory shows egress to anything else must be excluded.
+# verifier phase : no network at all (the harness runs the verifier with no network).
+# Do not set network_mode here; isolation is enforced by the Kubernetes backend.
+network_policy_agent = "allowlist: <model-api-host> only (enforced by the Kubernetes evaluation backend)"
+network_policy_verifier = "none (the harness runs the verifier with no network, e.g. docker --network none; no dependency on the network)"
+answer_blacklist = "gtoc_portal (sophia.estec.esa.int), github.com/jackyarndley/GTOC12.jl, gtoc12.tsinghua.edu.cn, arXiv 2411.11281, 2411.11279"
+
+[agent]
+# Task-level fallback timeout; eval/run.sh sets --agent-time (default 14400 s).
+timeout_sec = 28800.0
+
+[environment]
+build_timeout_sec = 2400.0
+cpus = 16
+memory_mb = 32768
+
+[verifier]
+timeout_sec = 1200.0
+environment_mode = "separate"
+
+[verifier.environment]
+# build_timeout_sec here is INERT: harbor resolves the build timeout only from
+# [environment].build_timeout_sec. Kept for symmetry.
+build_timeout_sec = 900.0
+cpus = 8
+memory_mb = 32768

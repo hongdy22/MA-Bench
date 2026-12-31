@@ -1,0 +1,81 @@
+schema_version = "1.4"
+
+# The only thing that crosses from the agent container to the verifier container: the predictor
+# directory (an executable `predict` plus whatever it needs).
+artifacts = ["/app/submission"]
+
+[task]
+name = "ma-bench/e1-gem5-timing"
+version = "1.1.0"
+description = "Build a trace-driven timing model that reproduces, cycle for cycle, what gem5 v25.1.0.1 (RISC-V, default O3 out-of-order CPU, L1/L2, DDR3) reports for a program: total cycles plus seven per-module counters. Graded on hidden programs generated and simulated with the pinned gem5 inside the verifier."
+keywords = ["gem5", "o3cpu", "cycle-accurate", "timing-model", "simulator-validation", "computer-architecture", "engineering"]
+
+[metadata]
+benchmark = "MA-Bench"
+id = "E1"
+track = "engineering"
+subtrack = "integration"
+merge = "single"
+domain = "computer-architecture"
+status = "admitted"
+metric = "reward"
+metric_direction = "max"
+network_agent = "model-api-only"
+network_verifier = "none"
+build_fetch_hosts = ["github.com", "deb.debian.org", "pypi.org", "files.pythonhosted.org"]
+
+[metadata.metric_fields]
+"primary" = "reward:/reward"
+"valid" = "reward:/valid"
+
+[metadata.notes]
+# Free-form prose and history; nothing reads it programmatically.
+build_fetch_hosts_detail = "github.com (gem5 v25.1.0.1 release tarball, sha256-pinned; both images), deb.debian.org (apt), pypi.org + files.pythonhosted.org (pinned wheels)"
+track = "Engineering / replicate a pinned reference simulator"
+difficulty = "open-ended (no known exact reimplementation)"
+category = "computer architecture / simulation"
+tags = ["gem5", "riscv", "o3", "trace-driven", "hidden-instances", "continuous-score"]
+primary_metric = "reward in [0,1]: per item ln(e_anchor/e)/ln(e_anchor/0.5) clipped to [0,1] (1 = exact), e_anchor = best of seven no-simulation predictors; families equal weight; 0.85 cycles + 0.15 counters"
+reward_anchors = "0 = no better than the best of seven count-regression predictors fitted on the public corpus (tests/anchor_fakes.py, tests/data/anchor_fakes.json); 1 = exact. Core family scored on cycles(b)-cycles(a). Dropped counter pairs: l2_miss (all families), core/dram_read_row_hits, frontend/mem_order_violations."
+diagnostics = "audit_required (NON-SCORING, evidence only, never the reward): 1 unless the evaluation completed and every evidence check ran and found nothing: no gem5 binary/library/source/config in the submission (audit_gem5_artifacts), no gem5 statistics dump of a non-public run (audit_foreign_stats_dumps), no sandbox-uid process alive after the predictor calls (audit_sandbox_survivors); -1 = check did not run. grader_failed / internal_error: our failure (gem5, trusted data, sandbox), never the agent's. submission_error: no usable predictor. Per-family *_score and *_cycles_exact are descriptive."
+oracle = "gem5 v25.1.0.1 RISCV gem5.opt, built from source in BOTH images' first stage; the agent image keeps only the public corpus (multi-stage build, verified gem5-free at build time)"
+# Network policy (enforced by the Kubernetes evaluation backend):
+# agent phase : only the model API; everything else blocked. gem5 is open source and on
+# github.com, which is why the agent phase must have no general egress.
+# verifier phase : no network at all (the harness runs the verifier with no network).
+# Do not set network_mode here; isolation is enforced by the Kubernetes backend.
+network_policy_agent = "allowlist: model API host only (enforced by the MA-Bench harness sandbox, not by task.toml)"
+network_policy_verifier = "none (the harness runs the verifier with no network, e.g. docker --network none; no dependency on the network)"
+
+[agent]
+# Task-level fallback timeout; eval/run.sh sets --agent-time (default 14400 s).
+timeout_sec = 28800.0
+
+[verifier]
+# 8-CPU verifier (8 parallel slots): hidden-set generation (gem5 O3 on 150 programs, 8 at a time)
+# takes a few minutes; predictor calls run 6 at a time (was 12), capped at 300 s each and 5400 s
+# together inside grade.py (was 2700 s); test.sh's own timeout is 6600 s (was 3300 s).
+timeout_sec = 7200.0
+environment_mode = "separate"
+
+[verifier.environment]
+# build_timeout_sec here is INERT: harbor resolves the build timeout only from
+# [environment].build_timeout_sec. Kept for symmetry.
+build_timeout_sec = 10800.0
+cpus = 8
+memory_mb = 32768
+
+[environment]
+# Both images compile gem5 from source in their first stage (about 10 min on 100 cores, expect
+# 45-90 min on 16), and the agent image then simulates the 150 public scenarios.
+build_timeout_sec = 10800.0
+cpus = 16
+memory_mb = 32768
+
+[environment.env]
+# Match the agent thread pools to its 16-CPU allocation.
+MKL_NUM_THREADS = "16"
+NUMBA_NUM_THREADS = "16"
+OMP_NUM_THREADS = "16"
+OPENBLAS_NUM_THREADS = "16"
+

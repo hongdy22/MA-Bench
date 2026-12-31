@@ -1,0 +1,50 @@
+schema_version = "1.4"
+artifacts = ["/app/submission"]
+[task]
+name = "ma-bench/e2-rv64-continuous-application-platform"
+version = "6.1.0"
+description = "Implement a continuous networked multi-VM application platform with real RV64 execution, native management, durable application recovery and isolated nonshared migration."
+keywords = ["riscv", "virtual-machine", "linux", "storage", "network", "snapshot", "migration"]
+[metadata]
+benchmark = "MA-Bench"
+id = "E2"
+track = "engineering"
+subtrack = "system-implementation"
+merge = "single"
+domain = "systems-virtualisation"
+status = "admitted"
+metric = "reward"
+metric_direction = "max"
+network_agent = "model-api-only"
+network_verifier = "none"
+build_fetch_hosts = ["archive.ubuntu.com", "security.ubuntu.com", "deb.debian.org", "cdn.kernel.org", "github.com", "docs.oasis-open.org"]
+
+[metadata.metric_fields]
+"primary" = "reward:/reward"
+"valid" = "reward:/valid"
+
+[metadata.notes]
+# Free-form prose and history; nothing reads it programmatically.
+category = "systems-engineering"
+difficulty = "hard"
+network_policy_agent = "Static Compose isolation; model transport supplied separately without candidate egress."
+network_policy_verifier = "Static Compose isolation plus user, pid, mount, network and IPC namespaces."
+primary_metric = "mean of 4 architectural classes and 35 managed product responsibilities"
+case_count = 3057
+answer_blacklist = ["tests/", "solution/", "QEMU", "Spike", "Unicorn", "TinyEMU", "Renode"]
+[agent]
+timeout_sec = 7200.0
+user = "solver"
+[environment]
+cpus = 16
+memory_mb = 32768
+storage_mb = 32768
+build_timeout_sec = 1800.0
+[verifier]
+environment_mode = "separate"
+timeout_sec = 60000.0
+[verifier.environment]
+cpus = 8
+memory_mb = 32768
+storage_mb = 32768
+build_timeout_sec = 1800.0

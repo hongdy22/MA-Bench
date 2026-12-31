@@ -1,0 +1,3184 @@
+{
+  "attribution": "LMFDB Collaboration, CC BY-SA 4.0; author field convention cited, no author raw files in model image",
+  "field_primary_pins": {
+    "ecnf_fields": {
+      "sha256": "86e7ad43010f387d2d5bca869c7fbb4ed88462cf9a40d06c2eb11e1451ae559b",
+      "url": "https://raw.githubusercontent.com/JohnCremona/ecnf-data/10b28418e80392032b106ea00e6c5aa109d28e7b/sage/ecnf_fields"
+    },
+    "fields.py": {
+      "sha256": "45ef032aa15644473d4007986db438735be09667df95a8be4a22c736c93c3247",
+      "url": "https://raw.githubusercontent.com/JohnCremona/ecnf-data/10b28418e80392032b106ea00e6c5aa109d28e7b/sage/fields.py"
+    }
+  },
+  "field_provenance": {
+    "2.0.1003.1": {
+      "basis_caveat": "current direct nf_fields API challenged; official author standard defining-polynomial convention, not independent live database basis readback",
+      "coeffs": [
+        251,
+        -1,
+        1
+      ],
+      "provenance": "author nf_lookup documented quadratic fallback"
+    },
+    "2.0.1011.1": {
+      "basis_caveat": "current direct nf_fields API challenged; official author standard defining-polynomial convention, not independent live database basis readback",
+      "coeffs": [
+        253,
+        -1,
+        1
+      ],
+      "provenance": "author nf_lookup documented quadratic fallback"
+    },
+    "2.0.103.1": {
+      "basis_caveat": "current direct nf_fields API challenged; official author standard defining-polynomial convention, not independent live database basis readback",
+      "coeffs": [
+        26,
+        -1,
+        1
+      ],
+      "provenance": "explicit author ecnf_fields"
+    },
+    "2.0.104.1": {
+      "basis_caveat": "current direct nf_fields API challenged; official author standard defining-polynomial convention, not independent live database basis readback",
+      "coeffs": [
+        26,
+        0,
+        1
+      ],
+      "provenance": "explicit author ecnf_fields"
+    },
+    "2.0.1047.1": {
+      "basis_caveat": "current direct nf_fields API challenged; official author standard defining-polynomial convention, not independent live database basis readback",
+      "coeffs": [
+        262,
+        -1,
+        1
+      ],
+      "provenance": "author nf_lookup documented quadratic fallback"
+    },
+    "2.0.10691.1": {
+      "basis_caveat": "current direct nf_fields API challenged; official author standard defining-polynomial convention, not independent live database basis readback",
+      "coeffs": [
+        2673,
+        -1,
+        1
+      ],
+      "provenance": "explicit author ecnf_fields"
+    },
+    "2.0.107.1": {
+      "basis_caveat": "current direct nf_fields API challenged; official author standard defining-polynomial convention, not independent live database basis readback",
+      "coeffs": [
+        27,
+        -1,
+        1
+      ],
+      "provenance": "explicit author ecnf_fields"
+    },
+    "2.0.11.1": {
+      "basis_caveat": "current direct nf_fields API challenged; official author standard defining-polynomial convention, not independent live database basis readback",
+      "coeffs": [
+        3,
+        -1,
+        1
+      ],
+      "provenance": "explicit author ecnf_fields"
+    },
+    "2.0.1103.1": {
+      "basis_caveat": "current direct nf_fields API challenged; official author standard defining-polynomial convention, not independent live database basis readback",
+      "coeffs": [
+        276,
+        -1,
+        1
+      ],
+      "provenance": "author nf_lookup documented quadratic fallback"
+    },
+    "2.0.111.1": {
+      "basis_caveat": "current direct nf_fields API challenged; official author standard defining-polynomial convention, not independent live database basis readback",
+      "coeffs": [
+        28,
+        -1,
+        1
+      ],
+      "provenance": "explicit author ecnf_fields"
+    },
+    "2.0.1131.1": {
+      "basis_caveat": "current direct nf_fields API challenged; official author standard defining-polynomial convention, not independent live database basis readback",
+      "coeffs": [
+        283,
+        -1,
+        1
+      ],
+      "provenance": "author nf_lookup documented quadratic fallback"
+    },
+    "2.0.119.1": {
+      "basis_caveat": "current direct nf_fields API challenged; official author standard defining-polynomial convention, not independent live database basis readback",
+      "coeffs": [
+        30,
+        -1,
+        1
+      ],
+      "provenance": "explicit author ecnf_fields"
+    }
+  },
+  "selection_sha256": "bcec94baa29db66019dc2955a2023a7012dceb443422b894c1222e6e218b0aa7",
+  "source_cutoff": [
+    {
+      "filename": "api-page-0000.json",
+      "pagination": {
+        "next": "/api/ec_nfcurves/?_format=json&degree=i2&ngens=i0&analytic_rank=i1&_fields=label,class_label,class_size,field_label,ainvs,analytic_rank,rank_bounds,ngens,gens,base_change,signature&_offset=100",
+        "offset": 100,
+        "query": "/api/ec_nfcurves/?_format=json&degree=i2&ngens=i0&analytic_rank=i1&_fields=label,class_label,class_size,field_label,ainvs,analytic_rank,rank_bounds,ngens,gens,base_change,signature&_offset=0",
+        "rec_id": "label",
+        "start": 0,
+        "table": "ec_nfcurves",
+        "timestamp": "2026-10-12T02:36:17.003129"
+      },
+      "sha256": "f71cdda02dd729c815c732e20b1058b70f8ddadfb9380b9fe5fd8ec5334a1853",
+      "timestamp": "2026-10-12T02:36:17.003129"
+    },
+    {
+      "filename": "api-page-0100.json",
+      "pagination": {
+        "next": "/api/ec_nfcurves/?_format=json&degree=i2&ngens=i0&analytic_rank=i1&_fields=label,class_label,class_size,field_label,ainvs,analytic_rank,rank_bounds,ngens,gens,base_change,signature&_offset=200",
+        "offset": 200,
+        "query": "/api/ec_nfcurves/?_format=json&degree=i2&ngens=i0&analytic_rank=i1&_fields=label,class_label,class_size,field_label,ainvs,analytic_rank,rank_bounds,ngens,gens,base_change,signature&_offset=100",
+        "rec_id": "label",
+        "start": 100,
+        "table": "ec_nfcurves",
+        "timestamp": "2026-10-12T02:36:16.986654"
+      },
+      "sha256": "38e5c71226f8407e3a9343b31473d3ae77bf7ddde84ceafaa8cd2d50d4904584",
+      "timestamp": "2026-10-12T02:36:16.986654"
+    },
+    {
+      "filename": "api-page-0200.json",
+      "pagination": {
+        "next": "/api/ec_nfcurves/?_format=json&degree=i2&ngens=i0&analytic_rank=i1&_fields=label,class_label,class_size,field_label,ainvs,analytic_rank,rank_bounds,ngens,gens,base_change,signature&_offset=300",
+        "offset": 300,
+        "query": "/api/ec_nfcurves/?_format=json&degree=i2&ngens=i0&analytic_rank=i1&_fields=label,class_label,class_size,field_label,ainvs,analytic_rank,rank_bounds,ngens,gens,base_change,signature&_offset=200",
+        "rec_id": "label",
+        "start": 200,
+        "table": "ec_nfcurves",
+        "timestamp": "2026-10-12T02:36:17.179168"
+      },
+      "sha256": "a3827996483051e3a4530d0f726b25d711ff86dd97c774911384875feb69d2b7",
+      "timestamp": "2026-10-12T02:36:17.179168"
+    },
+    {
+      "filename": "api-page-0300.json",
+      "pagination": {
+        "next": "/api/ec_nfcurves/?_format=json&degree=i2&ngens=i0&analytic_rank=i1&_fields=label,class_label,class_size,field_label,ainvs,analytic_rank,rank_bounds,ngens,gens,base_change,signature&_offset=400",
+        "offset": 400,
+        "query": "/api/ec_nfcurves/?_format=json&degree=i2&ngens=i0&analytic_rank=i1&_fields=label,class_label,class_size,field_label,ainvs,analytic_rank,rank_bounds,ngens,gens,base_change,signature&_offset=300",
+        "rec_id": "label",
+        "start": 300,
+        "table": "ec_nfcurves",
+        "timestamp": "2026-10-12T02:36:17.044887"
+      },
+      "sha256": "c904a9758af68d055ca81f931d5d0bb7ea4798bd4b83afb8bc23fba8f7174b49",
+      "timestamp": "2026-10-12T02:36:17.044887"
+    }
+  ],
+  "targets": {
+    "2.0.1003.1-9.1-a": {
+      "ainvs": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "-1"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1260",
+          "2"
+        ],
+        [
+          "-6372",
+          "12"
+        ]
+      ],
+      "curve_label": "2.0.1003.1-9.1-a2",
+      "field_poly": [
+        251,
+        -1,
+        1
+      ]
+    },
+    "2.0.1003.1-9.1-b": {
+      "ainvs": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1264",
+          "-4"
+        ],
+        [
+          "-6359",
+          "-13"
+        ]
+      ],
+      "curve_label": "2.0.1003.1-9.1-b2",
+      "field_poly": [
+        251,
+        -1,
+        1
+      ]
+    },
+    "2.0.1011.1-12.1-b": {
+      "ainvs": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1079",
+          "-54"
+        ],
+        [
+          "-3815",
+          "281"
+        ]
+      ],
+      "curve_label": "2.0.1011.1-12.1-b1",
+      "field_poly": [
+        253,
+        -1,
+        1
+      ]
+    },
+    "2.0.103.1-182.6-a": {
+      "ainvs": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "curve_label": "2.0.103.1-182.6-a3",
+      "field_poly": [
+        26,
+        -1,
+        1
+      ]
+    },
+    "2.0.103.1-238.6-a": {
+      "ainvs": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-12",
+          "-12"
+        ],
+        [
+          "169",
+          "1"
+        ]
+      ],
+      "curve_label": "2.0.103.1-238.6-a2",
+      "field_poly": [
+        26,
+        -1,
+        1
+      ]
+    },
+    "2.0.103.1-26.2-a": {
+      "ainvs": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "147",
+          "-13"
+        ],
+        [
+          "28",
+          "135"
+        ]
+      ],
+      "curve_label": "2.0.103.1-26.2-a2",
+      "field_poly": [
+        26,
+        -1,
+        1
+      ]
+    },
+    "2.0.103.1-338.3-a": {
+      "ainvs": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-7232",
+          "4167"
+        ],
+        [
+          "367460",
+          "219502"
+        ]
+      ],
+      "curve_label": "2.0.103.1-338.3-a2",
+      "field_poly": [
+        26,
+        -1,
+        1
+      ]
+    },
+    "2.0.103.1-338.4-a": {
+      "ainvs": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "-1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-3065",
+          "-4167"
+        ],
+        [
+          "586962",
+          "-219502"
+        ]
+      ],
+      "curve_label": "2.0.103.1-338.4-a2",
+      "field_poly": [
+        26,
+        -1,
+        1
+      ]
+    },
+    "2.0.103.1-529.2-a": {
+      "ainvs": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-277",
+          "-151"
+        ],
+        [
+          "3854",
+          "-1717"
+        ]
+      ],
+      "curve_label": "2.0.103.1-529.2-a1",
+      "field_poly": [
+        26,
+        -1,
+        1
+      ]
+    },
+    "2.0.103.1-656.1-a": {
+      "ainvs": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "24",
+          "-3"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "curve_label": "2.0.103.1-656.1-a1",
+      "field_poly": [
+        26,
+        -1,
+        1
+      ]
+    },
+    "2.0.103.1-754.4-a": {
+      "ainvs": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "76",
+          "2"
+        ],
+        [
+          "-242",
+          "1"
+        ]
+      ],
+      "curve_label": "2.0.103.1-754.4-a1",
+      "field_poly": [
+        26,
+        -1,
+        1
+      ]
+    },
+    "2.0.103.1-784.10-c": {
+      "ainvs": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "21",
+          "2"
+        ],
+        [
+          "19",
+          "-10"
+        ]
+      ],
+      "curve_label": "2.0.103.1-784.10-c2",
+      "field_poly": [
+        26,
+        -1,
+        1
+      ]
+    },
+    "2.0.104.1-204.4-b": {
+      "ainvs": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-1250",
+          "-33"
+        ],
+        [
+          "1786",
+          "6226"
+        ]
+      ],
+      "curve_label": "2.0.104.1-204.4-b2",
+      "field_poly": [
+        26,
+        0,
+        1
+      ]
+    },
+    "2.0.104.1-210.1-a": {
+      "ainvs": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "-11",
+          "-17"
+        ],
+        [
+          "1595",
+          "477"
+        ]
+      ],
+      "curve_label": "2.0.104.1-210.1-a1",
+      "field_poly": [
+        26,
+        0,
+        1
+      ]
+    },
+    "2.0.104.1-510.1-a": {
+      "ainvs": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-1123",
+          "-579"
+        ],
+        [
+          "20443",
+          "-11837"
+        ]
+      ],
+      "curve_label": "2.0.104.1-510.1-a2",
+      "field_poly": [
+        26,
+        0,
+        1
+      ]
+    },
+    "2.0.104.1-555.6-a": {
+      "ainvs": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "7",
+          "-10"
+        ],
+        [
+          "74",
+          "25"
+        ]
+      ],
+      "curve_label": "2.0.104.1-555.6-a2",
+      "field_poly": [
+        26,
+        0,
+        1
+      ]
+    },
+    "2.0.104.1-702.1-i": {
+      "ainvs": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "136",
+          "-53"
+        ],
+        [
+          "1718",
+          "58"
+        ]
+      ],
+      "curve_label": "2.0.104.1-702.1-i1",
+      "field_poly": [
+        26,
+        0,
+        1
+      ]
+    },
+    "2.0.104.1-765.6-a": {
+      "ainvs": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "327",
+          "9"
+        ],
+        [
+          "1948",
+          "1559"
+        ]
+      ],
+      "curve_label": "2.0.104.1-765.6-a2",
+      "field_poly": [
+        26,
+        0,
+        1
+      ]
+    },
+    "2.0.104.1-819.5-a": {
+      "ainvs": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-74",
+          "-1"
+        ],
+        [
+          "-201",
+          "-6"
+        ]
+      ],
+      "curve_label": "2.0.104.1-819.5-a2",
+      "field_poly": [
+        26,
+        0,
+        1
+      ]
+    },
+    "2.0.104.1-850.6-b": {
+      "ainvs": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-1109",
+          "-200"
+        ],
+        [
+          "-12917",
+          "-3573"
+        ]
+      ],
+      "curve_label": "2.0.104.1-850.6-b1",
+      "field_poly": [
+        26,
+        0,
+        1
+      ]
+    },
+    "2.0.104.1-875.3-a": {
+      "ainvs": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "7",
+          "3"
+        ],
+        [
+          "1096",
+          "-216"
+        ]
+      ],
+      "curve_label": "2.0.104.1-875.3-a1",
+      "field_poly": [
+        26,
+        0,
+        1
+      ]
+    },
+    "2.0.104.1-900.4-d": {
+      "ainvs": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "-1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-4823",
+          "1502"
+        ],
+        [
+          "27722",
+          "-62687"
+        ]
+      ],
+      "curve_label": "2.0.104.1-900.4-d2",
+      "field_poly": [
+        26,
+        0,
+        1
+      ]
+    },
+    "2.0.104.1-900.7-b": {
+      "ainvs": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1207",
+          "-58"
+        ],
+        [
+          "-19108",
+          "10472"
+        ]
+      ],
+      "curve_label": "2.0.104.1-900.7-b1",
+      "field_poly": [
+        26,
+        0,
+        1
+      ]
+    },
+    "2.0.1047.1-12.1-b": {
+      "ainvs": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1242",
+          "-12"
+        ],
+        [
+          "-4845",
+          "68"
+        ]
+      ],
+      "curve_label": "2.0.1047.1-12.1-b1",
+      "field_poly": [
+        262,
+        -1,
+        1
+      ]
+    },
+    "2.0.10691.1-1.1-a": {
+      "ainvs": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "-1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "158773",
+          "39"
+        ],
+        [
+          "-13284427",
+          "-2116"
+        ]
+      ],
+      "curve_label": "2.0.10691.1-1.1-a1",
+      "field_poly": [
+        2673,
+        -1,
+        1
+      ]
+    },
+    "2.0.10691.1-1.1-b": {
+      "ainvs": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "158813",
+          "-41"
+        ],
+        [
+          "-13286543",
+          "2115"
+        ]
+      ],
+      "curve_label": "2.0.10691.1-1.1-b1",
+      "field_poly": [
+        2673,
+        -1,
+        1
+      ]
+    },
+    "2.0.107.1-675.2-b": {
+      "ainvs": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-7440",
+          "277"
+        ],
+        [
+          "718694",
+          "-39194"
+        ]
+      ],
+      "curve_label": "2.0.107.1-675.2-b2",
+      "field_poly": [
+        27,
+        -1,
+        1
+      ]
+    },
+    "2.0.107.1-675.3-b": {
+      "ainvs": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "-7162",
+          "-279"
+        ],
+        [
+          "679500",
+          "39193"
+        ]
+      ],
+      "curve_label": "2.0.107.1-675.3-b2",
+      "field_poly": [
+        27,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-11331.1-a": {
+      "ainvs": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-5631",
+          "3964"
+        ],
+        [
+          "-28238",
+          "89410"
+        ]
+      ],
+      "curve_label": "2.0.11.1-11331.1-a1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-12225.10-b": {
+      "ainvs": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "429",
+          "5532"
+        ],
+        [
+          "322976",
+          "62459"
+        ]
+      ],
+      "curve_label": "2.0.11.1-12225.10-b1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-12225.3-b": {
+      "ainvs": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "5961",
+          "-5533"
+        ],
+        [
+          "385435",
+          "-62460"
+        ]
+      ],
+      "curve_label": "2.0.11.1-12225.3-b1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-12375.2-c": {
+      "ainvs": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "-24",
+          "-292"
+        ],
+        [
+          "-608",
+          "-444"
+        ]
+      ],
+      "curve_label": "2.0.11.1-12375.2-c2",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-12780.7-b": {
+      "ainvs": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "127119",
+          "-53424"
+        ],
+        [
+          "14068161",
+          "5293293"
+        ]
+      ],
+      "curve_label": "2.0.11.1-12780.7-b1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-13665.3-b": {
+      "ainvs": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "-573",
+          "2366"
+        ],
+        [
+          "64484",
+          "30357"
+        ]
+      ],
+      "curve_label": "2.0.11.1-13665.3-b1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-13665.6-b": {
+      "ainvs": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "-1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1793",
+          "-2366"
+        ],
+        [
+          "94842",
+          "-30358"
+        ]
+      ],
+      "curve_label": "2.0.11.1-13665.6-b1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-15812.1-b": {
+      "ainvs": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "-2813",
+          "9086"
+        ],
+        [
+          "-464064",
+          "-252125"
+        ]
+      ],
+      "curve_label": "2.0.11.1-15812.1-b1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-15812.4-b": {
+      "ainvs": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "-1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "6274",
+          "-9088"
+        ],
+        [
+          "-716188",
+          "252124"
+        ]
+      ],
+      "curve_label": "2.0.11.1-15812.4-b1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-16713.4-b": {
+      "ainvs": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-1431",
+          "-192"
+        ],
+        [
+          "-13320",
+          "-10476"
+        ]
+      ],
+      "curve_label": "2.0.11.1-16713.4-b4",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-16713.5-a": {
+      "ainvs": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-1624",
+          "192"
+        ],
+        [
+          "-24371",
+          "9044"
+        ]
+      ],
+      "curve_label": "2.0.11.1-16713.5-a4",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-16713.6-a": {
+      "ainvs": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "159",
+          "-922"
+        ],
+        [
+          "25197",
+          "-9981"
+        ]
+      ],
+      "curve_label": "2.0.11.1-16713.6-a4",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-21495.2-b": {
+      "ainvs": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "307",
+          "-872"
+        ],
+        [
+          "-24720",
+          "19165"
+        ]
+      ],
+      "curve_label": "2.0.11.1-21495.2-b1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-21495.7-c": {
+      "ainvs": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "-565",
+          "872"
+        ],
+        [
+          "-4990",
+          "-20037"
+        ]
+      ],
+      "curve_label": "2.0.11.1-21495.7-c1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-22940.1-b": {
+      "ainvs": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-548",
+          "271"
+        ],
+        [
+          "3497",
+          "-2156"
+        ]
+      ],
+      "curve_label": "2.0.11.1-22940.1-b1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-22940.8-b": {
+      "ainvs": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-277",
+          "-271"
+        ],
+        [
+          "1341",
+          "2156"
+        ]
+      ],
+      "curve_label": "2.0.11.1-22940.8-b1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-24000.3-f": {
+      "ainvs": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "5763",
+          "-1583"
+        ],
+        [
+          "-71862",
+          "-71095"
+        ]
+      ],
+      "curve_label": "2.0.11.1-24000.3-f1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-24025.9-g": {
+      "ainvs": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "677",
+          "-175"
+        ],
+        [
+          "-2695",
+          "-2946"
+        ]
+      ],
+      "curve_label": "2.0.11.1-24025.9-g1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-25776.2-b": {
+      "ainvs": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "831",
+          "2555"
+        ],
+        [
+          "-30565",
+          "14702"
+        ]
+      ],
+      "curve_label": "2.0.11.1-25776.2-b1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-25776.5-b": {
+      "ainvs": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "-1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "3386",
+          "-2555"
+        ],
+        [
+          "-15863",
+          "-14702"
+        ]
+      ],
+      "curve_label": "2.0.11.1-25776.5-b1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-27225.7-b": {
+      "ainvs": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "-1"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "4",
+          "-3"
+        ],
+        [
+          "-9",
+          "-2"
+        ]
+      ],
+      "curve_label": "2.0.11.1-27225.7-b2",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-27225.9-g": {
+      "ainvs": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-3",
+          "3"
+        ],
+        [
+          "-1",
+          "-5"
+        ]
+      ],
+      "curve_label": "2.0.11.1-27225.9-g2",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-27324.3-a": {
+      "ainvs": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "-6098",
+          "5556"
+        ],
+        [
+          "364788",
+          "-150039"
+        ]
+      ],
+      "curve_label": "2.0.11.1-27324.3-a1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-30976.1-t": {
+      "ainvs": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-525",
+          "1"
+        ],
+        [
+          "704",
+          "-883"
+        ]
+      ],
+      "curve_label": "2.0.11.1-30976.1-t2",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-33100.3-b": {
+      "ainvs": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "-1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "-7670",
+          "3978"
+        ],
+        [
+          "-168833",
+          "190326"
+        ]
+      ],
+      "curve_label": "2.0.11.1-33100.3-b2",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-33100.4-b": {
+      "ainvs": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "-3692",
+          "-3979"
+        ],
+        [
+          "21493",
+          "-190326"
+        ]
+      ],
+      "curve_label": "2.0.11.1-33100.4-b1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-33925.6-c": {
+      "ainvs": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "-587",
+          "-167"
+        ],
+        [
+          "5416",
+          "2310"
+        ]
+      ],
+      "curve_label": "2.0.11.1-33925.6-c1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-33925.7-c": {
+      "ainvs": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "-1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "-754",
+          "167"
+        ],
+        [
+          "7726",
+          "-2310"
+        ]
+      ],
+      "curve_label": "2.0.11.1-33925.7-c1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-35520.5-d": {
+      "ainvs": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "-1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "4",
+          "260"
+        ],
+        [
+          "-2016",
+          "684"
+        ]
+      ],
+      "curve_label": "2.0.11.1-35520.5-d1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-36180.12-d": {
+      "ainvs": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-150",
+          "1011"
+        ],
+        [
+          "21057",
+          "5620"
+        ]
+      ],
+      "curve_label": "2.0.11.1-36180.12-d2",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-37125.14-a": {
+      "ainvs": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "-2485",
+          "423"
+        ],
+        [
+          "-42712",
+          "12736"
+        ]
+      ],
+      "curve_label": "2.0.11.1-37125.14-a2",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-37125.3-a": {
+      "ainvs": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-2064",
+          "-424"
+        ],
+        [
+          "-26643",
+          "-14799"
+        ]
+      ],
+      "curve_label": "2.0.11.1-37125.3-a2",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-38340.7-b": {
+      "ainvs": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-960",
+          "575"
+        ],
+        [
+          "31416",
+          "-9665"
+        ]
+      ],
+      "curve_label": "2.0.11.1-38340.7-b1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-39680.2-c": {
+      "ainvs": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-4560",
+          "-1799"
+        ],
+        [
+          "100888",
+          "78253"
+        ]
+      ],
+      "curve_label": "2.0.11.1-39680.2-c1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-40095.10-a": {
+      "ainvs": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "-1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "10125",
+          "-3435"
+        ],
+        [
+          "317193",
+          "118096"
+        ]
+      ],
+      "curve_label": "2.0.11.1-40095.10-a1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-40095.5-a": {
+      "ainvs": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "6690",
+          "3435"
+        ],
+        [
+          "435289",
+          "-118096"
+        ]
+      ],
+      "curve_label": "2.0.11.1-40095.5-a1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-40572.2-c": {
+      "ainvs": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "-131",
+          "76"
+        ],
+        [
+          "-3025",
+          "1040"
+        ]
+      ],
+      "curve_label": "2.0.11.1-40572.2-c1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-42240.3-ba": {
+      "ainvs": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-437",
+          "46"
+        ],
+        [
+          "1997",
+          "-1185"
+        ]
+      ],
+      "curve_label": "2.0.11.1-42240.3-ba2",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-42813.6-a": {
+      "ainvs": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1915",
+          "-1975"
+        ],
+        [
+          "125505",
+          "-18013"
+        ]
+      ],
+      "curve_label": "2.0.11.1-42813.6-a1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-42813.7-a": {
+      "ainvs": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "-60",
+          "1975"
+        ],
+        [
+          "107552",
+          "16038"
+        ]
+      ],
+      "curve_label": "2.0.11.1-42813.7-a1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-43692.4-a": {
+      "ainvs": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-2048",
+          "-2166"
+        ],
+        [
+          "715",
+          "73345"
+        ]
+      ],
+      "curve_label": "2.0.11.1-43692.4-a1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-44375.6-d": {
+      "ainvs": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "19",
+          "-16"
+        ],
+        [
+          "31",
+          "13"
+        ]
+      ],
+      "curve_label": "2.0.11.1-44375.6-d1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-46080.5-b": {
+      "ainvs": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-50",
+          "-37"
+        ],
+        [
+          "722",
+          "740"
+        ]
+      ],
+      "curve_label": "2.0.11.1-46080.5-b2",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-46575.16-n": {
+      "ainvs": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "-6503",
+          "-8843"
+        ],
+        [
+          "119313",
+          "-562782"
+        ]
+      ],
+      "curve_label": "2.0.11.1-46575.16-n2",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-4761.1-a": {
+      "ainvs": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "-5"
+        ],
+        [
+          "-2",
+          "0"
+        ]
+      ],
+      "curve_label": "2.0.11.1-4761.1-a2",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-4761.9-a": {
+      "ainvs": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "-1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-3",
+          "4"
+        ],
+        [
+          "-1",
+          "-1"
+        ]
+      ],
+      "curve_label": "2.0.11.1-4761.9-a2",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-48668.2-a": {
+      "ainvs": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "2394",
+          "1658"
+        ],
+        [
+          "-7453",
+          "3203"
+        ]
+      ],
+      "curve_label": "2.0.11.1-48668.2-a3",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-49005.10-c": {
+      "ainvs": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "37345",
+          "-220"
+        ],
+        [
+          "250129",
+          "-1755512"
+        ]
+      ],
+      "curve_label": "2.0.11.1-49005.10-c1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-49500.10-v": {
+      "ainvs": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1410",
+          "-9132"
+        ],
+        [
+          "568388",
+          "-411184"
+        ]
+      ],
+      "curve_label": "2.0.11.1-49500.10-v1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.11.1-7857.5-b": {
+      "ainvs": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "-482",
+          "-741"
+        ],
+        [
+          "4475",
+          "-5751"
+        ]
+      ],
+      "curve_label": "2.0.11.1-7857.5-b1",
+      "field_poly": [
+        3,
+        -1,
+        1
+      ]
+    },
+    "2.0.1103.1-6.2-a": {
+      "ainvs": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1139",
+          "-163"
+        ],
+        [
+          "26337",
+          "1107"
+        ]
+      ],
+      "curve_label": "2.0.1103.1-6.2-a1",
+      "field_poly": [
+        276,
+        -1,
+        1
+      ]
+    },
+    "2.0.111.1-441.1-d": {
+      "ainvs": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-37",
+          "2"
+        ],
+        [
+          "27",
+          "-12"
+        ]
+      ],
+      "curve_label": "2.0.111.1-441.1-d1",
+      "field_poly": [
+        28,
+        -1,
+        1
+      ]
+    },
+    "2.0.111.1-441.3-d": {
+      "ainvs": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "-36",
+          "0"
+        ],
+        [
+          "51",
+          "12"
+        ]
+      ],
+      "curve_label": "2.0.111.1-441.3-d1",
+      "field_poly": [
+        28,
+        -1,
+        1
+      ]
+    },
+    "2.0.111.1-784.3-d": {
+      "ainvs": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "36",
+          "-15"
+        ],
+        [
+          "-216",
+          "11"
+        ]
+      ],
+      "curve_label": "2.0.111.1-784.3-d1",
+      "field_poly": [
+        28,
+        -1,
+        1
+      ]
+    },
+    "2.0.111.1-804.3-f": {
+      "ainvs": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-591",
+          "753"
+        ],
+        [
+          "-81907",
+          "-10233"
+        ]
+      ],
+      "curve_label": "2.0.111.1-804.3-f4",
+      "field_poly": [
+        28,
+        -1,
+        1
+      ]
+    },
+    "2.0.111.1-804.4-c": {
+      "ainvs": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "162",
+          "-754"
+        ],
+        [
+          "-92140",
+          "10232"
+        ]
+      ],
+      "curve_label": "2.0.111.1-804.4-c4",
+      "field_poly": [
+        28,
+        -1,
+        1
+      ]
+    },
+    "2.0.111.1-826.8-a": {
+      "ainvs": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "-373",
+          "142"
+        ],
+        [
+          "1653",
+          "1815"
+        ]
+      ],
+      "curve_label": "2.0.111.1-826.8-a2",
+      "field_poly": [
+        28,
+        -1,
+        1
+      ]
+    },
+    "2.0.111.1-980.12-b": {
+      "ainvs": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "32",
+          "288"
+        ],
+        [
+          "-17908",
+          "-3324"
+        ]
+      ],
+      "curve_label": "2.0.111.1-980.12-b2",
+      "field_poly": [
+        28,
+        -1,
+        1
+      ]
+    },
+    "2.0.111.1-980.16-a": {
+      "ainvs": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1419",
+          "13"
+        ],
+        [
+          "7832",
+          "-33237"
+        ]
+      ],
+      "curve_label": "2.0.111.1-980.16-a2",
+      "field_poly": [
+        28,
+        -1,
+        1
+      ]
+    },
+    "2.0.111.1-980.3-a": {
+      "ainvs": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1431",
+          "-11"
+        ],
+        [
+          "-23973",
+          "33224"
+        ]
+      ],
+      "curve_label": "2.0.111.1-980.3-a2",
+      "field_poly": [
+        28,
+        -1,
+        1
+      ]
+    },
+    "2.0.1131.1-12.1-a": {
+      "ainvs": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "-1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "-1359",
+          "30"
+        ],
+        [
+          "-1358",
+          "31"
+        ]
+      ],
+      "curve_label": "2.0.1131.1-12.1-a2",
+      "field_poly": [
+        283,
+        -1,
+        1
+      ]
+    },
+    "2.0.1131.1-12.1-b": {
+      "ainvs": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "-1329",
+          "-30"
+        ],
+        [
+          "-1327",
+          "-31"
+        ]
+      ],
+      "curve_label": "2.0.1131.1-12.1-b2",
+      "field_poly": [
+        283,
+        -1,
+        1
+      ]
+    },
+    "2.0.119.1-258.4-a": {
+      "ainvs": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1316",
+          "-1067"
+        ],
+        [
+          "161565",
+          "-14529"
+        ]
+      ],
+      "curve_label": "2.0.119.1-258.4-a2",
+      "field_poly": [
+        30,
+        -1,
+        1
+      ]
+    },
+    "2.0.119.1-258.5-a": {
+      "ainvs": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "234",
+          "1061"
+        ],
+        [
+          "123666",
+          "18252"
+        ]
+      ],
+      "curve_label": "2.0.119.1-258.5-a1",
+      "field_poly": [
+        30,
+        -1,
+        1
+      ]
+    },
+    "2.0.119.1-288.16-a": {
+      "ainvs": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-45",
+          "3"
+        ],
+        [
+          "-804",
+          "4"
+        ]
+      ],
+      "curve_label": "2.0.119.1-288.16-a1",
+      "field_poly": [
+        30,
+        -1,
+        1
+      ]
+    },
+    "2.0.119.1-288.3-a": {
+      "ainvs": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "-1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-42",
+          "-3"
+        ],
+        [
+          "-800",
+          "-4"
+        ]
+      ],
+      "curve_label": "2.0.119.1-288.3-a1",
+      "field_poly": [
+        30,
+        -1,
+        1
+      ]
+    },
+    "2.0.119.1-298.2-b": {
+      "ainvs": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "-1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1490222",
+          "-169340"
+        ],
+        [
+          "592417594",
+          "98701090"
+        ]
+      ],
+      "curve_label": "2.0.119.1-298.2-b1",
+      "field_poly": [
+        30,
+        -1,
+        1
+      ]
+    },
+    "2.0.119.1-298.3-a": {
+      "ainvs": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "-14067",
+          "-733"
+        ],
+        [
+          "-626740",
+          "-45980"
+        ]
+      ],
+      "curve_label": "2.0.119.1-298.3-a1",
+      "field_poly": [
+        30,
+        -1,
+        1
+      ]
+    },
+    "2.0.119.1-298.3-b": {
+      "ainvs": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1320882",
+          "169340"
+        ],
+        [
+          "691118684",
+          "-98701090"
+        ]
+      ],
+      "curve_label": "2.0.119.1-298.3-b1",
+      "field_poly": [
+        30,
+        -1,
+        1
+      ]
+    },
+    "2.0.119.1-400.11-d": {
+      "ainvs": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "390",
+          "665"
+        ],
+        [
+          "-71244",
+          "-9471"
+        ]
+      ],
+      "curve_label": "2.0.119.1-400.11-d1",
+      "field_poly": [
+        30,
+        -1,
+        1
+      ]
+    },
+    "2.0.119.1-400.5-d": {
+      "ainvs": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1055",
+          "-665"
+        ],
+        [
+          "-80715",
+          "9471"
+        ]
+      ],
+      "curve_label": "2.0.119.1-400.5-d1",
+      "field_poly": [
+        30,
+        -1,
+        1
+      ]
+    },
+    "2.0.119.1-432.19-c": {
+      "ainvs": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "26",
+          "-2"
+        ],
+        [
+          "-27",
+          "13"
+        ]
+      ],
+      "curve_label": "2.0.119.1-432.19-c2",
+      "field_poly": [
+        30,
+        -1,
+        1
+      ]
+    }
+  }
+}

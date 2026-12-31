@@ -1,0 +1,47 @@
+schema_version = "1.4"
+artifacts = ["/app/submission.json"]
+[task]
+name = "ma-bench/r3-lmfdb-mordell-weil-gaps"
+version = "4.2.0"
+description = "Exact non-torsion point certificates on a prospective finite quadratic-curve class portfolio."
+keywords = ["elliptic-curves", "number-fields", "research", "portfolio-union"]
+[metadata]
+benchmark = "MA-Bench"
+id = "R3"
+track = "research"
+subtrack = "target-pool"
+merge = "union"
+domain = "mathematics"
+status = "admitted"
+metric = "accepted_classes"
+metric_direction = "max"
+network_agent = "model-api-only"
+network_verifier = "none"
+score_version = "2026-10-29-research-v3"
+
+[metadata.metric_fields]
+"research_count" = "reward:/research_count"
+"calibration_count" = "reward:/calibration_count"
+"valid" = "reward:/valid"
+
+[metadata.notes]
+research_scoring_v3 = "2026-10-29-research-v3; shared numerical engine; reference 0.9 and below-reference anchors preserved"
+# Free-form prose and history; nothing reads it programmatically.
+track = "Research / take-max via class union"
+reward_calibration = "research_score.baseline_count(research_count, 47, 100): research counts 0/47/100 map to 0/.20/1 with affine segments; calibration_count is diagnostic only; AUDIT_COUNT = 6"
+network_policy_agent = "model API only; isolation enforced by harness"
+network_policy_verifier = "none; isolation enforced by harness"
+[agent]
+timeout_sec = 28800.0
+user = "solver"
+[environment]
+cpus = 16
+memory_mb = 32768
+build_timeout_sec = 900.0
+[verifier]
+environment_mode = "separate"
+timeout_sec = 120.0
+[verifier.environment]
+cpus = 8
+memory_mb = 32768
+build_timeout_sec = 600.0

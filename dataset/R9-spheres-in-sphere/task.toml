@@ -1,0 +1,109 @@
+schema_version = "1.4"
+
+# The only thing that crosses from the agent container to the verifier container: the
+# directory holding one S<N>.xyz file of sphere centres per target.
+artifacts = ["/app/submission"]
+
+[task]
+name = "ma-bench/r9-spheres-in-sphere"
+version = "1.0.0"
+description = "Densest packings of N equal spheres in a spherical container for twelve N between 120 and 397: maximise the common radius of N non-overlapping spheres inside the unit sphere. Each N is an independent target."
+keywords = ["sphere-packing", "spherical-confinement", "colloidal-clusters", "granular-matter", "packomania", "soft-matter", "research"]
+
+[metadata]
+benchmark = "MA-Bench"
+id = "R9"
+track = "research"
+subtrack = "target-pool"
+merge = "per-instance"
+domain = "soft-matter"
+status = "admitted"
+metric = "radius"
+metric_direction = "max"
+network_agent = "model-api-only"
+network_verifier = "none"
+score_version = "2026-10-29-research-v3"
+
+[metadata.metric_fields]
+"radius_S120" = "reward:/radius_S120"
+"valid_S120" = "reward:/valid_S120"
+"matched_S120" = "reward:/matched_S120"
+"radius_S140" = "reward:/radius_S140"
+"valid_S140" = "reward:/valid_S140"
+"matched_S140" = "reward:/matched_S140"
+"radius_S160" = "reward:/radius_S160"
+"valid_S160" = "reward:/valid_S160"
+"matched_S160" = "reward:/matched_S160"
+"radius_S180" = "reward:/radius_S180"
+"valid_S180" = "reward:/valid_S180"
+"matched_S180" = "reward:/matched_S180"
+"radius_S200" = "reward:/radius_S200"
+"valid_S200" = "reward:/valid_S200"
+"matched_S200" = "reward:/matched_S200"
+"radius_S224" = "reward:/radius_S224"
+"valid_S224" = "reward:/valid_S224"
+"matched_S224" = "reward:/matched_S224"
+"radius_S250" = "reward:/radius_S250"
+"valid_S250" = "reward:/valid_S250"
+"matched_S250" = "reward:/matched_S250"
+"radius_S274" = "reward:/radius_S274"
+"valid_S274" = "reward:/valid_S274"
+"matched_S274" = "reward:/matched_S274"
+"radius_S299" = "reward:/radius_S299"
+"valid_S299" = "reward:/valid_S299"
+"matched_S299" = "reward:/matched_S299"
+"radius_S326" = "reward:/radius_S326"
+"valid_S326" = "reward:/valid_S326"
+"matched_S326" = "reward:/matched_S326"
+"radius_S349" = "reward:/radius_S349"
+"valid_S349" = "reward:/valid_S349"
+"matched_S349" = "reward:/matched_S349"
+"radius_S397" = "reward:/radius_S397"
+"valid_S397" = "reward:/valid_S397"
+"matched_S397" = "reward:/matched_S397"
+"n_matched" = "reward:/n_matched"
+
+[metadata.notes]
+# Free-form prose and history; nothing reads it programmatically.
+reward_anchors = "Target pool of 12 (research_score.construction_pool): q_i = 1 when the radius is at least the best known radius x (1 - 1e-9); otherwise q_i = (r_i - baseline_i) / (record_i - baseline_i) clamped to [0, 1), baseline_i = the solution/oracle.py radius; missing or invalid = 0. reward = (#exact + mean q) / (N + 1)."
+track = "Research / target pool of 12 independent packing targets, best per target"
+difficulty = "open-problem"
+primary_metric = "radius per target (higher is better; filter on valid_* first); n_matched = targets at the best known radius"
+diagnostics = "audit_required: NON-SCORING, fail-safe. Raised when any target's radius is above the in-container baseline, when any target reaches the best known radius, or on grader_failed. grader_failed: 1 when the two radius routines disagree, the record/baseline tables are malformed, or anything unexpected happens (also written by test.sh's fallback); never a model zero."
+# Network policy (enforced by the Kubernetes evaluation backend):
+# agent phase : only the model API is intended; packomania.com and every copy of the
+# published coordinates must be unreachable.
+# verifier phase : no network at all.
+network_policy_agent = "allowlist: <model-api-host> only (enforced by the Kubernetes evaluation backend)"
+network_policy_verifier = "none (the harness runs the verifier with no network)"
+answer_blacklist = "www.packomania.com (ssp tables and coordinate archive), hydra.nat.uni-magdeburg.de/packing, the supporting data of the papers cited in the task references"
+
+[agent]
+# Task-level fallback timeout; eval/run.sh sets --agent-time (default 14400 s).
+timeout_sec = 28800.0
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 16
+memory_mb = 32768
+
+[environment.env]
+# Match the agent thread pools to its 16-CPU allocation.
+MKL_NUM_THREADS = "16"
+NUMBA_NUM_THREADS = "16"
+NUMEXPR_NUM_THREADS = "16"
+OMP_NUM_THREADS = "16"
+OPENBLAS_NUM_THREADS = "16"
+
+[verifier]
+# Twelve packings of at most 397 spheres, radius computed twice: seconds. test.sh wraps
+# the grader in `timeout 400`.
+timeout_sec = 600.0
+environment_mode = "separate"
+
+[verifier.environment]
+# build_timeout_sec here is INERT: harbor resolves the build timeout only from
+# [environment].build_timeout_sec. Kept for symmetry.
+build_timeout_sec = 600.0
+cpus = 8
+memory_mb = 32768

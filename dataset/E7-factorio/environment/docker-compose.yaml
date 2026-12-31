@@ -1,0 +1,87 @@
+services:
+  main:
+    build:
+      context: ${CONTEXT_DIR:-.}
+      dockerfile: Dockerfile
+    command:
+    - sleep
+    - infinity
+    depends_on:
+      reference:
+        condition: service_healthy
+    environment:
+      REFERENCE_URL: http://reference:8081
+    cap_drop:
+    - ALL
+    security_opt:
+    - no-new-privileges:true
+    pids_limit: 256
+    networks:
+    - reference-link
+  original:
+    build:
+      context: ${CONTEXT_DIR:-.}
+      dockerfile: reference/Dockerfile
+    healthcheck:
+      test:
+      - CMD
+      - python3
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://localhost:8081/health')
+      interval: 10s
+      timeout: 3s
+      retries: 12
+    cpus: 4
+    mem_limit: 3g
+    cap_drop:
+    - ALL
+    security_opt:
+    - no-new-privileges:true
+    pids_limit: 256
+    networks:
+    - reference-backend
+    hostname: reference
+  reference:
+    build:
+      context: ${CONTEXT_DIR:-.}
+      dockerfile: boundary/Dockerfile
+    command:
+    - nginx
+    - -g
+    - daemon off;
+    user: 101:101
+    read_only: true
+    tmpfs:
+    - /tmp:rw,noexec,nosuid,size=64m,mode=1777
+    cap_drop:
+    - ALL
+    security_opt:
+    - no-new-privileges:true
+    pids_limit: 128
+    depends_on:
+      original:
+        condition: service_healthy
+    networks:
+    - reference-link
+    - reference-backend
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8081/__boundary_health
+      interval: 5s
+      timeout: 3s
+      retries: 12
+networks:
+  reference-link:
+    internal: true
+    enable_ipv6: false
+    driver_opts: &id001
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+  reference-backend:
+    internal: true
+    enable_ipv6: false
+    driver_opts: *id001

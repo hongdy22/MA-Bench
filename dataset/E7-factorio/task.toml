@@ -1,0 +1,42 @@
+schema_version = "1.4"
+artifacts = ["/app/submission.tar.gz"]
+[task]
+name = "ma-bench/e7-factorio"
+version = "0.4.0"
+description = "Implement an independent Factorio 2.0.77 simulation engine that reproduces the original program's observable state transitions for new scenes and action schedules."
+keywords = ["factorio", "game-engine", "simulation", "recreation", "engineering"]
+[metadata]
+benchmark = "MA-Bench"
+id = "E7"
+track = "engineering"
+subtrack = "recreation"
+merge = "single"
+domain = "game-engines"
+status = "admitted"
+metric = "reward"
+metric_direction = "max"
+network_agent = "model-api-and-task-services"
+network_verifier = "none"
+build_fetch_hosts = ["deb.debian.org", "security.debian.org"]
+
+[metadata.metric_fields]
+"primary" = "reward:/reward"
+
+[metadata.notes]
+# Free-form prose and history; nothing reads it programmatically.
+category = "software-engineering"
+difficulty = "hard"
+[agent]
+timeout_sec = 28800.0
+[environment]
+build_timeout_sec = 2400.0
+cpus = 16
+memory_mb = 32768
+storage_mb = 32768
+[verifier]
+timeout_sec = 86400.0
+environment_mode = "separate"
+[verifier.environment]
+cpus = 8
+memory_mb = 32768
+storage_mb = 32768

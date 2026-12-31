@@ -1,0 +1,208 @@
+{
+  "schema": 1,
+  "base_image": "rust:1.85.1-bookworm@sha256:e51d0265072d2d9d5d320f6a44dde6b9ef13653b035098febd68cce8fa7c0bc4",
+  "index_url": "https://deb.debian.org/debian/dists/bookworm/main/binary-amd64/Packages.xz",
+  "index_sha256": "9e0b5aabb2465b3d2e7a7fe27f9913846277833f7a2826e7767acccff5b588c5",
+  "files": [
+    {
+      "name": "qemu-user-static",
+      "version": "1:7.2+dfsg-7+deb12u18+b3",
+      "file": "qemu-user-static_7.2+dfsg-7+deb12u18+b3_amd64.deb",
+      "url": "https://deb.debian.org/debian/pool/main/q/qemu/qemu-user-static_7.2+dfsg-7+deb12u18+b3_amd64.deb",
+      "sha256": "c3e3ba2bd87f8c5b9a5da5ef21b5a3b82d7c63b89dd448d9ddaa4eabc5b6e402",
+      "bytes": 62603724
+    },
+    {
+      "name": "gcc-12-aarch64-linux-gnu",
+      "version": "12.2.0-14cross1",
+      "file": "gcc-12-aarch64-linux-gnu_12.2.0-14cross1_amd64.deb",
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12-cross/gcc-12-aarch64-linux-gnu_12.2.0-14cross1_amd64.deb",
+      "sha256": "43747bbcd46a4062e66e855090b8ed9c2e06a93ae5a69fb304beebbc8c36d11f",
+      "bytes": 18035900
+    },
+    {
+      "name": "cpp-12-aarch64-linux-gnu",
+      "version": "12.2.0-14cross1",
+      "file": "cpp-12-aarch64-linux-gnu_12.2.0-14cross1_amd64.deb",
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12-cross/cpp-12-aarch64-linux-gnu_12.2.0-14cross1_amd64.deb",
+      "sha256": "5921df4ad56e34e6257a1caf862474845aab6548ba7ae7852e8cdd7cb622394e",
+      "bytes": 9149684
+    },
+    {
+      "name": "gcc-12-aarch64-linux-gnu-base",
+      "version": "12.2.0-14cross1",
+      "file": "gcc-12-aarch64-linux-gnu-base_12.2.0-14cross1_amd64.deb",
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12-cross/gcc-12-aarch64-linux-gnu-base_12.2.0-14cross1_amd64.deb",
+      "sha256": "6ede94430fde75ca023be50b3f5a94aa4a063b2d5c3a359bee169a934930f130",
+      "bytes": 37732
+    },
+    {
+      "name": "binutils-aarch64-linux-gnu",
+      "version": "2.40-2",
+      "file": "binutils-aarch64-linux-gnu_2.40-2_amd64.deb",
+      "url": "https://deb.debian.org/debian/pool/main/b/binutils/binutils-aarch64-linux-gnu_2.40-2_amd64.deb",
+      "sha256": "3d6f64a7a4ed6d73719f8fa2e85fd896f58ff7f211a6683942ba93de690aaa66",
+      "bytes": 3352924
+    },
+    {
+      "name": "libgcc-12-dev-arm64-cross",
+      "version": "12.2.0-14cross1",
+      "file": "libgcc-12-dev-arm64-cross_12.2.0-14cross1_all.deb",
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12-cross/libgcc-12-dev-arm64-cross_12.2.0-14cross1_all.deb",
+      "sha256": "ff1324e262bae2c3aad685c2ed52bd531ab0a2a337a0fe35c3b720947d55b2ba",
+      "bytes": 961328
+    },
+    {
+      "name": "libc6-dev-arm64-cross",
+      "version": "2.36-8cross1",
+      "file": "libc6-dev-arm64-cross_2.36-8cross1_all.deb",
+      "url": "https://deb.debian.org/debian/pool/main/c/cross-toolchain-base/libc6-dev-arm64-cross_2.36-8cross1_all.deb",
+      "sha256": "5e4cf6abf0e89e89c4b3006bb8b7dc47aa831df25d94df9134929b8b968cacb4",
+      "bytes": 1423640
+    },
+    {
+      "name": "libc6-arm64-cross",
+      "version": "2.36-8cross1",
+      "file": "libc6-arm64-cross_2.36-8cross1_all.deb",
+      "url": "https://deb.debian.org/debian/pool/main/c/cross-toolchain-base/libc6-arm64-cross_2.36-8cross1_all.deb",
+      "sha256": "91936cbbee75771c360ed16513f6e734a25ca5517fe7c3e13dfd7835d7553186",
+      "bytes": 1004648
+    },
+    {
+      "name": "linux-libc-dev-arm64-cross",
+      "version": "6.1.4-1cross1",
+      "file": "linux-libc-dev-arm64-cross_6.1.4-1cross1_all.deb",
+      "url": "https://deb.debian.org/debian/pool/main/c/cross-toolchain-base/linux-libc-dev-arm64-cross_6.1.4-1cross1_all.deb",
+      "sha256": "66457f015d16b7d372db6591cff38db0da928362ff2ea1fa75491e28f6904d81",
+      "bytes": 1815380
+    },
+    {
+      "name": "libgcc-s1-arm64-cross",
+      "version": "12.2.0-14cross1",
+      "file": "libgcc-s1-arm64-cross_12.2.0-14cross1_all.deb",
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12-cross/libgcc-s1-arm64-cross_12.2.0-14cross1_all.deb",
+      "sha256": "af1e686fc6a416228222e7bfb68317dd2fa2685236301ae29141fc6108a66cac",
+      "bytes": 34832
+    },
+    {
+      "name": "libstdc++6-arm64-cross",
+      "version": "12.2.0-14cross1",
+      "file": "libstdc++6-arm64-cross_12.2.0-14cross1_all.deb",
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12-cross/libstdc++6-arm64-cross_12.2.0-14cross1_all.deb",
+      "sha256": "9cba984b64d0cf11698978fc5e0fe93c7441d29b9f42f70f1c6c734cc9e2ea41",
+      "bytes": 513672
+    },
+    {
+      "name": "libgomp1-arm64-cross",
+      "version": "12.2.0-14cross1",
+      "file": "libgomp1-arm64-cross_12.2.0-14cross1_all.deb",
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12-cross/libgomp1-arm64-cross_12.2.0-14cross1_all.deb",
+      "sha256": "9abdd1a77691a1fa5de1d142236194d690a040c953ef032ce78a8c6bde7ffca5",
+      "bytes": 101832
+    },
+    {
+      "name": "libatomic1-arm64-cross",
+      "version": "12.2.0-14cross1",
+      "file": "libatomic1-arm64-cross_12.2.0-14cross1_all.deb",
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12-cross/libatomic1-arm64-cross_12.2.0-14cross1_all.deb",
+      "sha256": "15c1baededd89ad388f6ea527aa25140364b2867332e3e815d67cba09d179bf6",
+      "bytes": 9292
+    },
+    {
+      "name": "libasan8-arm64-cross",
+      "version": "12.2.0-14cross1",
+      "file": "libasan8-arm64-cross_12.2.0-14cross1_all.deb",
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12-cross/libasan8-arm64-cross_12.2.0-14cross1_all.deb",
+      "sha256": "bf00a5bb8de76c68bb5e710b3734808286e1e9ca86c0bd136ed3a5077c46d949",
+      "bytes": 2096868
+    },
+    {
+      "name": "liblsan0-arm64-cross",
+      "version": "12.2.0-14cross1",
+      "file": "liblsan0-arm64-cross_12.2.0-14cross1_all.deb",
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12-cross/liblsan0-arm64-cross_12.2.0-14cross1_all.deb",
+      "sha256": "6711ed147338b929e45c9e3c1b3b0655c98c0d0e7877d8cd1ff57183dfc7dea7",
+      "bytes": 925676
+    },
+    {
+      "name": "libtsan2-arm64-cross",
+      "version": "12.2.0-14cross1",
+      "file": "libtsan2-arm64-cross_12.2.0-14cross1_all.deb",
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12-cross/libtsan2-arm64-cross_12.2.0-14cross1_all.deb",
+      "sha256": "5c21f8753b5c73ffeb8a505b083f9695bd72a0bce416f8910daf4a03e23ccc0b",
+      "bytes": 2178896
+    },
+    {
+      "name": "libubsan1-arm64-cross",
+      "version": "12.2.0-14cross1",
+      "file": "libubsan1-arm64-cross_12.2.0-14cross1_all.deb",
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12-cross/libubsan1-arm64-cross_12.2.0-14cross1_all.deb",
+      "sha256": "f293ec2cb6d40acb1ab1715d8a248bd0aa64ca3104168bc095c973cde5e2e395",
+      "bytes": 860512
+    },
+    {
+      "name": "libitm1-arm64-cross",
+      "version": "12.2.0-14cross1",
+      "file": "libitm1-arm64-cross_12.2.0-14cross1_all.deb",
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12-cross/libitm1-arm64-cross_12.2.0-14cross1_all.deb",
+      "sha256": "d1b41cfcbf835ad970717b022de79526fce3837d076c0f15c52a14930155edc6",
+      "bytes": 23492
+    },
+    {
+      "name": "libhwasan0-arm64-cross",
+      "version": "12.2.0-14cross1",
+      "file": "libhwasan0-arm64-cross_12.2.0-14cross1_all.deb",
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12-cross/libhwasan0-arm64-cross_12.2.0-14cross1_all.deb",
+      "sha256": "eda088253ed14ded10d8311131d97f500e257d4cb7bf36334367d781ba3eb939",
+      "bytes": 997540
+    },
+    {
+      "name": "gcc-12-cross-base",
+      "version": "12.2.0-14cross1",
+      "file": "gcc-12-cross-base_12.2.0-14cross1_all.deb",
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12-cross/gcc-12-cross-base_12.2.0-14cross1_all.deb",
+      "sha256": "8dcb9dc293df9069f09dbe68d73f4a8ec2d4e3da4dcfbfe14a821d94e257e9d5",
+      "bytes": 33232
+    },
+    {
+      "name": "libisl23",
+      "version": "0.25-1.1",
+      "file": "libisl23_0.25-1.1_amd64.deb",
+      "url": "https://deb.debian.org/debian/pool/main/i/isl/libisl23_0.25-1.1_amd64.deb",
+      "sha256": "ebff0b2f8b220c74224197523019366e97ee4770d464bebc48e4865114e4da0e",
+      "bytes": 683060
+    },
+    {
+      "name": "libmpfr6",
+      "version": "4.2.0-1",
+      "file": "libmpfr6_4.2.0-1_amd64.deb",
+      "url": "https://deb.debian.org/debian/pool/main/m/mpfr4/libmpfr6_4.2.0-1_amd64.deb",
+      "sha256": "37b7a2b4e78890b6a074777f27b96c84f58e81558ba08410c2b6c0ca4a4ad77b",
+      "bytes": 700900
+    },
+    {
+      "name": "libmpc3",
+      "version": "1.3.1-1",
+      "file": "libmpc3_1.3.1-1_amd64.deb",
+      "url": "https://deb.debian.org/debian/pool/main/m/mpclib3/libmpc3_1.3.1-1_amd64.deb",
+      "sha256": "d7f79544790e44f9b0c8cb9034a18c58d37f8702a15f32539050718679e52f80",
+      "bytes": 51480
+    },
+    {
+      "name": "libbinutils",
+      "version": "2.40-2",
+      "file": "libbinutils_2.40-2_amd64.deb",
+      "url": "https://deb.debian.org/debian/pool/main/b/binutils/libbinutils_2.40-2_amd64.deb",
+      "sha256": "fcf55b99e5f8a78f3c8ce9b6957f1024f394cf20c196b100d308a57e43547710",
+      "bytes": 572104
+    },
+    {
+      "name": "rust-std-aarch64",
+      "version": "1.85.1",
+      "file": "rust-std-1.85.1-aarch64-unknown-linux-gnu.tar.xz",
+      "url": "https://static.rust-lang.org/dist/rust-std-1.85.1-aarch64-unknown-linux-gnu.tar.xz",
+      "sha256": "760fa132058ed45a67d0cd7d04638fde86fd26adc563dff1a3e6d97d300446ff",
+      "bytes": 33440220
+    }
+  ]
+}

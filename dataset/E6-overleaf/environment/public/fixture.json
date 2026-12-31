@@ -1,0 +1,17 @@
+{
+  "owner": {
+    "username": "bench-owner",
+    "password": "B7!mQ2xR9vL4tZ8n",
+    "email": "bench-owner@example.test"
+  },
+  "collaborator": {
+    "username": "bench-collaborator",
+    "password": "B7!mQ2xR9vL4tZ8n",
+    "email": "bench-collaborator@example.test"
+  },
+  "outsider": {
+    "username": "bench-outsider",
+    "password": "B7!mQ2xR9vL4tZ8n",
+    "email": "bench-outsider@example.test"
+  }
+}

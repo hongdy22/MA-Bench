@@ -1,0 +1,2921 @@
+{
+  "game": "factorio",
+  "sha256": "ecaa2c65eefbaa2eb441c1ee20891f0fdd7fbea932e5eef2eb33e88cc9c5ba5d",
+  "original_repetitions": 3,
+  "semantic_mutants_rejected": 240478,
+  "accepted_hidden": 7536,
+  "public": 10,
+  "candidate_scenes": 8230,
+  "families": {
+    "belt-chain-interruption": 2158,
+    "belt-motion": 286,
+    "combat.loaded-inventory.acid": 72,
+    "combat.loaded-inventory.explosion": 72,
+    "combat.loaded-inventory.fire": 72,
+    "combat.loaded-inventory.physical": 72,
+    "damage": 124,
+    "electric.solar-grid.1.battery-destroy": 3,
+    "electric.solar-grid.1.flow": 3,
+    "electric.solar-grid.1.pole-destroy": 3,
+    "electric.solar-grid.1.solar-damage": 3,
+    "electric.solar-grid.1.solar-destroy": 3,
+    "electric.solar-grid.2.battery-destroy": 3,
+    "electric.solar-grid.2.flow": 3,
+    "electric.solar-grid.2.pole-destroy": 3,
+    "electric.solar-grid.2.solar-damage": 3,
+    "electric.solar-grid.2.solar-destroy": 3,
+    "inventory": 448,
+    "logistics.belt-arm.destroy": 48,
+    "logistics.belt-arm.flow": 72,
+    "logistics.belt-arm.pause": 72,
+    "logistics.belt-arm.reverse": 72,
+    "logistics.chest-arm.destroy": 72,
+    "logistics.chest-arm.flow": 72,
+    "logistics.chest-arm.pause": 72,
+    "logistics.chest-arm.reverse": 72,
+    "logistics.furnace-arm.arm-pause": 36,
+    "logistics.furnace-arm.flow": 36,
+    "logistics.furnace-arm.fuel-remove": 36,
+    "logistics.furnace-arm.furnace-pause": 36,
+    "logistics.mixed-belt.straight.cut": 24,
+    "logistics.mixed-belt.straight.flow": 24,
+    "logistics.mixed-belt.straight.rotate": 16,
+    "logistics.mixed-belt.turn.cut": 24,
+    "logistics.mixed-belt.turn.flow": 24,
+    "logistics.mixed-belt.turn.rotate": 18,
+    "logistics.mixed-belt.zigzag.cut": 24,
+    "logistics.mixed-belt.zigzag.flow": 24,
+    "logistics.mixed-belt.zigzag.rotate": 24,
+    "logistics.two-arm.first-destroy": 288,
+    "logistics.two-arm.first-pause": 288,
+    "logistics.two-arm.first-reverse": 288,
+    "logistics.two-arm.flow": 288,
+    "logistics.two-arm.second-destroy": 288,
+    "logistics.two-arm.second-pause": 288,
+    "logistics.two-arm.second-reverse": 288,
+    "logistics.two-arm.source-destroy": 288,
+    "smelting": 230,
+    "smelting.hard.steel.fuel-kind": 40,
+    "smelting.hard.steel.fuel-remove": 40,
+    "smelting.hard.steel.late-fuel": 40,
+    "smelting.hard.steel.long-run": 54,
+    "smelting.hard.steel.pause-cycles": 24,
+    "smelting.hard.steel.product-switch": 32,
+    "smelting.hard.steel.source-refill": 81,
+    "smelting.hard.steel.source-remove": 40,
+    "smelting.hard.steel.stone-odd": 34,
+    "smelting.hard.stone.fuel-kind": 40,
+    "smelting.hard.stone.fuel-remove": 40,
+    "smelting.hard.stone.late-fuel": 40,
+    "smelting.hard.stone.long-run": 54,
+    "smelting.hard.stone.pause-cycles": 24,
+    "smelting.hard.stone.product-switch": 32,
+    "smelting.hard.stone.source-refill": 81,
+    "smelting.hard.stone.source-remove": 40,
+    "smelting.hard.stone.stone-odd": 34
+  },
+  "captures": [
+    {
+      "path": "reference-captures/full-a/script-output/observations.jsonl",
+      "sha256": "ea5882fdbdad52e7e1847f46cb7498a1b9d9113ef1c0b8a59b7c17897ec6be1d"
+    },
+    {
+      "path": "reference-captures/full-b/script-output/observations.jsonl",
+      "sha256": "ea5882fdbdad52e7e1847f46cb7498a1b9d9113ef1c0b8a59b7c17897ec6be1d"
+    },
+    {
+      "path": "reference-captures/full-c/script-output/observations.jsonl",
+      "sha256": "ea5882fdbdad52e7e1847f46cb7498a1b9d9113ef1c0b8a59b7c17897ec6be1d"
+    }
+  ],
+  "case_sha256": "6d8f3affa3d339e519245403ad36f220f0c29b80f0b8757aa01c520f0feae00e",
+  "rejected": [
+    {
+      "id": "factorio-00000",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00001",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00002",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00003",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00012",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00013",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00014",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00015",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00024",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00025",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00026",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00027",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00036",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00037",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00038",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00039",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00048",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00049",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00050",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00051",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00060",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00061",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00062",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00063",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00072",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00073",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00074",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00075",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00084",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00085",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00086",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00087",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00096",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00097",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00098",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00099",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00108",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00109",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00110",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00111",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00120",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00121",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00122",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00123",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00132",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00133",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00134",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00135",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00144",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00145",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00146",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00147",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00156",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00157",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00158",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00159",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00168",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00169",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00170",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00171",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00180",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00181",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00182",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00183",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00192",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00193",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00194",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00195",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00204",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00205",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00206",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00207",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00216",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00217",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00218",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00219",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00228",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00229",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00230",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00231",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00240",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00241",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00242",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00243",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00244",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00245",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00246",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00247",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00248",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00249",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00250",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00251",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00252",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00253",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00254",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00255",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00264",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00265",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00266",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00267",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00276",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00277",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00278",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00279",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00288",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00289",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00290",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00291",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00300",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00301",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00302",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00303",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00312",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00313",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00314",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00315",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00324",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00325",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00326",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00327",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00336",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00337",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00338",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00339",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00348",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00349",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00350",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00351",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00360",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00365",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00370",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00375",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00380",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00385",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00390",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00395",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00400",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00405",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00410",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00415",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00420",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00425",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00430",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00435",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00440",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00445",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00450",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00455",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00460",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00465",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00470",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00475",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00480",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00485",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00490",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00495",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00500",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00505",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00510",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00515",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00520",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00525",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00530",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00535",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00540",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00545",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00550",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00555",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00560",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00565",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00570",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00575",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00580",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00585",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00590",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00595",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00600",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00605",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00610",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00615",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00620",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00625",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00630",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00635",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00640",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00645",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00650",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00655",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00660",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00665",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00670",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00675",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00680",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00685",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00690",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00695",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00700",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00705",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00710",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00715",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00720",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00724",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00728",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00732",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00736",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00740",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00744",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00748",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00752",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00756",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00760",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00764",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00768",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00772",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00776",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00780",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00784",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00788",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00792",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00796",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00800",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00804",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00808",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00812",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00816",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00820",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00824",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00828",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00832",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00836",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00840",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00844",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00848",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00852",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00856",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00860",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00864",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00868",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00872",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00876",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00880",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00884",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00888",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00892",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00896",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00900",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00904",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00908",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00912",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00916",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00920",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00924",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00928",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00932",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00936",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00940",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00944",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00948",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00952",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00956",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00960",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00964",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00968",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00972",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00976",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00980",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00984",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00988",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00992",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-00996",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01000",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01004",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01008",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01012",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01016",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01020",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01024",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01028",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01032",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01036",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01040",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01044",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01048",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01052",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01056",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01060",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01064",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01068",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01072",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01076",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01080",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01084",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01088",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01092",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01096",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01100",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01104",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01108",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01112",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01116",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01120",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01124",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01128",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01132",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01136",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01140",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01144",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01148",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01152",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01156",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01160",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01164",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01168",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01172",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01176",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01180",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01184",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01188",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01192",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01196",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01200",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01204",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01208",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01212",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01216",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01220",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01224",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01228",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01232",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01236",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01240",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01244",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01248",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01252",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01256",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01260",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01264",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01268",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01272",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01276",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01280",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01284",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01288",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01292",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01296",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01300",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01304",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01308",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01312",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01316",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01320",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01322",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01324",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01326",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01328",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01330",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01331",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01332",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01333",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01334",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01335",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01336",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01338",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01340",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01342",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01344",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01346",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01347",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01348",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01349",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01350",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01351",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01352",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01354",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01356",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01358",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01360",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01362",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01363",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01364",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01365",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01366",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01367",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01368",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01370",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01372",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01374",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01376",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01378",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01379",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01380",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01381",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01382",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01383",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01384",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01386",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01388",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01390",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01392",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01394",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01396",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01397",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01398",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01399",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01400",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01402",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01404",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01406",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01408",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01410",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01412",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01414",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01416",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01418",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01420",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01422",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01424",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01426",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01428",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01429",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01430",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01431",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01432",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01434",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01436",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01438",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01440",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01442",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01444",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01445",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01446",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01447",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01448",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01450",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01452",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01454",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01456",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01458",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01460",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01462",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01463",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01464",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01466",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01468",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01470",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01472",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01474",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01476",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01478",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01480",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01482",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01484",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01486",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01488",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01490",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01492",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01494",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01495",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01496",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01498",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01500",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01502",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01504",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01506",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01508",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01510",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01511",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01512",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01514",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01516",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01518",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01520",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01522",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01524",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01526",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01528",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01529",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01530",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01531",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01532",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01533",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01534",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01535",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01536",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01537",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01538",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01539",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01540",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01541",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01542",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01543",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01544",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01546",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01548",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01550",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01552",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01554",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01556",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01558",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01560",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01562",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01564",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01566",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01568",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01570",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01572",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01574",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01576",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01578",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01580",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01582",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01584",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01586",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01588",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01589",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01590",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01591",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01592",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01594",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01596",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01598",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01600",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01602",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01604",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01606",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01608",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01610",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01612",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01614",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01616",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01618",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01620",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01622",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01623",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01624",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01626",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01628",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01630",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01632",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01634",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01636",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01637",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01638",
+      "reason": "no_observed_transition"
+    },
+    {
+      "id": "factorio-01639",
+      "reason": "no_observed_transition"
+    }
+  ],
+  "status": "accepted",
+  "advanced_extensions": [
+    {
+      "source_sha256": "09fcd709c67661ab39687cc513ca59f2d479a62ff89fdaeaf4b5d93dd523cd51",
+      "hidden_sha256": "0af008fb78206ed3873cf305dbb760297a159523e28d46c4657b42d4d2fbfae9",
+      "accepted_hidden": 1186,
+      "rejected": [
+        {
+          "id": "factorio-advanced-00299",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00311",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00323",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00335",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00347",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00359",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00371",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00383",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00395",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00407",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00419",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00431",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00443",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00455",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00467",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00479",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00491",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00503",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00515",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00527",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00539",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00551",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00563",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00575",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00832",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00841",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00865",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00868",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00874",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00877",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00883",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00892",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00901",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00904",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00910",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00913",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00919",
+          "reason": "no_cross_mechanism_effect"
+        },
+        {
+          "id": "factorio-advanced-00928",
+          "reason": "no_cross_mechanism_effect"
+        }
+      ],
+      "captures": [
+        {
+          "path": "reference-captures/advanced-1002/gold-a/script-output/observations.jsonl",
+          "sha256": "9332e93083b3ae7c540a140a7f54f5df4f2d09b0ed3d8e3751cf527ffc38b1c6"
+        },
+        {
+          "path": "reference-captures/advanced-1002/gold-b/script-output/observations.jsonl",
+          "sha256": "9332e93083b3ae7c540a140a7f54f5df4f2d09b0ed3d8e3751cf527ffc38b1c6"
+        },
+        {
+          "path": "reference-captures/advanced-1002/gold-c/script-output/observations.jsonl",
+          "sha256": "9332e93083b3ae7c540a140a7f54f5df4f2d09b0ed3d8e3751cf527ffc38b1c6"
+        }
+      ],
+      "original_repetitions": 3
+    },
+    {
+      "source_sha256": "fb1c59d3da4fc4f05408acf2d1e73fe3a63d1315d125ea43d381e720f573a259",
+      "hidden_sha256": "aa0f633f885f3ce61c38f7a5c95804fe59438fe3b3063fd143391a78613832bb",
+      "accepted_hidden": 1728,
+      "rejected": [],
+      "captures": [
+        {
+          "path": "reference-captures/two-arm-v2-capture-a/script-output/observations.jsonl",
+          "sha256": "f3e7541efb7c9268e9e964a9278f9aa12408114ce144c905c1d9b6a2a4b491da"
+        },
+        {
+          "path": "reference-captures/two-arm-v2-capture-b/script-output/observations.jsonl",
+          "sha256": "f3e7541efb7c9268e9e964a9278f9aa12408114ce144c905c1d9b6a2a4b491da"
+        },
+        {
+          "path": "reference-captures/two-arm-v2-capture-c/script-output/observations.jsonl",
+          "sha256": "f3e7541efb7c9268e9e964a9278f9aa12408114ce144c905c1d9b6a2a4b491da"
+        }
+      ],
+      "original_repetitions": 3
+    },
+    {
+      "source_sha256": "ac09c2435c026119956ca09865b3947480230a10a6de9cbf0ce310fcf908a2c8",
+      "hidden_sha256": "9648a88e27904f61c882295b1f4cf3bfea4bc36071994e1d71d354eccfe56292",
+      "accepted_hidden": 576,
+      "rejected": [],
+      "captures": [
+        {
+          "path": "reference-captures/two-arm-v3-capture-a/script-output/observations.jsonl",
+          "sha256": "1ce196291c2d357fa9d99eb5fcc33a4d8c7e1b86493c0cb8787076a9e290131c"
+        },
+        {
+          "path": "reference-captures/two-arm-v3-capture-b/script-output/observations.jsonl",
+          "sha256": "1ce196291c2d357fa9d99eb5fcc33a4d8c7e1b86493c0cb8787076a9e290131c"
+        },
+        {
+          "path": "reference-captures/two-arm-v3-capture-c/script-output/observations.jsonl",
+          "sha256": "1ce196291c2d357fa9d99eb5fcc33a4d8c7e1b86493c0cb8787076a9e290131c"
+        }
+      ],
+      "original_repetitions": 3
+    },
+    {
+      "source_sha256": "5371cd29e898998f1efc3e4355dfada5d80725d5285e42bbe03d635e78f01195",
+      "hidden_sha256": "56b0f01da74e234d7aa6bb18e7c8621ce35514f7999fad51a5babef92bc215c9",
+      "accepted_hidden": 30,
+      "rejected": [],
+      "captures": [
+        {
+          "path": "reference-captures/electric-1003-capture-a/script-output/observations.jsonl",
+          "sha256": "f557f301dadf1ee5dde99c9939760a8b8c5feeec7dce2a59c91be5799675fbf6"
+        },
+        {
+          "path": "reference-captures/electric-1003-capture-b/script-output/observations.jsonl",
+          "sha256": "f557f301dadf1ee5dde99c9939760a8b8c5feeec7dce2a59c91be5799675fbf6"
+        },
+        {
+          "path": "reference-captures/electric-1003-capture-c/script-output/observations.jsonl",
+          "sha256": "f557f301dadf1ee5dde99c9939760a8b8c5feeec7dce2a59c91be5799675fbf6"
+        }
+      ],
+      "original_repetitions": 3
+    },
+    {
+      "source_sha256": "521d996b71258f49fb16c45b7c210ef3c2bce247faadb796ad903ed2192ba5f9",
+      "hidden_sha256": "639278d4cf311e7ed88e9de4130d44b70b39d0d277dd2f1a2edd3c1abe154228",
+      "accepted_hidden": 500,
+      "rejected": [
+        {
+          "id": "factorio-hard-00371",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00372",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00373",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00375",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00376",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00377",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00379",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00380",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00381",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00383",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00384",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00385",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00387",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00388",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00389",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00391",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00392",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00393",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00395",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00396",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00398",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00399",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00400",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00402",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00403",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00404",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00406",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00407",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00408",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00410",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00411",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00412",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00414",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00415",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00416",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00418",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00419",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00420",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00422",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00423",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00796",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00797",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00798",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00800",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00801",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00802",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00804",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00805",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00806",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00808",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00809",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00810",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00812",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00813",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00814",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00816",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00817",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00818",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00820",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00821",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00823",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00824",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00825",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00827",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00828",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00829",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00831",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00832",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00833",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00835",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00836",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00837",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00839",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00840",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00841",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00843",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00844",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00845",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00847",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00848",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00850",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00851",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00852",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00853",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00854",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00855",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00892",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00893",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00894",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00895",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00896",
+          "reason": "no_observed_transition"
+        },
+        {
+          "id": "factorio-hard-00897",
+          "reason": "no_observed_transition"
+        }
+      ],
+      "captures": [
+        {
+          "path": "reference-captures/hard-v05/a/script-output/observations.jsonl",
+          "sha256": "9d8d41636de5a11bee9a11b3e5c4219acf2ecb8c24bcd047553ab43f069c0bfe"
+        },
+        {
+          "path": "reference-captures/hard-v05/b/script-output/observations.jsonl",
+          "sha256": "9d8d41636de5a11bee9a11b3e5c4219acf2ecb8c24bcd047553ab43f069c0bfe"
+        },
+        {
+          "path": "reference-captures/hard-v05/c/script-output/observations.jsonl",
+          "sha256": "9d8d41636de5a11bee9a11b3e5c4219acf2ecb8c24bcd047553ab43f069c0bfe"
+        }
+      ],
+      "original_repetitions": 3
+    },
+    {
+      "source_sha256": "9c56e61a8a115a7d3128addb5fc70cd85f7ce60fa6d38184aeba59c99c812616",
+      "hidden_sha256": "e06191ce0005961732889079357254cc01f08d179c7ed5e81e181c34651f715a",
+      "accepted_hidden": 270,
+      "rejected": [],
+      "captures": [
+        {
+          "path": "reference-captures/hard-v06/a/observations.jsonl",
+          "sha256": "1e9f9fe9e80042a364f2e006d23f9c1c7eac025ded680fcaf696b28563a5c6e8"
+        },
+        {
+          "path": "reference-captures/hard-v06/b/observations.jsonl",
+          "sha256": "1e9f9fe9e80042a364f2e006d23f9c1c7eac025ded680fcaf696b28563a5c6e8"
+        },
+        {
+          "path": "reference-captures/hard-v06/c/observations.jsonl",
+          "sha256": "1e9f9fe9e80042a364f2e006d23f9c1c7eac025ded680fcaf696b28563a5c6e8"
+        }
+      ],
+      "original_repetitions": 3
+    }
+  ]
+}

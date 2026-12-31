@@ -1,0 +1,1090 @@
+{
+"j1206_1": {
+"best_known": 143,
+"lower_bound": 137
+},
+"j1206_2": {
+"best_known": 134,
+"lower_bound": 127
+},
+"j1206_5": {
+"best_known": 125,
+"lower_bound": 118
+},
+"j1206_6": {
+"best_known": 153,
+"lower_bound": 143
+},
+"j1206_7": {
+"best_known": 167,
+"lower_bound": 155
+},
+"j1206_8": {
+"best_known": 147,
+"lower_bound": 145
+},
+"j1206_9": {
+"best_known": 159,
+"lower_bound": 151
+},
+"j1206_10": {
+"best_known": 170,
+"lower_bound": 158
+},
+"j1207_1": {
+"best_known": 101,
+"lower_bound": 99
+},
+"j1207_4": {
+"best_known": 112,
+"lower_bound": 107
+},
+"j1207_5": {
+"best_known": 130,
+"lower_bound": 127
+},
+"j1207_6": {
+"best_known": 123,
+"lower_bound": 121
+},
+"j1207_7": {
+"best_known": 117,
+"lower_bound": 115
+},
+"j1207_8": {
+"best_known": 97,
+"lower_bound": 93
+},
+"j1207_9": {
+"best_known": 89,
+"lower_bound": 87
+},
+"j1207_10": {
+"best_known": 117,
+"lower_bound": 112
+},
+"j1208_4": {
+"best_known": 94,
+"lower_bound": 92
+},
+"j1208_5": {
+"best_known": 103,
+"lower_bound": 101
+},
+"j1208_9": {
+"best_known": 94,
+"lower_bound": 91
+},
+"j12011_1": {
+"best_known": 171,
+"lower_bound": 159
+},
+"j12011_2": {
+"best_known": 157,
+"lower_bound": 148
+},
+"j12011_3": {
+"best_known": 202,
+"lower_bound": 190
+},
+"j12011_4": {
+"best_known": 194,
+"lower_bound": 183
+},
+"j12011_5": {
+"best_known": 209,
+"lower_bound": 195
+},
+"j12011_6": {
+"best_known": 209,
+"lower_bound": 193
+},
+"j12011_7": {
+"best_known": 161,
+"lower_bound": 152
+},
+"j12011_8": {
+"best_known": 161,
+"lower_bound": 154
+},
+"j12011_9": {
+"best_known": 172,
+"lower_bound": 168
+},
+"j12011_10": {
+"best_known": 180,
+"lower_bound": 166
+},
+"j12012_1": {
+"best_known": 137,
+"lower_bound": 128
+},
+"j12012_2": {
+"best_known": 117,
+"lower_bound": 112
+},
+"j12012_3": {
+"best_known": 136,
+"lower_bound": 133
+},
+"j12012_4": {
+"best_known": 125,
+"lower_bound": 122
+},
+"j12012_5": {
+"best_known": 162,
+"lower_bound": 155
+},
+"j12012_6": {
+"best_known": 121,
+"lower_bound": 116
+},
+"j12012_7": {
+"best_known": 119,
+"lower_bound": 116
+},
+"j12012_8": {
+"best_known": 119,
+"lower_bound": 114
+},
+"j12012_9": {
+"best_known": 105,
+"lower_bound": 102
+},
+"j12012_10": {
+"best_known": 143,
+"lower_bound": 142
+},
+"j12013_1": {
+"best_known": 126,
+"lower_bound": 124
+},
+"j12013_3": {
+"best_known": 118,
+"lower_bound": 116
+},
+"j12013_4": {
+"best_known": 112,
+"lower_bound": 109
+},
+"j12013_5": {
+"best_known": 91,
+"lower_bound": 90
+},
+"j12013_6": {
+"best_known": 99,
+"lower_bound": 96
+},
+"j12013_7": {
+"best_known": 109,
+"lower_bound": 107
+},
+"j12013_8": {
+"best_known": 93,
+"lower_bound": 91
+},
+"j12013_9": {
+"best_known": 85,
+"lower_bound": 84
+},
+"j12013_10": {
+"best_known": 92,
+"lower_bound": 89
+},
+"j12014_1": {
+"best_known": 85,
+"lower_bound": 84
+},
+"j12014_2": {
+"best_known": 93,
+"lower_bound": 91
+},
+"j12014_4": {
+"best_known": 88,
+"lower_bound": 85
+},
+"j12014_5": {
+"best_known": 96,
+"lower_bound": 94
+},
+"j12014_8": {
+"best_known": 112,
+"lower_bound": 110
+},
+"j12014_10": {
+"best_known": 81,
+"lower_bound": 80
+},
+"j12016_1": {
+"best_known": 195,
+"lower_bound": 181
+},
+"j12016_2": {
+"best_known": 231,
+"lower_bound": 221
+},
+"j12016_3": {
+"best_known": 233,
+"lower_bound": 220
+},
+"j12016_4": {
+"best_known": 199,
+"lower_bound": 191
+},
+"j12016_5": {
+"best_known": 199,
+"lower_bound": 186
+},
+"j12016_6": {
+"best_known": 203,
+"lower_bound": 195
+},
+"j12016_7": {
+"best_known": 184,
+"lower_bound": 174
+},
+"j12016_8": {
+"best_known": 194,
+"lower_bound": 183
+},
+"j12016_9": {
+"best_known": 203,
+"lower_bound": 190
+},
+"j12016_10": {
+"best_known": 213,
+"lower_bound": 204
+},
+"j12017_1": {
+"best_known": 140,
+"lower_bound": 135
+},
+"j12017_2": {
+"best_known": 123,
+"lower_bound": 121
+},
+"j12017_3": {
+"best_known": 108,
+"lower_bound": 106
+},
+"j12017_4": {
+"best_known": 120,
+"lower_bound": 118
+},
+"j12017_5": {
+"best_known": 129,
+"lower_bound": 124
+},
+"j12017_6": {
+"best_known": 136,
+"lower_bound": 133
+},
+"j12017_7": {
+"best_known": 146,
+"lower_bound": 141
+},
+"j12017_8": {
+"best_known": 127,
+"lower_bound": 126
+},
+"j12017_9": {
+"best_known": 134,
+"lower_bound": 130
+},
+"j12017_10": {
+"best_known": 134,
+"lower_bound": 131
+},
+"j12018_1": {
+"best_known": 138,
+"lower_bound": 137
+},
+"j12018_2": {
+"best_known": 116,
+"lower_bound": 111
+},
+"j12018_3": {
+"best_known": 101,
+"lower_bound": 100
+},
+"j12018_4": {
+"best_known": 100,
+"lower_bound": 98
+},
+"j12018_5": {
+"best_known": 118,
+"lower_bound": 117
+},
+"j12018_6": {
+"best_known": 134,
+"lower_bound": 131
+},
+"j12018_7": {
+"best_known": 117,
+"lower_bound": 113
+},
+"j12018_8": {
+"best_known": 105,
+"lower_bound": 102
+},
+"j12018_9": {
+"best_known": 91,
+"lower_bound": 89
+},
+"j12018_10": {
+"best_known": 98,
+"lower_bound": 97
+},
+"j12019_2": {
+"best_known": 82,
+"lower_bound": 81
+},
+"j12019_3": {
+"best_known": 85,
+"lower_bound": 83
+},
+"j12019_4": {
+"best_known": 106,
+"lower_bound": 103
+},
+"j12019_5": {
+"best_known": 103,
+"lower_bound": 101
+},
+"j12019_6": {
+"best_known": 90,
+"lower_bound": 89
+},
+"j12020_3": {
+"best_known": 77,
+"lower_bound": 75
+},
+"j12026_1": {
+"best_known": 168,
+"lower_bound": 165
+},
+"j12026_3": {
+"best_known": 165,
+"lower_bound": 161
+},
+"j12026_4": {
+"best_known": 171,
+"lower_bound": 170
+},
+"j12026_5": {
+"best_known": 153,
+"lower_bound": 149
+},
+"j12026_6": {
+"best_known": 185,
+"lower_bound": 180
+},
+"j12026_7": {
+"best_known": 157,
+"lower_bound": 151
+},
+"j12026_9": {
+"best_known": 171,
+"lower_bound": 166
+},
+"j12027_1": {
+"best_known": 108,
+"lower_bound": 107
+},
+"j12027_3": {
+"best_known": 144,
+"lower_bound": 143
+},
+"j12027_4": {
+"best_known": 107,
+"lower_bound": 105
+},
+"j12027_5": {
+"best_known": 111,
+"lower_bound": 110
+},
+"j12027_6": {
+"best_known": 145,
+"lower_bound": 136
+},
+"j12027_7": {
+"best_known": 124,
+"lower_bound": 123
+},
+"j12027_8": {
+"best_known": 140,
+"lower_bound": 136
+},
+"j12027_9": {
+"best_known": 127,
+"lower_bound": 124
+},
+"j12027_10": {
+"best_known": 115,
+"lower_bound": 113
+},
+"j12031_1": {
+"best_known": 196,
+"lower_bound": 183
+},
+"j12031_2": {
+"best_known": 192,
+"lower_bound": 180
+},
+"j12031_3": {
+"best_known": 172,
+"lower_bound": 161
+},
+"j12031_4": {
+"best_known": 218,
+"lower_bound": 196
+},
+"j12031_5": {
+"best_known": 199,
+"lower_bound": 187
+},
+"j12031_6": {
+"best_known": 190,
+"lower_bound": 184
+},
+"j12031_7": {
+"best_known": 204,
+"lower_bound": 195
+},
+"j12031_8": {
+"best_known": 191,
+"lower_bound": 177
+},
+"j12031_9": {
+"best_known": 188,
+"lower_bound": 177
+},
+"j12031_10": {
+"best_known": 225,
+"lower_bound": 206
+},
+"j12032_1": {
+"best_known": 147,
+"lower_bound": 143
+},
+"j12032_2": {
+"best_known": 131,
+"lower_bound": 123
+},
+"j12032_3": {
+"best_known": 145,
+"lower_bound": 135
+},
+"j12032_4": {
+"best_known": 135,
+"lower_bound": 128
+},
+"j12032_5": {
+"best_known": 138,
+"lower_bound": 133
+},
+"j12032_6": {
+"best_known": 128,
+"lower_bound": 123
+},
+"j12032_7": {
+"best_known": 122,
+"lower_bound": 119
+},
+"j12032_8": {
+"best_known": 135,
+"lower_bound": 132
+},
+"j12032_9": {
+"best_known": 127,
+"lower_bound": 125
+},
+"j12032_10": {
+"best_known": 130,
+"lower_bound": 125
+},
+"j12033_1": {
+"best_known": 107,
+"lower_bound": 105
+},
+"j12033_2": {
+"best_known": 112,
+"lower_bound": 107
+},
+"j12033_3": {
+"best_known": 107,
+"lower_bound": 102
+},
+"j12033_4": {
+"best_known": 112,
+"lower_bound": 107
+},
+"j12033_5": {
+"best_known": 142,
+"lower_bound": 134
+},
+"j12033_7": {
+"best_known": 123,
+"lower_bound": 121
+},
+"j12033_8": {
+"best_known": 111,
+"lower_bound": 107
+},
+"j12033_9": {
+"best_known": 113,
+"lower_bound": 110
+},
+"j12033_10": {
+"best_known": 106,
+"lower_bound": 103
+},
+"j12034_1": {
+"best_known": 78,
+"lower_bound": 76
+},
+"j12034_2": {
+"best_known": 105,
+"lower_bound": 103
+},
+"j12034_3": {
+"best_known": 101,
+"lower_bound": 100
+},
+"j12034_5": {
+"best_known": 103,
+"lower_bound": 102
+},
+"j12034_8": {
+"best_known": 89,
+"lower_bound": 87
+},
+"j12034_9": {
+"best_known": 94,
+"lower_bound": 91
+},
+"j12036_1": {
+"best_known": 209,
+"lower_bound": 201
+},
+"j12036_2": {
+"best_known": 222,
+"lower_bound": 206
+},
+"j12036_3": {
+"best_known": 228,
+"lower_bound": 217
+},
+"j12036_4": {
+"best_known": 235,
+"lower_bound": 218
+},
+"j12036_5": {
+"best_known": 228,
+"lower_bound": 212
+},
+"j12036_6": {
+"best_known": 224,
+"lower_bound": 207
+},
+"j12036_7": {
+"best_known": 207,
+"lower_bound": 196
+},
+"j12036_8": {
+"best_known": 171,
+"lower_bound": 156
+},
+"j12036_9": {
+"best_known": 219,
+"lower_bound": 203
+},
+"j12036_10": {
+"best_known": 215,
+"lower_bound": 199
+},
+"j12037_1": {
+"best_known": 145,
+"lower_bound": 138
+},
+"j12037_2": {
+"best_known": 145,
+"lower_bound": 141
+},
+"j12037_3": {
+"best_known": 139,
+"lower_bound": 135
+},
+"j12037_4": {
+"best_known": 162,
+"lower_bound": 157
+},
+"j12037_5": {
+"best_known": 204,
+"lower_bound": 195
+},
+"j12037_6": {
+"best_known": 163,
+"lower_bound": 155
+},
+"j12037_7": {
+"best_known": 160,
+"lower_bound": 152
+},
+"j12037_8": {
+"best_known": 178,
+"lower_bound": 170
+},
+"j12037_9": {
+"best_known": 142,
+"lower_bound": 138
+},
+"j12037_10": {
+"best_known": 131,
+"lower_bound": 127
+},
+"j12038_1": {
+"best_known": 108,
+"lower_bound": 106
+},
+"j12038_2": {
+"best_known": 124,
+"lower_bound": 119
+},
+"j12038_3": {
+"best_known": 155,
+"lower_bound": 154
+},
+"j12038_4": {
+"best_known": 140,
+"lower_bound": 138
+},
+"j12038_5": {
+"best_known": 113,
+"lower_bound": 111
+},
+"j12038_6": {
+"best_known": 122,
+"lower_bound": 119
+},
+"j12038_7": {
+"best_known": 105,
+"lower_bound": 102
+},
+"j12038_8": {
+"best_known": 125,
+"lower_bound": 121
+},
+"j12038_10": {
+"best_known": 139,
+"lower_bound": 137
+},
+"j12039_2": {
+"best_known": 108,
+"lower_bound": 106
+},
+"j12039_3": {
+"best_known": 111,
+"lower_bound": 109
+},
+"j12039_4": {
+"best_known": 98,
+"lower_bound": 97
+},
+"j12039_7": {
+"best_known": 104,
+"lower_bound": 101
+},
+"j12039_8": {
+"best_known": 96,
+"lower_bound": 93
+},
+"j12039_9": {
+"best_known": 92,
+"lower_bound": 90
+},
+"j12039_10": {
+"best_known": 110,
+"lower_bound": 105
+},
+"j12040_1": {
+"best_known": 81,
+"lower_bound": 80
+},
+"j12046_3": {
+"best_known": 175,
+"lower_bound": 173
+},
+"j12046_5": {
+"best_known": 149,
+"lower_bound": 148
+},
+"j12046_7": {
+"best_known": 170,
+"lower_bound": 167
+},
+"j12046_8": {
+"best_known": 176,
+"lower_bound": 173
+},
+"j12047_1": {
+"best_known": 137,
+"lower_bound": 136
+},
+"j12047_2": {
+"best_known": 132,
+"lower_bound": 131
+},
+"j12047_3": {
+"best_known": 125,
+"lower_bound": 122
+},
+"j12047_4": {
+"best_known": 132,
+"lower_bound": 129
+},
+"j12047_6": {
+"best_known": 137,
+"lower_bound": 134
+},
+"j12047_7": {
+"best_known": 118,
+"lower_bound": 115
+},
+"j12047_8": {
+"best_known": 133,
+"lower_bound": 129
+},
+"j12047_10": {
+"best_known": 132,
+"lower_bound": 131
+},
+"j12048_4": {
+"best_known": 127,
+"lower_bound": 124
+},
+"j12051_1": {
+"best_known": 205,
+"lower_bound": 187
+},
+"j12051_2": {
+"best_known": 220,
+"lower_bound": 201
+},
+"j12051_3": {
+"best_known": 219,
+"lower_bound": 198
+},
+"j12051_4": {
+"best_known": 211,
+"lower_bound": 201
+},
+"j12051_5": {
+"best_known": 229,
+"lower_bound": 205
+},
+"j12051_6": {
+"best_known": 214,
+"lower_bound": 198
+},
+"j12051_7": {
+"best_known": 211,
+"lower_bound": 201
+},
+"j12051_8": {
+"best_known": 205,
+"lower_bound": 190
+},
+"j12051_9": {
+"best_known": 210,
+"lower_bound": 192
+},
+"j12051_10": {
+"best_known": 225,
+"lower_bound": 203
+},
+"j12052_1": {
+"best_known": 176,
+"lower_bound": 161
+},
+"j12052_2": {
+"best_known": 183,
+"lower_bound": 172
+},
+"j12052_3": {
+"best_known": 134,
+"lower_bound": 126
+},
+"j12052_4": {
+"best_known": 170,
+"lower_bound": 158
+},
+"j12052_5": {
+"best_known": 168,
+"lower_bound": 160
+},
+"j12052_6": {
+"best_known": 196,
+"lower_bound": 187
+},
+"j12052_7": {
+"best_known": 149,
+"lower_bound": 143
+},
+"j12052_8": {
+"best_known": 158,
+"lower_bound": 149
+},
+"j12052_9": {
+"best_known": 150,
+"lower_bound": 144
+},
+"j12052_10": {
+"best_known": 143,
+"lower_bound": 135
+},
+"j12053_1": {
+"best_known": 144,
+"lower_bound": 139
+},
+"j12053_2": {
+"best_known": 115,
+"lower_bound": 110
+},
+"j12053_3": {
+"best_known": 112,
+"lower_bound": 108
+},
+"j12053_4": {
+"best_known": 145,
+"lower_bound": 142
+},
+"j12053_5": {
+"best_known": 113,
+"lower_bound": 110
+},
+"j12053_6": {
+"best_known": 106,
+"lower_bound": 101
+},
+"j12053_7": {
+"best_known": 118,
+"lower_bound": 116
+},
+"j12053_8": {
+"best_known": 139,
+"lower_bound": 135
+},
+"j12053_9": {
+"best_known": 165,
+"lower_bound": 161
+},
+"j12053_10": {
+"best_known": 131,
+"lower_bound": 126
+},
+"j12054_1": {
+"best_known": 104,
+"lower_bound": 102
+},
+"j12054_5": {
+"best_known": 109,
+"lower_bound": 107
+},
+"j12054_6": {
+"best_known": 108,
+"lower_bound": 105
+},
+"j12054_7": {
+"best_known": 111,
+"lower_bound": 110
+},
+"j12054_8": {
+"best_known": 102,
+"lower_bound": 100
+},
+"j12054_9": {
+"best_known": 107,
+"lower_bound": 105
+},
+"j12055_6": {
+"best_known": 100,
+"lower_bound": 99
+},
+"j12056_1": {
+"best_known": 236,
+"lower_bound": 218
+},
+"j12056_2": {
+"best_known": 203,
+"lower_bound": 187
+},
+"j12056_3": {
+"best_known": 240,
+"lower_bound": 220
+},
+"j12056_4": {
+"best_known": 221,
+"lower_bound": 205
+},
+"j12056_5": {
+"best_known": 279,
+"lower_bound": 261
+},
+"j12056_6": {
+"best_known": 213,
+"lower_bound": 199
+},
+"j12056_7": {
+"best_known": 282,
+"lower_bound": 260
+},
+"j12056_8": {
+"best_known": 288,
+"lower_bound": 265
+},
+"j12056_9": {
+"best_known": 287,
+"lower_bound": 264
+},
+"j12056_10": {
+"best_known": 258,
+"lower_bound": 237
+},
+"j12057_1": {
+"best_known": 185,
+"lower_bound": 174
+},
+"j12057_2": {
+"best_known": 161,
+"lower_bound": 152
+},
+"j12057_3": {
+"best_known": 184,
+"lower_bound": 176
+},
+"j12057_4": {
+"best_known": 199,
+"lower_bound": 187
+},
+"j12057_5": {
+"best_known": 179,
+"lower_bound": 171
+},
+"j12057_6": {
+"best_known": 188,
+"lower_bound": 177
+},
+"j12057_7": {
+"best_known": 166,
+"lower_bound": 157
+},
+"j12057_8": {
+"best_known": 162,
+"lower_bound": 156
+},
+"j12057_9": {
+"best_known": 167,
+"lower_bound": 159
+},
+"j12057_10": {
+"best_known": 167,
+"lower_bound": 157
+},
+"j12058_1": {
+"best_known": 141,
+"lower_bound": 134
+},
+"j12058_2": {
+"best_known": 126,
+"lower_bound": 122
+},
+"j12058_3": {
+"best_known": 120,
+"lower_bound": 117
+},
+"j12058_4": {
+"best_known": 145,
+"lower_bound": 139
+},
+"j12058_5": {
+"best_known": 120,
+"lower_bound": 116
+},
+"j12058_6": {
+"best_known": 140,
+"lower_bound": 136
+},
+"j12058_7": {
+"best_known": 147,
+"lower_bound": 143
+},
+"j12058_8": {
+"best_known": 132,
+"lower_bound": 126
+},
+"j12058_9": {
+"best_known": 130,
+"lower_bound": 127
+},
+"j12058_10": {
+"best_known": 131,
+"lower_bound": 126
+},
+"j12059_1": {
+"best_known": 114,
+"lower_bound": 112
+},
+"j12059_2": {
+"best_known": 106,
+"lower_bound": 104
+},
+"j12059_4": {
+"best_known": 108,
+"lower_bound": 107
+},
+"j12059_5": {
+"best_known": 106,
+"lower_bound": 104
+},
+"j12059_6": {
+"best_known": 115,
+"lower_bound": 112
+},
+"j12059_7": {
+"best_known": 111,
+"lower_bound": 109
+},
+"j12059_8": {
+"best_known": 110,
+"lower_bound": 107
+},
+"j12059_9": {
+"best_known": 118,
+"lower_bound": 117
+},
+"j12059_10": {
+"best_known": 132,
+"lower_bound": 128
+},
+"j12060_3": {
+"best_known": 89,
+"lower_bound": 88
+},
+"j12060_4": {
+"best_known": 103,
+"lower_bound": 101
+},
+"j12060_5": {
+"best_known": 104,
+"lower_bound": 103
+},
+"j12060_7": {
+"best_known": 94,
+"lower_bound": 91
+},
+"j12060_10": {
+"best_known": 89,
+"lower_bound": 88
+}
+}

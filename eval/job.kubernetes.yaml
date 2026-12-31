@@ -1,0 +1,22 @@
+# Copy this profile outside the repository for cluster-specific settings.
+# NetworkPolicy enforcement by the CNI is a prerequisite, not provided by Harbor.
+n_attempts: 1
+n_concurrent_trials: 20
+environment:
+  import_path: kubernetes_native:KubernetesEnvironment
+  delete: true
+  cpu_enforcement_policy: guarantee
+  memory_enforcement_policy: guarantee
+  kwargs:
+    namespace_prefix: ma-bench
+    image_builder: none  # For source builds, choose docker/buildkit and set image_registry.
+    storage_mb: 65536
+    sidecar_cpus: 1
+    sidecar_memory_mb: 1024
+    startup_timeout_sec: 36000  # wait up to 10 h for pod scheduling and startup
+    transfer_timeout_sec: 600
+    # Set context/kubeconfig here, or use the standard KUBECONFIG/current context.
+    # No blanket egress. Add ONLY the platform's model proxy destination rules.
+    agent_egress_rules: []
+    model_egress_on_isolated_agent: false
+    user_namespaces: false

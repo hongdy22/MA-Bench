@@ -1,0 +1,147 @@
+{
+  "upstream_product": "QEMU 8.2.2; Ubuntu 1:8.2.2+ds-0ubuntu1.18",
+  "guest_distributions": "Debian Linux 6.12.94-1 riscv64; BusyBox 1.37.0-6+b9 riscv64; OpenSBI v1.5.1",
+  "artifacts": [
+    {
+      "name": "linux-image-6.12.94+deb13-riscv64_6.12.94-1_riscv64.deb",
+      "url": "https://deb.debian.org/debian/pool/main/l/linux/linux-image-6.12.94+deb13-riscv64_6.12.94-1_riscv64.deb",
+      "size": 111868396,
+      "sha256": "08677b522fc195d1ad2eb1e3776418e430c48131b2222063d06cc44ac56ff8ce"
+    },
+    {
+      "name": "busybox-static_1.37.0-6+b9_riscv64.deb",
+      "url": "https://deb.debian.org/debian/pool/main/b/busybox/busybox-static_1.37.0-6+b9_riscv64.deb",
+      "size": 941532,
+      "sha256": "4add476d2b185c5b487c285b38d790f0881a7e4a8e2ddde835f917e770eb8633"
+    },
+    {
+      "url": "https://docs.oasis-open.org/virtio/virtio/v1.2/cs01/virtio-v1.2-cs01.pdf",
+      "name": "virtio-v1.2-cs01.pdf",
+      "sha256": "42c7d2b9da95b4763e5416e18eab08d9a5d715dd98390cb5fb727205c15f5e45",
+      "size": 1213207
+    },
+    {
+      "url": "https://deb.debian.org/debian/pool/main/l/linux/linux_6.12.94-1.dsc",
+      "name": "linux_6.12.94-1.dsc",
+      "sha256": "985a33d437c11f73f672b808b62589a0db3e97c6c286f315dbe14d1fc43f1191",
+      "size": 288306
+    },
+    {
+      "url": "https://deb.debian.org/debian/pool/main/b/busybox/busybox_1.37.0-6.dsc",
+      "name": "busybox_1.37.0-6.dsc",
+      "sha256": "3ba2c096eef0c391f744f093edbe0df7b21ab118652487cc076818e92cb57e8e",
+      "size": 2279
+    },
+    {
+      "name": "linux_6.12.94.orig.tar.xz",
+      "size": 151297764,
+      "sha256": "3eea3dd18f67a103f6f8312e314075f695a27eaddd839e7b6c4641e6616dabba",
+      "url": "https://deb.debian.org/debian/pool/main/l/linux/linux_6.12.94.orig.tar.xz",
+      "role": "corresponding source"
+    },
+    {
+      "name": "linux_6.12.94-1.debian.tar.xz",
+      "size": 1838436,
+      "sha256": "8c5130fd9dee8d6efcc594dc3357809ad8e0d0234357139f85f5ed39b37922b4",
+      "url": "https://deb.debian.org/debian/pool/main/l/linux/linux_6.12.94-1.debian.tar.xz",
+      "role": "corresponding source"
+    },
+    {
+      "name": "busybox_1.37.0.orig.tar.bz2",
+      "size": 2565764,
+      "sha256": "3311dff32e746499f4df0d5df04d7eb396382d7e108bb9250e7b519b837043a4",
+      "url": "https://deb.debian.org/debian/pool/main/b/busybox/busybox_1.37.0.orig.tar.bz2",
+      "role": "corresponding source"
+    },
+    {
+      "name": "busybox_1.37.0-6.debian.tar.xz",
+      "size": 65032,
+      "sha256": "10b2cd64b41c26ae134e1cd6135b68575bbe79356c20985f35e32f32a1746c34",
+      "url": "https://deb.debian.org/debian/pool/main/b/busybox/busybox_1.37.0-6.debian.tar.xz",
+      "role": "corresponding source"
+    },
+    {
+      "artifact": "opensbi-v1.5.1.tar.gz",
+      "source_url": "https://github.com/riscv-software-src/opensbi/archive/refs/tags/v1.5.1.tar.gz",
+      "version": "OpenSBI 1.5.1",
+      "license": "BSD-2-Clause plus per-file notices",
+      "size": 435318,
+      "sha256": "6bab6fadd69f38f08e5c767517aafbf8525f54454b2848d6a7eb0e74b683153b"
+    },
+    {
+      "artifact": "riscv-priv-20240411.pdf",
+      "source_url": "https://github.com/riscv/riscv-isa-manual/releases/download/20240411/priv-isa-asciidoc.pdf",
+      "version": "RISC-V privileged volume, release 20240411",
+      "license": "CC-BY-4.0",
+      "size": 1175318,
+      "sha256": "538f3b17e1990ffabde30a6b96aaa2a0111afb63c174a6ef02b55a7aeb0e701d"
+    },
+    {
+      "artifact": "riscv-unpriv-20240411.pdf",
+      "source_url": "https://github.com/riscv/riscv-isa-manual/releases/download/20240411/unpriv-isa-asciidoc.pdf",
+      "version": "RISC-V unprivileged volume, release 20240411",
+      "license": "CC-BY-4.0",
+      "size": 4667447,
+      "sha256": "82f88088f1a159062f0dee6b8fc1f43afb9c889d6eea69083c21f1e79f55d83d"
+    },
+    {
+      "name": "qemu_8.2.2+ds-0ubuntu1.18.debian.tar.xz",
+      "size": 261892,
+      "sha256": "7f1993808bbe15fee04c13aeb8ab5bc4f011b0b3b3a15d511c19d8956b34dc48",
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/q/qemu/qemu_8.2.2+ds-0ubuntu1.18.debian.tar.xz",
+      "role": "trusted engine corresponding source"
+    },
+    {
+      "name": "qemu_8.2.2+ds-0ubuntu1.18.dsc",
+      "size": 9235,
+      "sha256": "0c7baad16818c5cd29d5031dc8c88cc632f4f8bdb864e80c5c7df9db53a365f2",
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/q/qemu/qemu_8.2.2+ds-0ubuntu1.18.dsc",
+      "role": "trusted engine corresponding source"
+    },
+    {
+      "name": "qemu_8.2.2+ds.orig.tar.xz",
+      "size": 39678456,
+      "sha256": "5e692dd20950a819ff6550cd3974e00319a93f47c0a15f808c58df1a9e4d2478",
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/q/qemu/qemu_8.2.2+ds.orig.tar.xz",
+      "role": "trusted engine corresponding source"
+    }
+  ],
+  "guest_build": "Unmodified pinned Debian kernel/BusyBox/modules and OpenSBI firmware. Public build-initramfs.py adds source-built SQLite3.46.1, authored v6 ledger-writer and net-ledger. Both app initramfs files and all app sources/build recipes are public. Unused opaque predecessor application helpers are not part of the new app initramfs.",
+  "core_source_not_supplied": true,
+  "additional_complete_api_documents": [
+    {
+      "path": "docs/qemu/qapi/job.json",
+      "upstream_member": "qemu-8.2.2/qapi/job.json",
+      "sha256": "22b326623a21740f2ffd6334b35a341f99f6d6507694e6a2233b3fe916cf4fc6"
+    },
+    {
+      "path": "docs/qemu/qapi/qdev.json",
+      "upstream_member": "qemu-8.2.2/qapi/qdev.json",
+      "sha256": "f8069239e7e361f6a999567ccba6286871d13c1d10e0ae84663b83583bdc6e49"
+    },
+    {
+      "path": "docs/qemu/docs/interop/live-block-operations.rst",
+      "upstream_member": "qemu-8.2.2/docs/interop/live-block-operations.rst",
+      "sha256": "332c1229c81b260eca8be73ca75acebc071960fdbda68967d6af0ad50f272df2"
+    },
+    {
+      "path": "docs/qemu/docs/system/devices/net.rst",
+      "upstream_member": "qemu-8.2.2/docs/system/devices/net.rst",
+      "sha256": "bcaada5eb643bae311cd2fdabe5f4100d13367f37a823c790ab007fdb2f90d34",
+      "size": 4204,
+      "kind": "complete official interface documentation/schema"
+    },
+    {
+      "path": "docs/qemu/qapi/net.json",
+      "upstream_member": "qemu-8.2.2/qapi/net.json",
+      "sha256": "9f1d208a44d46dc18aba99eef6c9ae7cce7952357ff7db20eb3631844a32519b",
+      "size": 26400,
+      "kind": "complete official interface documentation/schema"
+    }
+  ],
+  "additional_document_archive": {
+    "url": "https://codeload.github.com/qemu/qemu/tar.gz/refs/tags/v8.2.2",
+    "sha256": "6a3147de6c3158086d220cd2b3b01636238913c60cfdf3047ffdcfe47124c54a",
+    "size": 38321759
+  }
+}

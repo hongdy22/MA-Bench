@@ -1,0 +1,142 @@
+services:
+  main:
+    build:
+      context: ${CONTEXT_DIR:-.}
+      dockerfile: Dockerfile
+    command:
+    - sleep
+    - infinity
+    depends_on:
+      reference:
+        condition: service_healthy
+    environment:
+      REFERENCE_URL: http://reference
+    networks:
+    - reference-link
+    cap_drop:
+    - ALL
+    security_opt:
+    - no-new-privileges:true
+    pids_limit: 512
+  mongo:
+    image: mongo:7.0.16@sha256:c630c59342c1493d50345136df2af14a76b9e827dd5316bfabee07a0880a5f3a
+    command:
+    - mongod
+    - --replSet
+    - overleaf
+    - --bind_ip_all
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - mongosh --quiet --eval 'try { if (rs.status().myState !== 1) quit(1) } catch(e)
+        { rs.initiate({_id:"overleaf",members:[{_id:0,host:"mongo:27017"}]}); quit(1)
+        }'
+      interval: 5s
+      timeout: 10s
+      retries: 90
+    networks:
+    - backend
+  redis:
+    image: redis:7.4.2-alpine@sha256:02419de7eddf55aa5bcf49efb74e88fa8d931b4d77c07eff8a6b2144472b6952
+    command:
+    - redis-server
+    - --appendonly
+    - 'yes'
+    healthcheck:
+      test:
+      - CMD
+      - redis-cli
+      - ping
+      interval: 5s
+      timeout: 5s
+      retries: 60
+    networks:
+    - backend
+  original:
+    build:
+      context: ${CONTEXT_DIR:-.}
+      dockerfile: reference/Dockerfile
+    environment:
+      OVERLEAF_MONGO_URL: mongodb://mongo/sharelatex?replicaSet=overleaf
+      OVERLEAF_REDIS_HOST: redis
+      OVERLEAF_SITE_URL: http://reference
+      OVERLEAF_APP_NAME: MA-Bench Overleaf
+      EMAIL_CONFIRMATION_DISABLED: 'true'
+      ENABLE_CONVERSIONS: 'true'
+      openin_any: p
+      openout_any: p
+      shell_escape: f
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - test -f /var/lib/overleaf/benchmark-ready && curl -fsS http://localhost/login
+        >/dev/null
+      interval: 5s
+      timeout: 5s
+      retries: 120
+    cpus: 4
+    mem_limit: 6g
+    networks:
+    - reference-backend
+    - backend
+    hostname: reference
+    pids_limit: 1024
+    # compile-sandbox's chroot fallback on kernels without Landlock (gVisor) mounts per compile
+    cap_add:
+    - SYS_ADMIN
+  reference:
+    build:
+      context: ${CONTEXT_DIR:-.}
+      dockerfile: boundary/Dockerfile
+    command:
+    - python3
+    - -I
+    - /opt/boundary/web_boundary.py
+    user: 65534:65534
+    read_only: true
+    tmpfs:
+    - /tmp:rw,nosuid,size=512m,mode=1777
+    cap_drop:
+    - ALL
+    security_opt:
+    - no-new-privileges:true
+    pids_limit: 256
+    depends_on:
+      original:
+        condition: service_healthy
+    networks:
+    - reference-link
+    - reference-backend
+    healthcheck:
+      test:
+      - CMD
+      - python3
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1/__boundary_health')
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    environment:
+      BOUNDARY_TASK: overleaf
+    shm_size: 256m
+    cpus: 2
+    mem_limit: 2g
+networks:
+  reference-link:
+    internal: true
+    enable_ipv6: false
+    driver_opts: &id001
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+  reference-backend:
+    internal: true
+    enable_ipv6: false
+    driver_opts: *id001
+  backend:
+    internal: true
+    enable_ipv6: false
+    driver_opts: *id001

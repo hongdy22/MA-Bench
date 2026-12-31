@@ -1,0 +1,17 @@
+[package]
+name = "sqlite3"
+version = "3.46.1"
+edition = "2021"
+autobins = false
+
+[lib]
+crate-type = ["rlib", "cdylib", "staticlib"]
+
+[[bin]]
+name = "sqlite3"
+path = "src/bin/sqlite3.rs"
+
+[profile.release]
+panic = "abort"
+
+# The trusted verifier uses rustc directly. No third-party dependencies or build.rs.

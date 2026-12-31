@@ -1,0 +1,6 @@
+[
+  {"id":"advanced.clone_share_isolation","family":"advanced.clone_share_isolation","kind":"advanced_case","params":{"scenario":"clone_share_isolation"}},
+  {"id":"advanced.tag_archive_restore_clone","family":"advanced.tag_archive_restore_clone","kind":"advanced_case","params":{"scenario":"tag_archive_restore_clone"}},
+  {"id":"advanced.realtime_two_connections","family":"advanced.realtime_two_connections","kind":"advanced_case","params":{"scenario":"realtime_two_connections"}},
+  {"id":"advanced.ui_edit_clone_compile","family":"advanced.ui_edit_clone_compile","kind":"advanced_case","params":{"scenario":"ui_edit_clone_compile"}}
+]

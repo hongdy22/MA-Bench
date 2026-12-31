@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+import sys, os, json
+here = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, here)
+from feats import extract
+import sim
+def fam(f):
+    if f['ucode'] > 50: return 'frontend'
+    if f['bss'] > 2000000: return 'dram'
+    if f['bss'] > 100000: return 'cache'
+    return 'core'
+f = extract(sys.argv[1])
+P = dict(sim.DEF)
+pp = os.path.join(here, 'P.json')
+if os.path.exists(pp): P.update(json.load(open(pp)))
+pf = os.path.join(here, 'P_%s.json' % fam(f))
+if os.path.exists(pf): P.update(json.load(open(pf)))
+c = sim.simulate(f['_tr'], P)
+f['sim'] = c[-1]; f['mshrhit'] = sim.simulate.stats['mshrhit']
+model = json.load(open(os.path.join(here, 'model.json')))[fam(f)]
+out = {}
+for k, m in model.items():
+    v = sum(w * (1 if col == 'one' else f.get(col, 0)) for col, w in zip(m['cols'], m['w']))
+    out[k] = max(0, int(round(v)))
+print(json.dumps(out))

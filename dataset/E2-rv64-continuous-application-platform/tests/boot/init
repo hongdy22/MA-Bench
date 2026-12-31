@@ -1,0 +1,25 @@
+#!/bin/sh
+/bin/busybox --install -s /bin
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+mkdir -p /dev/pts
+mount -t devpts devpts /dev/pts
+mount -t tmpfs tmpfs /tmp
+mount -t tmpfs tmpfs /run
+insmod /lib/modules/crc32c_generic.ko
+insmod /lib/modules/crc16.ko
+insmod /lib/modules/jbd2.ko
+insmod /lib/modules/mbcache.ko
+insmod /lib/modules/ext4.ko
+insmod /lib/modules/virtio_mmio.ko
+insmod /lib/modules/virtio_blk.ko
+insmod /lib/modules/failover.ko
+insmod /lib/modules/net_failover.ko
+insmod /lib/modules/virtio_net.ko
+
+export PATH=/bin HOME=/root PS1='vm# '
+cd /root
+stty -echo
+printf '\nLINUX_READY\n'
+exec setsid cttyhack sh

@@ -1,0 +1,16 @@
+# Allowlist: tracked top-level files and directories only.
+/*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/assets/
+!/dataset/
+!/eval/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# evaluation environment created by uv sync in eval/
+/eval/.venv/

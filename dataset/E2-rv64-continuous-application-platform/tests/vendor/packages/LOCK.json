@@ -1,0 +1,73 @@
+{
+  "packages": [
+    {
+      "package": "libvirt-clients",
+      "version": "10.0.0-2ubuntu8.19",
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/libv/libvirt/libvirt-clients_10.0.0-2ubuntu8.19_amd64.deb",
+      "size": 438328,
+      "sha256": "4799aedf3930bec367c33130d8e8f1ae143c0a72f08e2447448665c6bc771d96",
+      "file": "libvirt-clients_10.0.0-2ubuntu8.19_amd64.deb",
+      "bytes": 438328
+    },
+    {
+      "package": "libvirt-daemon-driver-qemu",
+      "version": "10.0.0-2ubuntu8.19",
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/libv/libvirt/libvirt-daemon-driver-qemu_10.0.0-2ubuntu8.19_amd64.deb",
+      "size": 740554,
+      "sha256": "050ef5aac8d9f1b6b22a6b73d68ba8eab68de524140d330a6d7c34a447166ce7",
+      "file": "libvirt-daemon-driver-qemu_10.0.0-2ubuntu8.19_amd64.deb",
+      "bytes": 740554
+    },
+    {
+      "package": "libvirt-daemon",
+      "version": "10.0.0-2ubuntu8.19",
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/libv/libvirt/libvirt-daemon_10.0.0-2ubuntu8.19_amd64.deb",
+      "size": 431496,
+      "sha256": "7f24b0a293c2d5ec222ce4bbafc2b6e025965c124bfa133849d9b57f1bd459fc",
+      "file": "libvirt-daemon_10.0.0-2ubuntu8.19_amd64.deb",
+      "bytes": 431496
+    },
+    {
+      "package": "libvirt0",
+      "version": "10.0.0-2ubuntu8.19",
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/libv/libvirt/libvirt0_10.0.0-2ubuntu8.19_amd64.deb",
+      "size": 1831872,
+      "sha256": "1fa4578c3c7d4b7cf0b66a307ebb7b2d91369add40a396f287cb9ffc504220d7",
+      "file": "libvirt0_10.0.0-2ubuntu8.19_amd64.deb",
+      "bytes": 1831872
+    },
+    {
+      "package": "python3-libvirt",
+      "version": "10.0.0-1build1",
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/libv/libvirt-python/python3-libvirt_10.0.0-1build1_amd64.deb",
+      "size": 164276,
+      "sha256": "a6ed932f36e328fd554a66d3aa70347113f62f7e3e4308359cb964a0217fdeb5",
+      "file": "python3-libvirt_10.0.0-1build1_amd64.deb",
+      "bytes": 164276
+    },
+    {
+      "file": "qemu-system-common_1%3a8.2.2+ds-0ubuntu1.18_amd64.deb",
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/q/qemu/qemu-system-common_8.2.2+ds-0ubuntu1.18_amd64.deb",
+      "sha256": "0a0b744f31e87d72dd0465436b8dfbb1ef9f574ecd0d5a2e9dd8c5cb7d0fef1f",
+      "bytes": 1255316
+    },
+    {
+      "file": "qemu-system-data_1%3a8.2.2+ds-0ubuntu1.18_all.deb",
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/q/qemu/qemu-system-data_8.2.2+ds-0ubuntu1.18_all.deb",
+      "sha256": "a14b88d864859bd61c8a3274971da4ecb7da6cec15be6c265d0d411f783d5f2e",
+      "bytes": 1796342
+    },
+    {
+      "file": "qemu-system-misc_1%3a8.2.2+ds-0ubuntu1.18_amd64.deb",
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/q/qemu/qemu-system-misc_8.2.2+ds-0ubuntu1.18_amd64.deb",
+      "sha256": "1c24233206744c634135fb1c374cfbd1238c09bc5563fb5a46f48dcb5552504e",
+      "bytes": 57730164
+    },
+    {
+      "file": "qemu-utils_8.2.2+ds-0ubuntu1.18_amd64.deb",
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/q/qemu/qemu-utils_8.2.2+ds-0ubuntu1.18_amd64.deb",
+      "sha256": "10695e57937d8a1d0ec6d017a6770d02353ec0c9500e4a36928230b2d39026c5",
+      "bytes": 2220842
+    }
+  ]
+}

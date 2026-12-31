@@ -1,0 +1,12 @@
+services:
+  main:
+    init: true
+    network_mode: none
+    cap_add:
+      - SYS_ADMIN
+      - SETUID
+      - SETGID
+      - SETFCAP
+    security_opt:
+      - seccomp=unconfined
+      - systempaths=unconfined

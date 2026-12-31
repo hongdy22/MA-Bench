@@ -1,0 +1,9 @@
+{
+  "snapshot": "LMFDB ec_nfcurves read-only mirror, queried 2026-10-04",
+  "targets": {
+    "2.0.11.1-27225.3-b2": {
+      "field_poly": [3, -1, 1],
+      "ainvs": [[0, 1], [0, 0], [0, 1], [3, 1], [-10, 1]]
+    }
+  }
+}

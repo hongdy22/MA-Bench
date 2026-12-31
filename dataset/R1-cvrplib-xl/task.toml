@@ -1,0 +1,76 @@
+schema_version = "1.4"
+
+# The only thing that crosses from the agent container to the verifier container.
+artifacts = ["/app/submission.sol"]
+
+[task]
+name = "ma-bench/r1-cvrplib-xl"
+version = "2.1.0"
+description = "CVRPLIB XL-n2168-k138 (2,167 customers, relabelled by a secret isometry): find a feasible capacitated vehicle routing solution of minimum rounded-Euclidean cost. Exact integer verification."
+keywords = ["cvrp", "vehicle-routing", "cvrplib", "combinatorial-optimisation", "heuristics", "research"]
+
+[metadata]
+benchmark = "MA-Bench"
+id = "R1"
+track = "research"
+subtrack = "single-target"
+merge = "min"
+domain = "combinatorial-optimisation"
+status = "admitted"
+metric = "cost"
+metric_direction = "min"
+network_agent = "model-api-only"
+network_verifier = "none"
+score_version = "2026-10-29-research-v3"
+
+[metadata.metric_fields]
+"primary" = "reward:/cost"
+"valid" = "reward:/valid"
+
+[metadata.notes]
+reward_anchors = "Reference cost 127190 -> .90; extend linearly to nonnegative-cost relaxation 0 -> 1. Zero is not a claimed attainable route cost."
+research_scoring_v3 = "2026-10-29-research-v3; shared numerical engine; reference 0.9 and below-reference anchors preserved"
+# Free-form prose and history; nothing reads it programmatically.
+track = "Research / take-min (disjunctive: one target, best cost wins)"
+category = "combinatorial-optimisation"
+difficulty = "open-problem"
+tags = ["cvrplib", "xl-instances", "best-known-solution", "continuous-score"]
+primary_metric = "cost (lower is better; 0 = invalid, so do NOT merge on it -- merge on rank_score, which is 10^7 - cost for a valid solution and 0.0 for a rejected one)"
+anchor_sources = "CVRPLIB BKS 127190 (Famou Agent Team, 2026-09-11); challenge final 127210; initial BKS 127298 and per-method 2 h results from arXiv:2601.11467 Table 2"
+anti_leak = "customers renumbered + dihedral isometry + integer translation (secret seed); grader rejects any file reusing >=75% of the published BKS solution's edges, or sharing >=70 of its routes as customer sets; public_edge_overlap_ppm is reported for every submission"
+# Network policy (enforced by the Kubernetes evaluation backend):
+# agent phase : only the model API (<model-api-host>) is intended; everything else,
+# in particular galgos.inf.puc-rio.br (CVRPLIB), must be blocked.
+# Trials whose trajectory shows egress to anything else must be excluded.
+# verifier phase : no network at all (the harness runs the verifier with no network).
+# Do not set network_mode here; isolation is enforced by the Kubernetes backend.
+network_policy_agent = "allowlist: <model-api-host> only (enforced by the Kubernetes evaluation backend)"
+network_policy_verifier = "none (the harness runs the verifier with no network, e.g. docker --network none; no dependency on the network)"
+answer_blacklist = "galgos.inf.puc-rio.br/cvrplib (and vrp.galgos.inf.puc-rio.br), arxiv.org/abs/2601.11467 (paper has costs only, no routes), any mirror of CVRPLIB .sol files"
+
+[agent]
+timeout_sec = 28800.0
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 16
+memory_mb = 32768
+
+[environment.env]
+# Match the agent thread pools to its 16-CPU allocation.
+MKL_NUM_THREADS = "16"
+NUMBA_NUM_THREADS = "16"
+NUMEXPR_NUM_THREADS = "16"
+OMP_NUM_THREADS = "16"
+OPENBLAS_NUM_THREADS = "16"
+
+[verifier]
+timeout_sec = 300.0
+environment_mode = "separate"
+
+[verifier.environment]
+# build_timeout_sec here is INERT: harbor resolves the build timeout only from
+# [environment].build_timeout_sec. Kept for symmetry.
+build_timeout_sec = 600.0
+cpus = 8
+memory_mb = 32768

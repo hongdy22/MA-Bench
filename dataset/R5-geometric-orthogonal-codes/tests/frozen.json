@@ -1,0 +1,9 @@
+{
+  "version":"2026-10-13-baseline-relative-v3",
+  "kind":"geometric-codes",
+  "reference_reward":"8579/81900",
+  "baseline_provenance":"certified-baseline",
+  "baseline_certificate_sha256":"2c198233f3c672385d1d0ca0cd3752e49881f0c468c8bb4fac3597bebfa856af",
+  "research":[{"parameters":[17,8,2],"floor":819,"cheap_floor":236,"ceiling":1976}],
+  "calibration":{"parameters":[4,3,1],"minimum":1}
+}

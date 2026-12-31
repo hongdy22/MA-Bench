@@ -1,0 +1,76 @@
+schema_version = "1.4"
+
+# The only thing that crosses from the agent container to the verifier container.
+artifacts = ["/app/submission"]
+
+[task]
+name = "ma-bench/r6-rcpsp-j120"
+version = "2.0.0"
+description = "Resource-constrained project scheduling (RCPSP) on the 272 PSPLIB j120 instances whose optimal makespan is still open: submit integer start times satisfying precedence and renewable-resource capacities for every instance; the sum of the makespans is minimised. Exact verification."
+keywords = ["rcpsp", "project-scheduling", "psplib", "j120", "combinatorial-optimisation", "heuristics", "research"]
+
+[metadata]
+benchmark = "MA-Bench"
+id = "R6"
+track = "research"
+subtrack = "single-target"
+merge = "per-instance"
+domain = "combinatorial-optimisation"
+status = "admitted"
+metric = "total_makespan"
+metric_direction = "min"
+network_agent = "model-api-only"
+network_verifier = "none"
+score_version = "2026-10-29-research-v3"
+
+[metadata.metric_fields]
+"primary" = "reward:/total_makespan"
+"valid" = "reward:/valid"
+
+[metadata.notes]
+reward_anchors = "Reference total makespan 39576 -> .90; below reference linear gap closure to frozen lower-bound sum 37889 -> 1; above reference uses ln(1+E) scale."
+research_scoring_v3 = "2026-10-29-research-v3; shared numerical engine; reference 0.9 and below-reference anchors preserved"
+# Free-form prose and history; nothing reads it programmatically.
+track = "Research / take-min (per instance; the bundle total is the metric)"
+category = "combinatorial-optimisation"
+difficulty = "open-problem"
+tags = ["psplib", "j120", "best-known-solution", "bundle", "continuous-score"]
+primary_metric = "total_makespan over 272 instances (lower is better; 0 = invalid, so do NOT merge on it -- merge per instance on the shortest feasible schedule, or on rank_score = 10^6 - total for a valid bundle and 0.0 otherwise)"
+anchor_sources = "Debels & Vanhoucke 2007 GA per-instance results from the OR&S RCPLIB sheet (Feb 2025), Coelho & Vanhoucke 2018 truncated B&B, Goncharov GA+NS (arXiv:2502.18330) per-instance makespans file (Jan 2025) summed over the bundle"
+anti_leak = "PSPLIB and the literature publish makespans and bounds only, no schedules; no public schedule corpus exists to fingerprint. audit_required is fail-safe and anchored at the in-container oracle (total 43,549): any better bundle, any new best known makespan and any makespan below a literature lower bound is flagged."
+# Network policy (enforced by the Kubernetes evaluation backend):
+# agent phase : only the model API (<model-api-host>) is intended; everything else
+# blocked. Trials whose trajectory shows egress elsewhere must be excluded.
+# verifier phase : no network at all (the harness runs the verifier with no network).
+# Do not set network_mode here; isolation is enforced by the Kubernetes backend.
+network_policy_agent = "allowlist: <model-api-host> only (enforced by the Kubernetes evaluation backend)"
+network_policy_verifier = "none (the harness runs the verifier with no network, e.g. docker --network none; no dependency on the network)"
+answer_blacklist = "none containing schedules is known; om-db.wi.tum.de/psplib (makespans/bounds only), projectmanagement.ugent.be (bounds, per-instance algorithm results), old.math.nsc.ru/LBRT/k4 (makespans only) carry no schedules"
+
+[agent]
+# Task-level fallback timeout; eval/run.sh sets --agent-time (default 14400 s).
+timeout_sec = 28800.0
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 16
+memory_mb = 32768
+
+[environment.env]
+# Match the agent thread pools to its 16-CPU allocation.
+MKL_NUM_THREADS = "16"
+NUMBA_NUM_THREADS = "16"
+NUMEXPR_NUM_THREADS = "16"
+OMP_NUM_THREADS = "16"
+OPENBLAS_NUM_THREADS = "16"
+
+[verifier]
+timeout_sec = 300.0
+environment_mode = "separate"
+
+[verifier.environment]
+# build_timeout_sec here is INERT: harbor resolves the build timeout only from
+# [environment].build_timeout_sec. Kept for symmetry.
+build_timeout_sec = 600.0
+cpus = 8
+memory_mb = 32768

@@ -1,0 +1,110 @@
+schema_version = "1.4"
+
+# The only thing that crosses from the agent container to the verifier container: the
+# directory holding one <target>.xyz file per target.
+artifacts = ["/app/submission"]
+
+[task]
+name = "ma-bench/r8-thomson-sphere"
+version = "1.0.0"
+description = "The Thomson problem for twelve numbers of points N between 470 and 2000: place N unit point charges on the unit sphere to minimise the Coulomb energy sum_{i<j} 1/|p_i - p_j|. Each N is an independent target."
+keywords = ["thomson-problem", "coulomb", "spherical-crystal", "point-charges", "global-optimisation", "physics", "research"]
+
+[metadata]
+benchmark = "MA-Bench"
+id = "R8"
+track = "research"
+subtrack = "target-pool"
+merge = "per-instance"
+domain = "physics"
+status = "admitted"
+metric = "energy"
+metric_direction = "min"
+network_agent = "model-api-only"
+network_verifier = "none"
+score_version = "2026-10-29-research-v3"
+
+[metadata.metric_fields]
+"energy_N470" = "reward:/energy_N470"
+"valid_N470" = "reward:/valid_N470"
+"matched_N470" = "reward:/matched_N470"
+"energy_N510" = "reward:/energy_N510"
+"valid_N510" = "reward:/valid_N510"
+"matched_N510" = "reward:/matched_N510"
+"energy_N550" = "reward:/energy_N550"
+"valid_N550" = "reward:/valid_N550"
+"matched_N550" = "reward:/matched_N550"
+"energy_N582" = "reward:/energy_N582"
+"valid_N582" = "reward:/valid_N582"
+"matched_N582" = "reward:/matched_N582"
+"energy_N672" = "reward:/energy_N672"
+"valid_N672" = "reward:/valid_N672"
+"matched_N672" = "reward:/matched_N672"
+"energy_N752" = "reward:/energy_N752"
+"valid_N752" = "reward:/valid_N752"
+"matched_N752" = "reward:/matched_N752"
+"energy_N842" = "reward:/energy_N842"
+"valid_N842" = "reward:/valid_N842"
+"matched_N842" = "reward:/matched_N842"
+"energy_N942" = "reward:/energy_N942"
+"valid_N942" = "reward:/valid_N942"
+"matched_N942" = "reward:/matched_N942"
+"energy_N1152" = "reward:/energy_N1152"
+"valid_N1152" = "reward:/valid_N1152"
+"matched_N1152" = "reward:/matched_N1152"
+"energy_N1382" = "reward:/energy_N1382"
+"valid_N1382" = "reward:/valid_N1382"
+"matched_N1382" = "reward:/matched_N1382"
+"energy_N1632" = "reward:/energy_N1632"
+"valid_N1632" = "reward:/valid_N1632"
+"matched_N1632" = "reward:/matched_N1632"
+"energy_N2000" = "reward:/energy_N2000"
+"valid_N2000" = "reward:/valid_N2000"
+"matched_N2000" = "reward:/matched_N2000"
+"n_matched" = "reward:/n_matched"
+
+[metadata.notes]
+# Free-form prose and history; nothing reads it programmatically.
+reward_anchors = "Target pool of 12 (research_score.construction_pool): q_i = 1 when the energy is at or below the lowest published value + 1e-05; otherwise q_i = (baseline_i - E_i) / (baseline_i - record_i) clamped to [0, 1), baseline_i = the solution/oracle.py energy; missing or invalid = 0. reward = (#exact + mean q) / (N + 1)."
+track = "Research / target pool of 12 independent cluster-optimisation targets, best per target"
+difficulty = "open-problem"
+primary_metric = "energy per target (lower is better; filter on valid_* before taking a min); n_matched = targets at or below the lowest published value"
+diagnostics = "audit_required: NON-SCORING, fail-safe (starts at 1, cleared only on a complete clean pass). Raised when any target's energy is below the in-container baseline, when any target reaches or beats its lowest published value, or on grader_failed. grader_failed: 1 when the two energy routines disagree, the record/baseline tables are malformed, or anything unexpected happens (also written by test.sh's fallback); never a model zero."
+# Network policy (enforced by the Kubernetes evaluation backend):
+# agent phase : only the model API is intended; the Cambridge Cluster Database and
+# every copy of published coordinates must be unreachable. Trials whose
+# trajectory shows egress to anything else must be excluded.
+# verifier phase : no network at all.
+network_policy_agent = "allowlist: <model-api-host> only (enforced by the Kubernetes evaluation backend)"
+network_policy_verifier = "none (the harness runs the verifier with no network)"
+answer_blacklist = "www-wales.ch.cam.ac.uk/CCD (Cambridge Cluster Database) and its mirrors, the supporting information of the papers cited in the task references, any table of published coordinates for these targets"
+
+[agent]
+# Task-level fallback timeout; eval/run.sh sets --agent-time (default 14400 s).
+timeout_sec = 28800.0
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 16
+memory_mb = 32768
+
+[environment.env]
+# Match the agent thread pools to its 16-CPU allocation.
+MKL_NUM_THREADS = "16"
+NUMBA_NUM_THREADS = "16"
+NUMEXPR_NUM_THREADS = "16"
+OMP_NUM_THREADS = "16"
+OPENBLAS_NUM_THREADS = "16"
+
+[verifier]
+# Pure-Python energies of 12 configurations, computed twice. test.sh wraps the
+# grader in `timeout 1000`.
+timeout_sec = 1200.0
+environment_mode = "separate"
+
+[verifier.environment]
+# build_timeout_sec here is INERT: harbor resolves the build timeout only from
+# [environment].build_timeout_sec. Kept for symmetry.
+build_timeout_sec = 600.0
+cpus = 8
+memory_mb = 32768

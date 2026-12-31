@@ -1,0 +1,38 @@
+[
+  {
+    "commit": "63181b069be342c49b2bb95344654d3667250f46",
+    "subject": "hw/intc: Save time_delta in RISC-V mtimer VMState",
+    "patch_url": "https://github.com/qemu/qemu/commit/63181b069be342c49b2bb95344654d3667250f46.patch",
+    "patch_sha256": "1661198ae4e0047a7ed3e88df19e66d3d2354c66ea12c2f2e5605a69f21a06c7",
+    "patch_size": 3144,
+    "metadata_url": "https://api.github.com/repos/qemu/qemu/commits/63181b069be342c49b2bb95344654d3667250f46",
+    "metadata_sha256": "1c669a34e3d6ae55674c60b20536d60ffd7655b6aaeaec57ff997703c9766eec"
+  },
+  {
+    "commit": "30478e2ff7839a692c3894ae5f6c28e780f0bc6d",
+    "subject": "migration: Add support for a variable-length array of UINT32 pointers",
+    "patch_url": "https://github.com/qemu/qemu/commit/30478e2ff7839a692c3894ae5f6c28e780f0bc6d.patch",
+    "patch_sha256": "f53d7563bb735806105f1c00359081bab493252a5604ec01b9f30da44628a4fc",
+    "patch_size": 2158,
+    "metadata_url": "https://api.github.com/repos/qemu/qemu/commits/30478e2ff7839a692c3894ae5f6c28e780f0bc6d",
+    "metadata_sha256": "a3521baae9aefab08f60a1a8a45e4880790f41c673b91d8e9f17660d916721a9"
+  },
+  {
+    "commit": "09f89ccc9763a20c0cf9030661af2c04647c1eec",
+    "subject": "hw/intc: Save timers array in RISC-V mtimer VMState",
+    "patch_url": "https://github.com/qemu/qemu/commit/09f89ccc9763a20c0cf9030661af2c04647c1eec.patch",
+    "patch_sha256": "7ddf5455139c0973061886f9605e78d2ef440e35e84b26b4ca11c01388eb928b",
+    "patch_size": 3123,
+    "metadata_url": "https://api.github.com/repos/qemu/qemu/commits/09f89ccc9763a20c0cf9030661af2c04647c1eec",
+    "metadata_sha256": "8e9978bc470a07fc774445c0ec997df503e9c03c8466573edc1b8ab09dfb4fb5"
+  },
+  {
+    "commit": "b0daaa172a1cd7e8bc8320bfd6612edbebef157f",
+    "subject": "target/riscv: Save stimer and vstimer in CPU vmstate",
+    "patch_url": "https://github.com/qemu/qemu/commit/b0daaa172a1cd7e8bc8320bfd6612edbebef157f.patch",
+    "patch_sha256": "b3ae383ac1e72890c9faa0bc4c455322295971143865313cb5b4dfd939c46037",
+    "patch_size": 2016,
+    "metadata_url": "https://api.github.com/repos/qemu/qemu/commits/b0daaa172a1cd7e8bc8320bfd6612edbebef157f",
+    "metadata_sha256": "b81fd18d0f1cbc6f96dea8026707e525ae14105f4181749d75c8528a131efa40"
+  }
+]

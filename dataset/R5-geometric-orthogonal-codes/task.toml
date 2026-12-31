@@ -1,0 +1,46 @@
+schema_version = "1.4"
+artifacts = ["/app/submission.json"]
+[task]
+name = "ma-bench/r5-geometric-orthogonal-codes"
+version = "1.2.0"
+description = "Complete noncyclic integer-grid codes under exact translation correlation."
+keywords = ["research", "geometric-codes", "exact-arithmetic"]
+[metadata]
+benchmark = "MA-Bench"
+id = "R5"
+track = "research"
+subtrack = "single-target"
+merge = "max"
+domain = "mathematics"
+status = "admitted"
+metric = "n_supports"
+metric_direction = "max"
+network_agent = "model-api-only"
+network_verifier = "none"
+score_version = "2026-10-29-research-v3"
+build_fetch_hosts = ["deb.debian.org", "pypi.org", "files.pythonhosted.org"]
+
+[metadata.metric_fields]
+"n_supports" = "details:/metric_by_target/17,8,2"
+"valid" = "reward:/valid"
+
+[metadata.notes]
+research_scoring_v3 = "2026-10-29-research-v3; shared numerical engine; reference 0.9 and below-reference anchors preserved"
+# Free-form prose and history; nothing reads it programmatically.
+track = "Research / take-max"
+network_policy_agent = "model API only; harness enforced"
+network_policy_verifier = "none; harness enforced"
+[agent]
+timeout_sec = 28800.0
+user = "solver"
+[environment]
+cpus = 16
+memory_mb = 32768
+build_timeout_sec = 600.0
+[verifier]
+environment_mode = "separate"
+timeout_sec = 120.0
+[verifier.environment]
+cpus = 8
+memory_mb = 32768
+build_timeout_sec = 600.0

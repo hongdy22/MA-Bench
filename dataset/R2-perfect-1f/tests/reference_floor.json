@@ -1,0 +1,132 @@
+{
+  "cells": {
+    "100": {
+      "analytic_denominator": 1000354014473592645008722149627016044420364456510849013421714846032257,
+      "analytic_numerator": 6977484444107397374856744096386333060582623019287771470466232851041173688,
+      "best_construction": "Kotzig-patterned-starter-GK",
+      "checks": [
+        {
+          "certificate_sha256": "af05c25589c4abe3b53506d8fb4ca5070e336af247a6fc8bdafd6a3e43d5d1c0",
+          "construction": "Kotzig-patterned-starter-GK",
+          "defect": 6039
+        }
+      ],
+      "denominator": 1,
+      "numerator": 6039
+    },
+    "64": {
+      "analytic_denominator": 33256612695547995653854677208785878687,
+      "analytic_numerator": 78903457153380061095732705593302934315601,
+      "best_construction": "Kotzig-patterned-starter-GK",
+      "checks": [
+        {
+          "certificate_sha256": "f56b09353b7754809172e1c0622f7a8171f7d96d4016b3a64e7db40ecdc5d044",
+          "construction": "Kotzig-patterned-starter-GK",
+          "defect": 2331
+        }
+      ],
+      "denominator": 1,
+      "numerator": 2331
+    },
+    "66": {
+      "analytic_denominator": 45535442323274095102967765273313821509,
+      "analytic_numerator": 116517202635313907397208209641157493364320,
+      "best_construction": "Kotzig-patterned-starter-GK",
+      "checks": [
+        {
+          "certificate_sha256": "fd9dd644cc22220dd28d15caa1de98f2db01028d86434a6c0d89a57231b58649",
+          "construction": "Kotzig-patterned-starter-GK",
+          "defect": 1560
+        }
+      ],
+      "denominator": 1,
+      "numerator": 1560
+    },
+    "70": {
+      "analytic_denominator": 2279465246632837777271439775942239120148609,
+      "analytic_numerator": 6735882052639231415923460019794746523269294944,
+      "best_construction": "Kotzig-patterned-starter-GK",
+      "checks": [
+        {
+          "certificate_sha256": "b24967e8d955b5cc36018db6eef2578383ac22d4f3a35bf4082561f29e4d9f5f",
+          "construction": "Kotzig-patterned-starter-GK",
+          "defect": 1518
+        }
+      ],
+      "denominator": 1,
+      "numerator": 1518
+    },
+    "76": {
+      "analytic_denominator": 407352828090313252352469731048002485877651574167,
+      "analytic_numerator": 1470310922969521471002912999234753287380348055341350,
+      "best_construction": "Kotzig-patterned-starter-GK",
+      "checks": [
+        {
+          "certificate_sha256": "91b9c1da53fc00ec9f920364295e4cc3e34a0d20b129b8b8828643e393af7628",
+          "construction": "Kotzig-patterned-starter-GK",
+          "defect": 3300
+        }
+      ],
+      "denominator": 1,
+      "numerator": 3300
+    },
+    "78": {
+      "analytic_denominator": 15272979185597934935371904576995459686956375621815,
+      "analytic_numerator": 58706486300885381605714633181657361188059911821999436,
+      "best_construction": "Kotzig-patterned-starter-GK",
+      "checks": [
+        {
+          "certificate_sha256": "1f3595e70495fc2d8a285412f9a72411d5619f6b7a4b780a3b15b526a3bf0745",
+          "construction": "Kotzig-patterned-starter-GK",
+          "defect": 2310
+        }
+      ],
+      "denominator": 1,
+      "numerator": 2310
+    },
+    "88": {
+      "analytic_denominator": 13262558142906492297869803577887537699203486352657358663645,
+      "analytic_numerator": 68169297816227089106611267575491713853740034578023125564110641,
+      "best_construction": "Kotzig-patterned-starter-GK",
+      "checks": [
+        {
+          "certificate_sha256": "c5fed7f4e03523b61fcc7d7f1033366cafdb4bf56094874f5526183d2d6a4b22",
+          "construction": "Kotzig-patterned-starter-GK",
+          "defect": 2436
+        }
+      ],
+      "denominator": 1,
+      "numerator": 2436
+    },
+    "92": {
+      "analytic_denominator": 51332578015087558198733557510945753877437554562510854180185911,
+      "analytic_numerator": 293485762821581002437986131871471824706036280934239957517199175570,
+      "best_construction": "Kotzig-patterned-starter-GK",
+      "checks": [
+        {
+          "certificate_sha256": "07974925741d8561e0e0f5a0c1714efe188e07bd8eaca0669abea1288afcfb4f",
+          "construction": "Kotzig-patterned-starter-GK",
+          "defect": 3276
+        }
+      ],
+      "denominator": 1,
+      "numerator": 3276
+    },
+    "96": {
+      "analytic_denominator": 217161904241828789697076495357334423105869268857977867780929899631,
+      "analytic_numerator": 1374396391982228686612562486845278335412994259575046144031916544555385,
+      "best_construction": "Kotzig-patterned-starter-GK",
+      "checks": [
+        {
+          "certificate_sha256": "51ec00e981c9557f8d402af219812dfa1438839cca289e9ea4a574c519f24ff3",
+          "construction": "Kotzig-patterned-starter-GK",
+          "defect": 3420
+        }
+      ],
+      "denominator": 1,
+      "numerator": 3420
+    }
+  },
+  "policy": "rational-fixed-portfolio-v2",
+  "schema_version": 1
+}

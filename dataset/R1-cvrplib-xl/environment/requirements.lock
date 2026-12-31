@@ -1,0 +1,17 @@
+# pip freeze of the R1 agent image (top level: numpy scipy numba cython pybind11 networkx pandas ortools)
+absl-py==2.5.0
+Cython==3.3.0
+immutabledict==4.3.1
+llvmlite==0.49.0
+networkx==3.7
+numba==0.67.0
+numpy==2.5.3
+ortools==9.15.6755
+pandas==3.0.6
+protobuf==6.33.6
+pybind11==3.1.0
+python-dateutil==2.9.0.post0
+scipy==1.18.1
+setuptools==84.0.0
+six==1.17.0
+typing_extensions==4.16.0

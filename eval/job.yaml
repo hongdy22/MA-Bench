@@ -1,0 +1,10 @@
+# Base harbor JobConfig for MA-Bench runs. Run from the repository root:
+#   harbor run -c eval/job.yaml -p dataset <arm flags> [harbor overrides]
+# or use eval/run.sh, which only adds the arm flags below.
+# Agents are deliberately not listed here: harbor applies -a/-m/--ak/--ae from the command line
+# only when the config has no agents list, and the arms must stay identical apart from the
+# arm template and the explicit multi-agent switches.
+n_attempts: 1
+n_concurrent_trials: 4
+environment:
+  type: docker

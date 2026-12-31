@@ -1,0 +1,52 @@
+# Pool mode of kubernetes_native: run on pre-provisioned namespaces (no namespace
+# create/delete). Copy outside the repository and fill in namespaces, kubeconfig, and
+# image_manifest. See eval/README.md for Kubernetes configuration details.
+n_attempts: 1
+n_concurrent_trials: 20
+# Waiting for a free pool namespace happens inside environment start, which Harbor bounds by
+# the task's build timeout; verifier pools are the scarce class.
+environment_build_timeout_multiplier: 4
+# Claude Code is uploaded into every agent container (~240 MB through kubectl exec); at 20
+# concurrent trials setup can exceed Harbor's 360 s default.
+agent_setup_timeout_multiplier: 5
+environment:
+  import_path: kubernetes_native:KubernetesEnvironment
+  delete: true
+  cpu_enforcement_policy: guarantee
+  memory_enforcement_policy: guarantee
+  kwargs:
+    image_builder: none
+    image_manifest: null      # path to the published images.json, outside the repository
+    pools:                    # pre-provisioned namespace names per class
+      agent-std: []
+      agent-ext: []
+      verifier-std: []
+      verifier-ext: []
+    # Environments per namespace. Single-service environments share a namespace (the platform
+    # gate denies all ingress); at most one multi-service one per namespace (its Service names). Size from the pool
+    # quota divided by the per-environment resources.
+    pool_capacity:
+      agent-std: 2            # e.g., two 16-CPU/32-GiB agents per 32-CPU/96-GiB namespace
+      agent-ext: 2
+      verifier-std: 1
+      verifier-ext: 1
+    # Per-container CPU maximum of each class (namespace LimitRange). An environment with
+    # a larger container goes to the role's -ext class, or fails at start if that cannot hold
+    # it either; unlisted = no limit. Size pool_capacity from namespace quota.
+    pool_max_cpus:
+      agent-std: 16
+      verifier-std: 16
+    # Compose semantics Kubernetes cannot express. Listed ones are accepted and recorded per
+    # trial (kubernetes/<namespace>-<owner>.json); unlisted ones fail the trial before start.
+    allow_deviations: [pids_limit, tmpfs_options]
+    # Copy the task's artifacts every 10 min into each trial's snapshots/ (score-over-time
+    # curves), for every task. Run agents with `-- --disable-verification` and grade later with
+    # eval/grade_snapshots.py, which picks the minutes to grade (--minutes, --task-minutes).
+    snapshot_interval_sec: 600
+    snapshot_max_mb: 512      # larger snapshots are dropped (recorded); unchanged files are hard-linked
+    storage_mb: 32768
+    sidecar_cpus: 1
+    sidecar_memory_mb: 1024
+    startup_timeout_sec: 36000  # wait up to 10 h for pod scheduling and startup
+    transfer_timeout_sec: 1800
+    # Set context/kubeconfig here, or use the standard KUBECONFIG/current context.

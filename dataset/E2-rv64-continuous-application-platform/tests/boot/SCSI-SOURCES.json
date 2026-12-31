@@ -1,0 +1,26 @@
+[
+  {
+    "path": "scsi_common.ko",
+    "size": 26792,
+    "sha256": "e6528f3e6d3c469dc3fc52480ac78b998d9ea8f52fdb6ff9dfe65cc947468a86",
+    "source": "unmodified module from pinned Linux6.12.94-1 Debian guest package"
+  },
+  {
+    "path": "scsi_mod.ko",
+    "size": 1487888,
+    "sha256": "84a9fac8d9da5edaf97d9492cb7496c451830243fac96a56074232180cb2bade",
+    "source": "unmodified module from pinned Linux6.12.94-1 Debian guest package"
+  },
+  {
+    "path": "sd_mod.ko",
+    "size": 518359,
+    "sha256": "5219df82ad6c9be2e7118ea2d7ff419a7459694dd17ffbd2a160b747cfdddcbe",
+    "source": "unmodified module from pinned Linux6.12.94-1 Debian guest package"
+  },
+  {
+    "path": "virtio_scsi.ko",
+    "size": 141143,
+    "sha256": "fe97aa5d17b0643e18002b39429b24f184f27149146bcfff86920a0b85eb1d5f",
+    "source": "unmodified module from pinned Linux6.12.94-1 Debian guest package"
+  }
+]

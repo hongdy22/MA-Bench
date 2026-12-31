@@ -1,0 +1,13 @@
+{
+  "version":"2026-10-13-baseline-relative-v3",
+  "kind":"ordered-matchings",
+  "reference_reward":"3889771/24174000",
+  "baseline_provenance":"certified-baseline",
+  "baseline_certificate_sha256":"ed26205ef78010dced39e72c90e600e598e935126d2f365304e83af2c5d6698d",
+  "research":[
+    {"parameters":[24,3],"floor":60,"cheap_floor":38,"ceiling":76},
+    {"parameters":[32,4],"floor":68,"cheap_floor":39,"ceiling":100},
+    {"parameters":[48,6],"floor":79,"cheap_floor":43,"ceiling":148}
+  ],
+  "calibration":{"parameters":[6,2],"minimum":2}
+}

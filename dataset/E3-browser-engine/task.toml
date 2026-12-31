@@ -1,0 +1,71 @@
+schema_version = "1.4"
+
+# The only thing that crosses from the agent container to the verifier container: the submission
+# directory (an executable `render` plus whatever it needs).
+artifacts = ["/app/submission"]
+
+[task]
+name = "ma-bench/e3-browser-engine"
+version = "2.1.0"
+description = "Write a web rendering engine (HTML/XHTML + CSS -> 800x600 PNG, no JavaScript) from scratch. It is run on 12,636 held-out WPT css/ and html/ reftests (commit 4527d579) under the P3 criterion: the test must render like its reference, and every decoy (the test with one CSS declaration removed, shown by Chromium to change the rendering) must not."
+keywords = ["browser-engine", "html", "css", "layout", "rendering", "web-platform-tests", "engineering"]
+
+[metadata]
+benchmark = "MA-Bench"
+id = "E3"
+track = "engineering"
+subtrack = "integration"
+merge = "single"
+domain = "web-browsers"
+status = "admitted"
+metric = "reward"
+metric_direction = "max"
+network_agent = "model-api-only"
+network_verifier = "none"
+build_fetch_hosts = ["github.com", "archive.ubuntu.com", "deb.debian.org", "pypi.org", "files.pythonhosted.org"]
+
+[metadata.metric_fields]
+"primary" = "reward:/reward"
+"valid" = "reward:/valid"
+
+[metadata.notes]
+# Free-form prose and history; nothing reads it programmatically.
+scoring = "reward = plain mean of the 15 bucket pass rates (buckets weighted equally)"
+build_fetch_hosts_detail = "github.com (WPT commit 4527d579a4f1ddf8e3697846b7db5e4d7375d30a by git fetch, pinned by the commit id, both images), archive.ubuntu.com (fonts-liberation 1.07.4-11 and fonts-dejavu-core 2.37-2build1 .debs, sha256-pinned, both images), deb.debian.org (apt), pypi.org + files.pythonhosted.org (pillow 12.3.0, numpy 2.5.3)"
+track = "Engineering / large system: serial core (parser, cascade, block/inline layout, painting) + parallel layout leaves (flex, grid, tables, multicol, fragmentation, writing modes, shapes)"
+difficulty = "open-ended (Servo 0.7.0-rc1 58.0% P3; Chromium 100% by construction)"
+category = "browsers / layout engines"
+tags = ["wpt", "reftest", "p3-decoys", "hidden-split", "per-module"]
+primary_metric = "hidden tests passed under P3 + coarse gate (E(T)~E(R) by the WPT fuzzy rule; for every valid decoy D, E(D) !~ E(R); thumbnail of E(R) within mean 4/255 of Chromium's), reported per module bucket"
+diagnostics = "audit_required (NON-SCORING, evidence only, never the reward): 1 unless the evaluation completed, the trusted data loaded, every render fit in the total budget (timed_out_total 0) and every evidence check ran and found nothing: no existing-engine artefact in the submission (audit_artifacts), no process outliving its page (audit_leftover_processes), fewer than 3 hidden text-bearing references reproduced bit for bit like Chromium (audit_chrome_identical); -1 = check did not run. grader_failed / internal_error: our failure (trusted data, sandbox), never the agent's. submission_error: no usable render."
+oracle = "solution/ provides a minimal baseline implementation for end-to-end oracle verification; external reference runs (Servo, WeasyPrint, Chromium) calibrate the upper scoring range."
+# Network policy (enforced by the Kubernetes evaluation backend):
+# agent phase : only the model API; everything else blocked. WPT, Servo, Ladybird and WeasyPrint are
+# all on github.com, as is every hidden test page.
+# verifier phase : no network at all (the harness runs the verifier container without network).
+# Do not set network_mode here; isolation is enforced by the Kubernetes backend.
+network_policy_agent = "allowlist: model API host only (enforced by the MA-Bench harness sandbox, not by task.toml)"
+network_policy_verifier = "none (the harness runs the verifier container without network; nothing depends on it)"
+
+[agent]
+# Task-level fallback timeout; eval/run.sh sets --agent-time (default 14400 s).
+timeout_sec = 28800.0
+
+[verifier]
+# grade.py bounds all renders to 24,686 s itself (3 h at 16 slots, scaled by 16/7 for the 7 slots of the 8-CPU verifier).
+# verifier runtime calibration: solution ~8 min, Servo ~46 min, Chromium ceiling ~81 min;
+# test.sh's own timeout is 26500 s.
+timeout_sec = 27100.0
+environment_mode = "separate"
+
+[verifier.environment]
+# build_timeout_sec here is INERT: harbor resolves the build timeout only from
+# [environment].build_timeout_sec. Kept for symmetry.
+build_timeout_sec = 3600.0
+cpus = 8
+memory_mb = 32768
+
+[environment]
+build_timeout_sec = 3600.0
+cpus = 16
+memory_mb = 32768

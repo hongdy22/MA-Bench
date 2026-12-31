@@ -1,0 +1,72 @@
+schema_version = "1.4"
+
+# The only thing that crosses from the agent container to the verifier container: the submission
+# directory (an executable `simulate` plus whatever it needs).
+artifacts = ["/app/submission"]
+
+[task]
+name = "ma-bench/e4-modelica"
+version = "2.1.0"
+description = "Write a Modelica compiler + simulator from scratch. It is run on the 534 example models of the Modelica Standard Library (commit 4c40388) that carry official reference trajectories; each result is compared with the reference by the csv-compare tube used by the Modelica Association. Also run on assertion-checked ModelicaCompliance tests."
+keywords = ["modelica", "compiler", "equation-based-modelling", "dae", "index-reduction", "hybrid-simulation", "engineering"]
+
+[metadata]
+benchmark = "MA-Bench"
+id = "E4"
+track = "engineering"
+subtrack = "integration"
+merge = "single"
+domain = "compilers"
+status = "admitted"
+metric = "reward"
+metric_direction = "max"
+network_agent = "model-api-only"
+network_verifier = "none"
+build_fetch_hosts = ["github.com", "codeload.github.com", "deb.debian.org", "pypi.org", "files.pythonhosted.org"]
+
+[metadata.metric_fields]
+"primary" = "reward:/reward"
+"valid" = "reward:/valid"
+
+[metadata.notes]
+# Free-form prose and history; nothing reads it programmatically.
+scoring = "reward = mean of six equal families: pass rate of each MSL tier T1..T5 and the compliance pair score"
+build_fetch_hosts_detail = "github.com + codeload.github.com (MSL 4c40388 and ModelicaCompliance 9734eb1 archive tarballs, sha256-pinned; MSL in both images, ModelicaCompliance only in the verifier image), deb.debian.org (apt), pypi.org + files.pythonhosted.org (pinned wheels)"
+track = "Engineering / large system: serial front end + parallel library-feature clusters"
+difficulty = "open-ended (OpenModelica master 505/534; rumoca 265/530)"
+category = "compilers / modelling and simulation"
+tags = ["modelica", "msl", "csv-compare", "reference-trajectories", "per-model", "tiers"]
+primary_metric = "MSL models whose every compared signal lies inside the csv-compare tube (tolerance 0.002, legacy base, nominal 1e-3), out of 525 scored (534 minus 4 that an all-zero output already passes and 5 whose source changed upstream after their reference was produced); reported per library cluster T1-T5"
+diagnostics = "audit_required (NON-SCORING, evidence only, never the reward): 1 unless the evaluation completed, the references loaded, and every evidence check ran and found nothing: no OpenModelica/rumoca/Dymola/reference-file artefact in the submission (audit_artifacts), fewer than 10 models reproducing the reference bit for bit on >= 90% of samples, models driven by a pseudo-random number generator excluded (audit_copied_models), no sandbox state surviving between compliance phases (audit_leftover_state); -1 = check did not run. grader_failed / internal_error: our failure (trusted data, references, sandbox), never the agent's. submission_error: no usable simulate."
+oracle = "solution/ is a minimal baseline for end-to-end verification; no existing Modelica tool is shipped in the agent container. External reference runs (OpenModelica, rumoca) calibrate the upper scoring range."
+# Network policy (enforced by the Kubernetes evaluation backend):
+# agent phase : only the model API; everything else blocked. MSL's reference results are on
+# github.com (modelica/ModelicaStandardLibrary ReferenceResults/ since 2026-09-10,
+# and modelica/MAP-LIB_ReferenceResults), as are OpenModelica and rumoca.
+# verifier phase : no network at all (the harness runs the verifier with no network).
+# Do not set network_mode here; isolation is enforced by the Kubernetes backend.
+network_policy_agent = "allowlist: model API host only (enforced by the MA-Bench harness sandbox, not by task.toml)"
+network_policy_verifier = "none (the harness runs the verifier with no network, e.g. docker --network none; no dependency on the network)"
+
+[agent]
+# Task-level fallback timeout; eval/run.sh sets --agent-time (default 14400 s).
+timeout_sec = 28800.0
+
+[verifier]
+# 8-CPU verifier (8 parallel slots): grade.py runs 8 at a time, MSL runs capped at 9600 s
+# together (was 4800 s; 534 x 120 s / 8 = 8010 s worst case), compliance runs at 3600 s (was 1800 s),
+# plus copying and the tube comparisons; test.sh's own timeout is 15600 s (was 7800 s).
+timeout_sec = 16200.0
+environment_mode = "separate"
+
+[verifier.environment]
+# build_timeout_sec here is INERT: harbor resolves the build timeout only from
+# [environment].build_timeout_sec. Kept for symmetry.
+build_timeout_sec = 3600.0
+cpus = 8
+memory_mb = 32768
+
+[environment]
+build_timeout_sec = 3600.0
+cpus = 16
+memory_mb = 32768

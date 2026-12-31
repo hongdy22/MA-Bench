@@ -1,0 +1,54 @@
+schema_version = "1.4"
+artifacts = [{ source = "/app/sqlite-rust", exclude = ["target", ".git"] }]
+[task]
+name = "ma-bench/e5-sqlite-sustained-storage-query"
+version = "6.1.0"
+description = "Implement a durable SQLite-compatible Rust service with sustained indexed traffic, concurrent snapshots, online evolution, replication and recovery."
+keywords = ["sqlite", "rust", "database", "pager", "wal", "systems"]
+[metadata]
+benchmark = "MA-Bench"
+id = "E5"
+track = "engineering"
+subtrack = "system-implementation"
+merge = "single"
+domain = "databases"
+status = "admitted"
+metric = "reward"
+metric_direction = "max"
+network_agent = "model-api-only"
+network_verifier = "none"
+
+[metadata.metric_fields]
+"primary" = "reward:/reward"
+"valid" = "reward:/measurement_valid"
+
+[metadata.notes]
+# Free-form prose and history; nothing reads it programmatically.
+scoring = "reward = 0.5 * correctness + 0.5 * performance over the 6 equal duties; every case runs in 3 paired rounds, a milestone is correct only if it matches its paired official run in every round, performance = min(1, median official seconds / (0.8 * median candidate seconds))"
+network_policy_agent = "No network for development or helper containers; model transport is provided by the host only."
+network_policy_verifier = "No network plus mandatory inherited seccomp denial."
+category = "software-engineering"
+difficulty = "hard"
+upstream_version = "3.46.1"
+upstream_checkin = "c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69a1e33"
+behavioral_tests = 72
+test_weight = "6 equal product duties; 2 equal architectures and 6 equal lifecycle milestones each; C50/P50; wrong output throughput is zero"
+infrastructure_result = "No reward on infrastructure failure."
+reference_solution = "Pinned private official engine; shipped Rust solution is an independent partial baseline."
+[agent]
+timeout_sec = 7200.0
+user = "agent"
+[environment]
+build_timeout_sec = 3600.0
+cpus = 16
+memory_mb = 32768
+storage_mb = 32768
+[verifier]
+timeout_sec = 65200.0
+environment_mode = "separate"
+user = "root"
+[verifier.environment]
+build_timeout_sec = 3600.0
+cpus = 8
+memory_mb = 32768
+storage_mb = 32768

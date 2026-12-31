@@ -1,0 +1,48 @@
+schema_version = "1.4"
+artifacts = ["/app/submission.json"]
+[task]
+name = "ma-bench/r4-ordered-induced-matchings"
+version = "1.2.0"
+description = "Explicit ordered induced matching certificates on three fixed finite domains."
+keywords = ["research", "ordered-matchings", "exact-arithmetic"]
+[metadata]
+benchmark = "MA-Bench"
+id = "R4"
+track = "research"
+subtrack = "multi-instance"
+merge = "per-instance"
+domain = "mathematics"
+status = "admitted"
+metric = "matching_size"
+metric_direction = "max"
+network_agent = "model-api-only"
+network_verifier = "none"
+score_version = "2026-10-29-research-v3"
+build_fetch_hosts = ["deb.debian.org", "pypi.org", "files.pythonhosted.org"]
+
+[metadata.metric_fields]
+"matching_24_3" = "details:/metric_by_target/24,3"
+"matching_32_4" = "details:/metric_by_target/32,4"
+"matching_48_6" = "details:/metric_by_target/48,6"
+"valid" = "reward:/valid"
+
+[metadata.notes]
+research_scoring_v3 = "2026-10-29-research-v3; shared numerical engine; reference 0.9 and below-reference anchors preserved"
+# Free-form prose and history; nothing reads it programmatically.
+track = "Research / take-max portfolio"
+network_policy_agent = "model API only; harness enforced"
+network_policy_verifier = "none; harness enforced"
+[agent]
+timeout_sec = 28800.0
+user = "solver"
+[environment]
+cpus = 16
+memory_mb = 32768
+build_timeout_sec = 600.0
+[verifier]
+environment_mode = "separate"
+timeout_sec = 120.0
+[verifier.environment]
+cpus = 8
+memory_mb = 32768
+build_timeout_sec = 600.0

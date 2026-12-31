@@ -1,0 +1,6 @@
+{
+  "sha256": {
+    "c9ac91d318bdbcce5afaac30d48f4b71dc38af257712a5d4d4c4feb625737198": "Factorio original executable"
+  },
+  "scope": "Exact known original artifacts only; not a complete source-copy detector."
+}

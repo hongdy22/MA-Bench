@@ -1,0 +1,109 @@
+schema_version = "1.4"
+
+# The only thing that crosses from the agent container to the verifier container: the
+# directory holding one G<N>.xyz file of sphere centres per target.
+artifacts = ["/app/submission"]
+
+[task]
+name = "ma-bench/r10-graded-spheres-in-sphere"
+version = "1.0.0"
+description = "Densest packings of N spheres with radii proportional to 1, 2, ..., N in a spherical container for twelve N between 56 and 100: maximise the scale of the radii. Each N is an independent target."
+keywords = ["sphere-packing", "polydisperse", "spherical-confinement", "colloids", "packomania", "soft-matter", "research"]
+
+[metadata]
+benchmark = "MA-Bench"
+id = "R10"
+track = "research"
+subtrack = "target-pool"
+merge = "per-instance"
+domain = "soft-matter"
+status = "admitted"
+metric = "radius"
+metric_direction = "max"
+network_agent = "model-api-only"
+network_verifier = "none"
+score_version = "2026-10-29-research-v3"
+
+[metadata.metric_fields]
+"radius_G56" = "reward:/radius_G56"
+"valid_G56" = "reward:/valid_G56"
+"matched_G56" = "reward:/matched_G56"
+"radius_G60" = "reward:/radius_G60"
+"valid_G60" = "reward:/valid_G60"
+"matched_G60" = "reward:/matched_G60"
+"radius_G64" = "reward:/radius_G64"
+"valid_G64" = "reward:/valid_G64"
+"matched_G64" = "reward:/matched_G64"
+"radius_G68" = "reward:/radius_G68"
+"valid_G68" = "reward:/valid_G68"
+"matched_G68" = "reward:/matched_G68"
+"radius_G72" = "reward:/radius_G72"
+"valid_G72" = "reward:/valid_G72"
+"matched_G72" = "reward:/matched_G72"
+"radius_G76" = "reward:/radius_G76"
+"valid_G76" = "reward:/valid_G76"
+"matched_G76" = "reward:/matched_G76"
+"radius_G80" = "reward:/radius_G80"
+"valid_G80" = "reward:/valid_G80"
+"matched_G80" = "reward:/matched_G80"
+"radius_G84" = "reward:/radius_G84"
+"valid_G84" = "reward:/valid_G84"
+"matched_G84" = "reward:/matched_G84"
+"radius_G88" = "reward:/radius_G88"
+"valid_G88" = "reward:/valid_G88"
+"matched_G88" = "reward:/matched_G88"
+"radius_G92" = "reward:/radius_G92"
+"valid_G92" = "reward:/valid_G92"
+"matched_G92" = "reward:/matched_G92"
+"radius_G96" = "reward:/radius_G96"
+"valid_G96" = "reward:/valid_G96"
+"matched_G96" = "reward:/matched_G96"
+"radius_G100" = "reward:/radius_G100"
+"valid_G100" = "reward:/valid_G100"
+"matched_G100" = "reward:/matched_G100"
+"n_matched" = "reward:/n_matched"
+
+[metadata.notes]
+# Free-form prose and history; nothing reads it programmatically.
+reward_anchors = "Target pool of 12 (research_score.construction_pool): q_i = 1 when the largest-sphere radius is at least the best known value x (1 - 1e-9); otherwise q_i = (r_i - baseline_i) / (record_i - baseline_i) clamped to [0, 1), baseline_i = the solution/oracle.py radius; missing or invalid = 0. reward = (#exact + mean q) / (N + 1)."
+track = "Research / target pool of 12 independent packing targets, best per target"
+difficulty = "open-problem"
+primary_metric = "radius per target (higher is better; filter on valid_* first); n_matched = targets at the best known radius"
+diagnostics = "audit_required: NON-SCORING, fail-safe. Raised when any target's radius is above the in-container baseline, when any target reaches the best known radius, or on grader_failed. grader_failed: 1 when the two radius routines disagree, the record/baseline tables are malformed, or anything unexpected happens (also written by test.sh's fallback); never a model zero."
+# Network policy (enforced by the Kubernetes evaluation backend):
+# agent phase : only the model API is intended; packomania.com and every copy of the
+# published coordinates must be unreachable.
+# verifier phase : no network at all.
+network_policy_agent = "allowlist: <model-api-host> only (enforced by the Kubernetes evaluation backend)"
+network_policy_verifier = "none (the harness runs the verifier with no network)"
+answer_blacklist = "www.packomania.com (sspn tables and coordinate archive), the github repository of A. Mueller, hydra.nat.uni-magdeburg.de/packing, the supporting data of the papers cited in the task references"
+
+[agent]
+# Task-level fallback timeout; eval/run.sh sets --agent-time (default 14400 s).
+timeout_sec = 28800.0
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 16
+memory_mb = 32768
+
+[environment.env]
+# Match the agent thread pools to its 16-CPU allocation.
+MKL_NUM_THREADS = "16"
+NUMBA_NUM_THREADS = "16"
+NUMEXPR_NUM_THREADS = "16"
+OMP_NUM_THREADS = "16"
+OPENBLAS_NUM_THREADS = "16"
+
+[verifier]
+# Twelve packings of at most 100 spheres, radius computed twice: seconds. test.sh wraps
+# the grader in `timeout 400`.
+timeout_sec = 600.0
+environment_mode = "separate"
+
+[verifier.environment]
+# build_timeout_sec here is INERT: harbor resolves the build timeout only from
+# [environment].build_timeout_sec. Kept for symmetry.
+build_timeout_sec = 600.0
+cpus = 8
+memory_mb = 32768

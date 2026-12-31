@@ -1,0 +1,2325 @@
+[
+  {
+    "input": {
+      "family": "smelting",
+      "entities": [
+        {
+          "id": "furnace",
+          "name": "stone-furnace",
+          "position": [
+            0,
+            0
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "tick": 0,
+          "type": "insert",
+          "id": "furnace",
+          "item": "iron-ore",
+          "count": 1
+        },
+        {
+          "tick": 0,
+          "type": "insert",
+          "id": "furnace",
+          "item": "coal",
+          "count": 1
+        }
+      ],
+      "duration": 420,
+      "checkpoints": [
+        1,
+        60,
+        120,
+        180,
+        240,
+        360,
+        420
+      ],
+      "id": "factorio-00004",
+      "seed": 1234
+    },
+    "output": {
+      "id": "factorio-00004",
+      "observations": [
+        {
+          "tick": 0,
+          "entities": {
+            "furnace": {
+              "valid": true,
+              "name": "stone-furnace",
+              "position": {
+                "x": 0,
+                "y": 0
+              },
+              "direction": 0,
+              "health": 200,
+              "inventories": {
+                "1": [
+                  {
+                    "name": "coal",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                "2": [
+                  {
+                    "name": "iron-ore",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                "3": {},
+                "4": {},
+                "6": {},
+                "8": {}
+              },
+              "progress": 0,
+              "products_finished": 0
+            }
+          }
+        },
+        {
+          "tick": 1,
+          "entities": {
+            "furnace": {
+              "valid": true,
+              "name": "stone-furnace",
+              "position": {
+                "x": 0,
+                "y": 0
+              },
+              "direction": 0,
+              "health": 200,
+              "inventories": {
+                "1": {},
+                "2": [
+                  {
+                    "name": "iron-ore",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                "3": {},
+                "4": {},
+                "6": {},
+                "8": {}
+              },
+              "progress": 0,
+              "products_finished": 0
+            }
+          }
+        },
+        {
+          "tick": 60,
+          "entities": {
+            "furnace": {
+              "valid": true,
+              "name": "stone-furnace",
+              "position": {
+                "x": 0,
+                "y": 0
+              },
+              "direction": 0,
+              "health": 200,
+              "inventories": {
+                "1": {},
+                "2": {},
+                "3": {},
+                "4": {},
+                "6": {},
+                "8": {}
+              },
+              "progress": 0.3072916666666671,
+              "products_finished": 0
+            }
+          }
+        },
+        {
+          "tick": 120,
+          "entities": {
+            "furnace": {
+              "valid": true,
+              "name": "stone-furnace",
+              "position": {
+                "x": 0,
+                "y": 0
+              },
+              "direction": 0,
+              "health": 200,
+              "inventories": {
+                "1": {},
+                "2": {},
+                "3": {},
+                "4": {},
+                "6": {},
+                "8": {}
+              },
+              "progress": 0.619791666666666,
+              "products_finished": 0
+            }
+          }
+        },
+        {
+          "tick": 180,
+          "entities": {
+            "furnace": {
+              "valid": true,
+              "name": "stone-furnace",
+              "position": {
+                "x": 0,
+                "y": 0
+              },
+              "direction": 0,
+              "health": 200,
+              "inventories": {
+                "1": {},
+                "2": {},
+                "3": {},
+                "4": {},
+                "6": {},
+                "8": {}
+              },
+              "progress": 0.9322916666666649,
+              "products_finished": 0
+            }
+          }
+        },
+        {
+          "tick": 240,
+          "entities": {
+            "furnace": {
+              "valid": true,
+              "name": "stone-furnace",
+              "position": {
+                "x": 0,
+                "y": 0
+              },
+              "direction": 0,
+              "health": 200,
+              "inventories": {
+                "1": {},
+                "2": {},
+                "3": [
+                  {
+                    "name": "iron-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                "4": {},
+                "6": {},
+                "8": {}
+              },
+              "progress": 0,
+              "products_finished": 1
+            }
+          }
+        },
+        {
+          "tick": 360,
+          "entities": {
+            "furnace": {
+              "valid": true,
+              "name": "stone-furnace",
+              "position": {
+                "x": 0,
+                "y": 0
+              },
+              "direction": 0,
+              "health": 200,
+              "inventories": {
+                "1": {},
+                "2": {},
+                "3": [
+                  {
+                    "name": "iron-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                "4": {},
+                "6": {},
+                "8": {}
+              },
+              "progress": 0,
+              "products_finished": 1
+            }
+          }
+        },
+        {
+          "tick": 420,
+          "entities": {
+            "furnace": {
+              "valid": true,
+              "name": "stone-furnace",
+              "position": {
+                "x": 0,
+                "y": 0
+              },
+              "direction": 0,
+              "health": 200,
+              "inventories": {
+                "1": {},
+                "2": {},
+                "3": [
+                  {
+                    "name": "iron-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                "4": {},
+                "6": {},
+                "8": {}
+              },
+              "progress": 0,
+              "products_finished": 1
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "family": "smelting",
+      "entities": [
+        {
+          "id": "furnace",
+          "name": "stone-furnace",
+          "position": [
+            0,
+            0
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "tick": 0,
+          "type": "insert",
+          "id": "furnace",
+          "item": "iron-ore",
+          "count": 1
+        },
+        {
+          "tick": 0,
+          "type": "insert",
+          "id": "furnace",
+          "item": "coal",
+          "count": 1
+        },
+        {
+          "tick": 59,
+          "type": "active",
+          "id": "furnace",
+          "value": false
+        },
+        {
+          "tick": 90,
+          "type": "active",
+          "id": "furnace",
+          "value": true
+        }
+      ],
+      "duration": 420,
+      "checkpoints": [
+        1,
+        60,
+        120,
+        180,
+        240,
+        360,
+        420
+      ],
+      "id": "factorio-00005",
+      "seed": 1234
+    },
+    "output": {
+      "id": "factorio-00005",
+      "observations": [
+        {
+          "tick": 0,
+          "entities": {
+            "furnace": {
+              "valid": true,
+              "name": "stone-furnace",
+              "position": {
+                "x": 0,
+                "y": 0
+              },
+              "direction": 0,
+              "health": 200,
+              "inventories": {
+                "1": [
+                  {
+                    "name": "coal",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                "2": [
+                  {
+                    "name": "iron-ore",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                "3": {},
+                "4": {},
+                "6": {},
+                "8": {}
+              },
+              "progress": 0,
+              "products_finished": 0
+            }
+          }
+        },
+        {
+          "tick": 1,
+          "entities": {
+            "furnace": {
+              "valid": true,
+              "name": "stone-furnace",
+              "position": {
+                "x": 0,
+                "y": 0
+              },
+              "direction": 0,
+              "health": 200,
+              "inventories": {
+                "1": {},
+                "2": [
+                  {
+                    "name": "iron-ore",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                "3": {},
+                "4": {},
+                "6": {},
+                "8": {}
+              },
+              "progress": 0,
+              "products_finished": 0
+            }
+          }
+        },
+        {
+          "tick": 60,
+          "entities": {
+            "furnace": {
+              "valid": true,
+              "name": "stone-furnace",
+              "position": {
+                "x": 0,
+                "y": 0
+              },
+              "direction": 0,
+              "health": 200,
+              "inventories": {
+                "1": {},
+                "2": {},
+                "3": {},
+                "4": {},
+                "6": {},
+                "8": {}
+              },
+              "progress": 0.30208333333333376,
+              "products_finished": 0
+            }
+          }
+        },
+        {
+          "tick": 120,
+          "entities": {
+            "furnace": {
+              "valid": true,
+              "name": "stone-furnace",
+              "position": {
+                "x": 0,
+                "y": 0
+              },
+              "direction": 0,
+              "health": 200,
+              "inventories": {
+                "1": {},
+                "2": {},
+                "3": {},
+                "4": {},
+                "6": {},
+                "8": {}
+              },
+              "progress": 0.4583333333333332,
+              "products_finished": 0
+            }
+          }
+        },
+        {
+          "tick": 180,
+          "entities": {
+            "furnace": {
+              "valid": true,
+              "name": "stone-furnace",
+              "position": {
+                "x": 0,
+                "y": 0
+              },
+              "direction": 0,
+              "health": 200,
+              "inventories": {
+                "1": {},
+                "2": {},
+                "3": {},
+                "4": {},
+                "6": {},
+                "8": {}
+              },
+              "progress": 0.770833333333332,
+              "products_finished": 0
+            }
+          }
+        },
+        {
+          "tick": 240,
+          "entities": {
+            "furnace": {
+              "valid": true,
+              "name": "stone-furnace",
+              "position": {
+                "x": 0,
+                "y": 0
+              },
+              "direction": 0,
+              "health": 200,
+              "inventories": {
+                "1": {},
+                "2": {},
+                "3": [
+                  {
+                    "name": "iron-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                "4": {},
+                "6": {},
+                "8": {}
+              },
+              "progress": 0,
+              "products_finished": 1
+            }
+          }
+        },
+        {
+          "tick": 360,
+          "entities": {
+            "furnace": {
+              "valid": true,
+              "name": "stone-furnace",
+              "position": {
+                "x": 0,
+                "y": 0
+              },
+              "direction": 0,
+              "health": 200,
+              "inventories": {
+                "1": {},
+                "2": {},
+                "3": [
+                  {
+                    "name": "iron-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                "4": {},
+                "6": {},
+                "8": {}
+              },
+              "progress": 0,
+              "products_finished": 1
+            }
+          }
+        },
+        {
+          "tick": 420,
+          "entities": {
+            "furnace": {
+              "valid": true,
+              "name": "stone-furnace",
+              "position": {
+                "x": 0,
+                "y": 0
+              },
+              "direction": 0,
+              "health": 200,
+              "inventories": {
+                "1": {},
+                "2": {},
+                "3": [
+                  {
+                    "name": "iron-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                "4": {},
+                "6": {},
+                "8": {}
+              },
+              "progress": 0,
+              "products_finished": 1
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "family": "belt-motion",
+      "entities": [
+        {
+          "id": "belt",
+          "name": "transport-belt",
+          "position": [
+            0,
+            0
+          ],
+          "direction": 0
+        }
+      ],
+      "actions": [
+        {
+          "tick": 1,
+          "type": "belt_insert",
+          "id": "belt",
+          "line": 1,
+          "position": 0.1,
+          "item": "iron-plate"
+        }
+      ],
+      "duration": 90,
+      "checkpoints": [
+        1,
+        8,
+        16,
+        32,
+        64,
+        90
+      ],
+      "id": "factorio-00361",
+      "seed": 1234
+    },
+    "output": {
+      "id": "factorio-00361",
+      "observations": [
+        {
+          "tick": 0,
+          "entities": {
+            "belt": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                {},
+                {}
+              ]
+            }
+          }
+        },
+        {
+          "tick": 1,
+          "entities": {
+            "belt": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                [
+                  {
+                    "name": "iron-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                {}
+              ]
+            }
+          }
+        },
+        {
+          "tick": 8,
+          "entities": {
+            "belt": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                [
+                  {
+                    "name": "iron-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                {}
+              ]
+            }
+          }
+        },
+        {
+          "tick": 16,
+          "entities": {
+            "belt": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                [
+                  {
+                    "name": "iron-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                {}
+              ]
+            }
+          }
+        },
+        {
+          "tick": 32,
+          "entities": {
+            "belt": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                [
+                  {
+                    "name": "iron-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                {}
+              ]
+            }
+          }
+        },
+        {
+          "tick": 64,
+          "entities": {
+            "belt": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                [
+                  {
+                    "name": "iron-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                {}
+              ]
+            }
+          }
+        },
+        {
+          "tick": 90,
+          "entities": {
+            "belt": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                [
+                  {
+                    "name": "iron-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                {}
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "family": "belt-motion",
+      "entities": [
+        {
+          "id": "belt",
+          "name": "transport-belt",
+          "position": [
+            0,
+            0
+          ],
+          "direction": 0
+        }
+      ],
+      "actions": [
+        {
+          "tick": 7,
+          "type": "belt_insert",
+          "id": "belt",
+          "line": 1,
+          "position": 0.1,
+          "item": "iron-plate"
+        }
+      ],
+      "duration": 90,
+      "checkpoints": [
+        1,
+        8,
+        16,
+        32,
+        64,
+        90
+      ],
+      "id": "factorio-00362",
+      "seed": 1234
+    },
+    "output": {
+      "id": "factorio-00362",
+      "observations": [
+        {
+          "tick": 0,
+          "entities": {
+            "belt": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                {},
+                {}
+              ]
+            }
+          }
+        },
+        {
+          "tick": 1,
+          "entities": {
+            "belt": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                {},
+                {}
+              ]
+            }
+          }
+        },
+        {
+          "tick": 8,
+          "entities": {
+            "belt": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                [
+                  {
+                    "name": "iron-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                {}
+              ]
+            }
+          }
+        },
+        {
+          "tick": 16,
+          "entities": {
+            "belt": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                [
+                  {
+                    "name": "iron-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                {}
+              ]
+            }
+          }
+        },
+        {
+          "tick": 32,
+          "entities": {
+            "belt": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                [
+                  {
+                    "name": "iron-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                {}
+              ]
+            }
+          }
+        },
+        {
+          "tick": 64,
+          "entities": {
+            "belt": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                [
+                  {
+                    "name": "iron-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                {}
+              ]
+            }
+          }
+        },
+        {
+          "tick": 90,
+          "entities": {
+            "belt": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                [
+                  {
+                    "name": "iron-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                {}
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "family": "inventory",
+      "entities": [
+        {
+          "id": "chest",
+          "name": "wooden-chest",
+          "position": [
+            0,
+            0
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "tick": 0,
+          "type": "insert",
+          "id": "chest",
+          "item": "iron-plate",
+          "count": 1
+        },
+        {
+          "tick": 2,
+          "type": "remove",
+          "id": "chest",
+          "item": "iron-plate",
+          "count": 1
+        }
+      ],
+      "duration": 3,
+      "checkpoints": [
+        1,
+        2,
+        3
+      ],
+      "id": "factorio-00721",
+      "seed": 1234
+    },
+    "output": {
+      "id": "factorio-00721",
+      "observations": [
+        {
+          "tick": 0,
+          "entities": {
+            "chest": {
+              "valid": true,
+              "name": "wooden-chest",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 100,
+              "inventories": {
+                "1": [
+                  {
+                    "name": "iron-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "tick": 1,
+          "entities": {
+            "chest": {
+              "valid": true,
+              "name": "wooden-chest",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 100,
+              "inventories": {
+                "1": [
+                  {
+                    "name": "iron-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "tick": 2,
+          "entities": {
+            "chest": {
+              "valid": true,
+              "name": "wooden-chest",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 100,
+              "inventories": {
+                "1": {}
+              }
+            }
+          }
+        },
+        {
+          "tick": 3,
+          "entities": {
+            "chest": {
+              "valid": true,
+              "name": "wooden-chest",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 100,
+              "inventories": {
+                "1": {}
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "family": "inventory",
+      "entities": [
+        {
+          "id": "chest",
+          "name": "wooden-chest",
+          "position": [
+            0,
+            0
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "tick": 0,
+          "type": "insert",
+          "id": "chest",
+          "item": "iron-plate",
+          "count": 1
+        },
+        {
+          "tick": 2,
+          "type": "remove",
+          "id": "chest",
+          "item": "iron-plate",
+          "count": 50
+        }
+      ],
+      "duration": 3,
+      "checkpoints": [
+        1,
+        2,
+        3
+      ],
+      "id": "factorio-00722",
+      "seed": 1234
+    },
+    "output": {
+      "id": "factorio-00722",
+      "observations": [
+        {
+          "tick": 0,
+          "entities": {
+            "chest": {
+              "valid": true,
+              "name": "wooden-chest",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 100,
+              "inventories": {
+                "1": [
+                  {
+                    "name": "iron-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "tick": 1,
+          "entities": {
+            "chest": {
+              "valid": true,
+              "name": "wooden-chest",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 100,
+              "inventories": {
+                "1": [
+                  {
+                    "name": "iron-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "tick": 2,
+          "entities": {
+            "chest": {
+              "valid": true,
+              "name": "wooden-chest",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 100,
+              "inventories": {
+                "1": {}
+              }
+            }
+          }
+        },
+        {
+          "tick": 3,
+          "entities": {
+            "chest": {
+              "valid": true,
+              "name": "wooden-chest",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 100,
+              "inventories": {
+                "1": {}
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "family": "damage",
+      "entities": [
+        {
+          "id": "target",
+          "name": "wooden-chest",
+          "position": [
+            0,
+            0
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "tick": 0,
+          "type": "damage",
+          "id": "target",
+          "amount": 1,
+          "damage_type": "physical"
+        },
+        {
+          "tick": 2,
+          "type": "damage",
+          "id": "target",
+          "amount": 1,
+          "damage_type": "physical"
+        }
+      ],
+      "duration": 3,
+      "checkpoints": [
+        1,
+        2,
+        3
+      ],
+      "id": "factorio-01321",
+      "seed": 1234
+    },
+    "output": {
+      "id": "factorio-01321",
+      "observations": [
+        {
+          "tick": 0,
+          "entities": {
+            "target": {
+              "valid": true,
+              "name": "wooden-chest",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 99,
+              "inventories": {
+                "1": {}
+              }
+            }
+          }
+        },
+        {
+          "tick": 1,
+          "entities": {
+            "target": {
+              "valid": true,
+              "name": "wooden-chest",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 99,
+              "inventories": {
+                "1": {}
+              }
+            }
+          }
+        },
+        {
+          "tick": 2,
+          "entities": {
+            "target": {
+              "valid": true,
+              "name": "wooden-chest",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 98,
+              "inventories": {
+                "1": {}
+              }
+            }
+          }
+        },
+        {
+          "tick": 3,
+          "entities": {
+            "target": {
+              "valid": true,
+              "name": "wooden-chest",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 98,
+              "inventories": {
+                "1": {}
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "family": "damage",
+      "entities": [
+        {
+          "id": "target",
+          "name": "wooden-chest",
+          "position": [
+            0,
+            0
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "tick": 0,
+          "type": "damage",
+          "id": "target",
+          "amount": 5,
+          "damage_type": "physical"
+        },
+        {
+          "tick": 2,
+          "type": "damage",
+          "id": "target",
+          "amount": 5,
+          "damage_type": "physical"
+        }
+      ],
+      "duration": 3,
+      "checkpoints": [
+        1,
+        2,
+        3
+      ],
+      "id": "factorio-01323",
+      "seed": 1234
+    },
+    "output": {
+      "id": "factorio-01323",
+      "observations": [
+        {
+          "tick": 0,
+          "entities": {
+            "target": {
+              "valid": true,
+              "name": "wooden-chest",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 95,
+              "inventories": {
+                "1": {}
+              }
+            }
+          }
+        },
+        {
+          "tick": 1,
+          "entities": {
+            "target": {
+              "valid": true,
+              "name": "wooden-chest",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 95,
+              "inventories": {
+                "1": {}
+              }
+            }
+          }
+        },
+        {
+          "tick": 2,
+          "entities": {
+            "target": {
+              "valid": true,
+              "name": "wooden-chest",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 90,
+              "inventories": {
+                "1": {}
+              }
+            }
+          }
+        },
+        {
+          "tick": 3,
+          "entities": {
+            "target": {
+              "valid": true,
+              "name": "wooden-chest",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 90,
+              "inventories": {
+                "1": {}
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "family": "belt-chain-interruption",
+      "entities": [
+        {
+          "id": "b0",
+          "name": "transport-belt",
+          "position": [
+            0,
+            0
+          ],
+          "direction": 0
+        },
+        {
+          "id": "b1",
+          "name": "transport-belt",
+          "position": [
+            0,
+            -1
+          ],
+          "direction": 0
+        }
+      ],
+      "actions": [
+        {
+          "tick": 0,
+          "type": "belt_insert",
+          "id": "b0",
+          "line": 1,
+          "position": 0.1,
+          "item": "copper-plate"
+        }
+      ],
+      "duration": 180,
+      "checkpoints": [
+        1,
+        8,
+        16,
+        32,
+        48,
+        64,
+        96,
+        128,
+        180
+      ],
+      "id": "factorio-01640",
+      "seed": 1234
+    },
+    "output": {
+      "id": "factorio-01640",
+      "observations": [
+        {
+          "tick": 0,
+          "entities": {
+            "b0": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                [
+                  {
+                    "name": "copper-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                {}
+              ]
+            },
+            "b1": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": -0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                {},
+                {}
+              ]
+            }
+          }
+        },
+        {
+          "tick": 1,
+          "entities": {
+            "b0": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                [
+                  {
+                    "name": "copper-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                {}
+              ]
+            },
+            "b1": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": -0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                {},
+                {}
+              ]
+            }
+          }
+        },
+        {
+          "tick": 8,
+          "entities": {
+            "b0": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                {},
+                {}
+              ]
+            },
+            "b1": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": -0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                [
+                  {
+                    "name": "copper-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                {}
+              ]
+            }
+          }
+        },
+        {
+          "tick": 16,
+          "entities": {
+            "b0": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                {},
+                {}
+              ]
+            },
+            "b1": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": -0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                [
+                  {
+                    "name": "copper-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                {}
+              ]
+            }
+          }
+        },
+        {
+          "tick": 32,
+          "entities": {
+            "b0": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                {},
+                {}
+              ]
+            },
+            "b1": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": -0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                [
+                  {
+                    "name": "copper-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                {}
+              ]
+            }
+          }
+        },
+        {
+          "tick": 48,
+          "entities": {
+            "b0": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                {},
+                {}
+              ]
+            },
+            "b1": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": -0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                [
+                  {
+                    "name": "copper-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                {}
+              ]
+            }
+          }
+        },
+        {
+          "tick": 64,
+          "entities": {
+            "b0": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                {},
+                {}
+              ]
+            },
+            "b1": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": -0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                [
+                  {
+                    "name": "copper-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                {}
+              ]
+            }
+          }
+        },
+        {
+          "tick": 96,
+          "entities": {
+            "b0": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                {},
+                {}
+              ]
+            },
+            "b1": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": -0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                [
+                  {
+                    "name": "copper-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                {}
+              ]
+            }
+          }
+        },
+        {
+          "tick": 128,
+          "entities": {
+            "b0": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                {},
+                {}
+              ]
+            },
+            "b1": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": -0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                [
+                  {
+                    "name": "copper-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                {}
+              ]
+            }
+          }
+        },
+        {
+          "tick": 180,
+          "entities": {
+            "b0": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                {},
+                {}
+              ]
+            },
+            "b1": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": -0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                [
+                  {
+                    "name": "copper-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                {}
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "family": "belt-chain-interruption",
+      "entities": [
+        {
+          "id": "b0",
+          "name": "transport-belt",
+          "position": [
+            0,
+            0
+          ],
+          "direction": 0
+        },
+        {
+          "id": "b1",
+          "name": "transport-belt",
+          "position": [
+            0,
+            -1
+          ],
+          "direction": 0
+        }
+      ],
+      "actions": [
+        {
+          "tick": 0,
+          "type": "belt_insert",
+          "id": "b0",
+          "line": 1,
+          "position": 0.1,
+          "item": "copper-plate"
+        },
+        {
+          "tick": 17,
+          "type": "destroy",
+          "id": "b1"
+        }
+      ],
+      "duration": 180,
+      "checkpoints": [
+        1,
+        8,
+        16,
+        32,
+        48,
+        64,
+        96,
+        128,
+        180
+      ],
+      "id": "factorio-01641",
+      "seed": 1234
+    },
+    "output": {
+      "id": "factorio-01641",
+      "observations": [
+        {
+          "tick": 0,
+          "entities": {
+            "b0": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                [
+                  {
+                    "name": "copper-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                {}
+              ]
+            },
+            "b1": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": -0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                {},
+                {}
+              ]
+            }
+          }
+        },
+        {
+          "tick": 1,
+          "entities": {
+            "b0": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                [
+                  {
+                    "name": "copper-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                {}
+              ]
+            },
+            "b1": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": -0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                {},
+                {}
+              ]
+            }
+          }
+        },
+        {
+          "tick": 8,
+          "entities": {
+            "b0": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                {},
+                {}
+              ]
+            },
+            "b1": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": -0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                [
+                  {
+                    "name": "copper-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                {}
+              ]
+            }
+          }
+        },
+        {
+          "tick": 16,
+          "entities": {
+            "b0": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                {},
+                {}
+              ]
+            },
+            "b1": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": -0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                [
+                  {
+                    "name": "copper-plate",
+                    "quality": "normal",
+                    "count": 1
+                  }
+                ],
+                {}
+              ]
+            }
+          }
+        },
+        {
+          "tick": 32,
+          "entities": {
+            "b0": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                {},
+                {}
+              ]
+            },
+            "b1": {
+              "valid": false
+            }
+          }
+        },
+        {
+          "tick": 48,
+          "entities": {
+            "b0": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                {},
+                {}
+              ]
+            },
+            "b1": {
+              "valid": false
+            }
+          }
+        },
+        {
+          "tick": 64,
+          "entities": {
+            "b0": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                {},
+                {}
+              ]
+            },
+            "b1": {
+              "valid": false
+            }
+          }
+        },
+        {
+          "tick": 96,
+          "entities": {
+            "b0": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                {},
+                {}
+              ]
+            },
+            "b1": {
+              "valid": false
+            }
+          }
+        },
+        {
+          "tick": 128,
+          "entities": {
+            "b0": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                {},
+                {}
+              ]
+            },
+            "b1": {
+              "valid": false
+            }
+          }
+        },
+        {
+          "tick": 180,
+          "entities": {
+            "b0": {
+              "valid": true,
+              "name": "transport-belt",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "direction": 0,
+              "health": 150,
+              "inventories": {},
+              "lines": [
+                {},
+                {}
+              ]
+            },
+            "b1": {
+              "valid": false
+            }
+          }
+        }
+      ]
+    }
+  }
+]

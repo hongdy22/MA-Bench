@@ -1,0 +1,41 @@
+schema_version = "1.4"
+artifacts = ["/app/submission.tar.gz"]
+[task]
+name = "ma-bench/e6-overleaf"
+version = "1.1.0"
+description = "Recreate Overleaf Community Edition 5.5.4 document-collaboration workflows (HTTP, real-time editing, compilation, browser interface) as a standalone implementation, observing the original only through a controlled gateway."
+keywords = ["overleaf", "latex", "real-time-collaboration", "recreation", "engineering"]
+[metadata]
+benchmark = "MA-Bench"
+id = "E6"
+track = "engineering"
+subtrack = "recreation"
+merge = "single"
+domain = "web-applications"
+status = "admitted"
+metric = "reward"
+metric_direction = "max"
+network_agent = "model-api-and-task-services"
+network_verifier = "none"
+build_fetch_hosts = ["deb.debian.org", "security.debian.org", "pypi.org", "files.pythonhosted.org", "cdn.playwright.dev", "playwright.download.prss.microsoft.com", "nodejs.org", "registry.npmjs.org"]
+
+[metadata.metric_fields]
+"primary" = "reward:/reward"
+
+[metadata.notes]
+# Free-form prose and history; nothing reads it programmatically.
+category = "software-engineering"
+difficulty = "hard"
+[agent]
+timeout_sec = 28800.0
+[environment]
+build_timeout_sec = 2400.0
+cpus = 16
+memory_mb = 32768
+storage_mb = 32768
+[verifier]
+timeout_sec = 7200.0
+environment_mode = "separate"
+[verifier.environment]
+cpus = 8
+memory_mb = 32768
